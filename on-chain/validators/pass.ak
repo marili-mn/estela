@@ -160,6 +160,8 @@ validator pass(
 }
 
 // --------------------------------- TESTS --------------------------------------
+// Failure tests carry the datum the Pass WOULD record if the rule under test were
+// absent, so that only that rule can reject them (checked by mutation testing).
 
 fn suffix() -> ByteArray {
   bytearray.take(tx_id, 20)
@@ -278,7 +280,7 @@ test pass_too_early_fails() fail {
       [good_settings(), good_deposit()],
       1050,
       1060,
-      pass_datum(0, 1060, 1050),
+      pass_datum(1500, 1000, 1050),
     ),
   )
 }
@@ -301,7 +303,7 @@ test pass_counts_only_seasoned_deposits() fail {
       [good_settings(), seasoned, fresh],
       1200,
       1300,
-      pass_datum(600, 1000, 1200),
+      pass_datum(1200, 1000, 1200),
     ),
   )
 }
@@ -314,7 +316,12 @@ test pass_unlocked_deposit_fails() fail {
     deposit_value(1500),
   )
   issue(
-    pass_tx([good_settings(), expiring], 1200, 1300, pass_datum(0, 1300, 1200)),
+    pass_tx(
+      [good_settings(), expiring],
+      1200,
+      1300,
+      pass_datum(1500, 1000, 1200),
+    ),
   )
 }
 
@@ -362,14 +369,16 @@ test pass_foreign_deposit_fails() fail {
     deposit_value(1500),
   )
   issue(
-    pass_tx([good_settings(), theirs], 1200, 1300, pass_datum(0, 1300, 1200)),
+    pass_tx([good_settings(), theirs], 1200, 1300, pass_datum(1500, 1000, 1200)),
   )
 }
 
 // T5: a UTxO at the vault without the authentic deposit token does not count.
 test pass_fake_deposit_fails() fail {
   let fake = fake_deposit_input(0, deposit_datum(owner, 1000, 5000), 1500)
-  issue(pass_tx([good_settings(), fake], 1200, 1300, pass_datum(0, 1300, 1200)))
+  issue(
+    pass_tx([good_settings(), fake], 1200, 1300, pass_datum(1500, 1000, 1200)),
+  )
 }
 
 test pass_unknown_route_fails() fail {

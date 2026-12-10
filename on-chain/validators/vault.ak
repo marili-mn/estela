@@ -246,3 +246,19 @@ test mint_with_burn_redeemer_fails() fail {
     create_tx(deposit_datum(owner, 1000, 2000), deposit_value(500), 900),
   )
 }
+
+// A deposit must not carry a reference script (it could hide a large payload
+// and inflate the cost of spending the vault).
+test deposit_reference_script_fails() fail {
+  let datum = deposit_datum(owner, 1000, 2000)
+  let tx = Transaction {
+    ..create_tx(datum, deposit_value(500), 900),
+    outputs: [
+      Output {
+        ..deposit_output(datum, deposit_value(500)),
+        reference_script: Some(vault_hash),
+      },
+    ],
+  }
+  vault.mint(tusd_policy, tusd_name, Create, vault_hash, tx)
+}
