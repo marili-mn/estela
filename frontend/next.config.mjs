@@ -32,6 +32,8 @@ const csp = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // The dev badge sits over the bottom navigation on phones.
+  devIndicators: false,
   // The off-chain library lives next to the app (and brings its own Mesh).
   turbopack: { root: path.join(here, "..") },
   async headers() {

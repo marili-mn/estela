@@ -31,6 +31,9 @@ services:
     working_dir: /workspace
     environment:
       NODE_VERSION: "11.0.1"
+      # File events do not cross the Windows bind mount: poll for changes so hot reload works.
+      WATCHPACK_POLLING: "true"
+      CHOKIDAR_USEPOLLING: "true"
     volumes:
       - .:/workspace
     networks:
