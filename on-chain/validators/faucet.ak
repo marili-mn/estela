@@ -4,6 +4,7 @@
 use aiken/collection/dict
 use cardano/assets.{PolicyId}
 use cardano/transaction.{Transaction}
+use estela/fixtures.{token, tusd_policy, tx_between}
 
 pub const faucet_token = "tUSD"
 
@@ -20,4 +21,27 @@ validator faucet(cap: Int) {
   else(_) {
     fail
   }
+}
+
+// --------------------------------- TESTS --------------------------------------
+
+fn mint_tx(name: ByteArray, quantity: Int) -> Transaction {
+  Transaction { ..tx_between(0, 1), mint: token(tusd_policy, name, quantity) }
+}
+
+test faucet_mint_within_cap_ok() {
+  faucet.mint(1000, Void, tusd_policy, mint_tx(faucet_token, 1000))
+}
+
+// T13: the faucet cannot be drained in one transaction.
+test faucet_over_cap_fails() fail {
+  faucet.mint(1000, Void, tusd_policy, mint_tx(faucet_token, 1001))
+}
+
+test faucet_other_token_fails() fail {
+  faucet.mint(1000, Void, tusd_policy, mint_tx("other", 10))
+}
+
+test faucet_burn_ok() {
+  faucet.mint(1000, Void, tusd_policy, mint_tx(faucet_token, -50))
 }
