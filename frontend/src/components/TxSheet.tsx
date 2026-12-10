@@ -2,70 +2,102 @@
 
 import { useEstela } from "@/lib/estela-context";
 import { explorerTx } from "@/lib/format";
+import { useI18n } from "@/lib/i18n";
 
-/** One place that walks a transaction through review, signing and confirmation. */
+import { CheckIcon, ExternalIcon, LockIcon } from "./Icons";
+import { Sheet } from "./Sheet";
+
+const STEPS = ["building", "signing", "submitting", "confirming"] as const;
+
+/** One place that walks every transaction through review, approval and confirmation. */
 export function TxSheet() {
   const { tx, confirmTx, closeTx, config } = useEstela();
+  const { t, tr } = useI18n();
   if (tx.phase === "idle") return null;
 
-  const busy = tx.phase === "building" || tx.phase === "signing" || tx.phase === "submitting" || tx.phase === "confirming";
+  const current = STEPS.indexOf(tx.phase as (typeof STEPS)[number]);
+  const busy = current >= 0;
+  const [headline, ...details] = tx.plan.lines;
 
   return (
-    <div className="scrim" role="dialog" aria-modal="true" aria-labelledby="tx-title">
-      <div className="sheet">
-        <h2 id="tx-title">{tx.plan.title}</h2>
-
-        {tx.phase === "building" && <p className="muted">Preparing the transaction…</p>}
-
-        {tx.phase === "review" && (
-          <>
-            <p className="muted">This is what you are about to sign:</p>
-            <ul className="lines">
-              {tx.plan.lines.map((line) => (
+    <Sheet title={tx.plan.title} onClose={closeTx} locked={busy}>
+      {tx.phase === "review" && (
+        <>
+          <p className="sheet-lead">{headline}</p>
+          {details.length > 0 && (
+            <ul className="facts">
+              {details.map((line) => (
                 <li key={line}>{line}</li>
               ))}
             </ul>
-            <p className="notice">Your wallet will ask you to confirm. Estela never sees your keys.</p>
-            <div className="stack" style={{ marginTop: 14 }}>
-              <button className="btn block" onClick={() => void confirmTx()}>
-                Confirm and sign
-              </button>
-              <button className="btn ghost block" onClick={closeTx}>
-                Cancel
-              </button>
-            </div>
-          </>
-        )}
+          )}
+          <dl className="cost">
+            <dt>{t("tx.cost")}</dt>
+            <dd>{tx.plan.cost}</dd>
+            <dt>{t("tx.fee")}</dt>
+            <dd>{t("tx.none")}</dd>
+          </dl>
+          <p className="hint secure">
+            <LockIcon size={15} /> {t("tx.secure")}
+          </p>
+          <div className="actions">
+            <button className="btn block" onClick={() => void confirmTx()}>
+              {t("tx.confirm")}
+            </button>
+            <button className="btn text block" onClick={closeTx}>
+              {t("tx.notNow")}
+            </button>
+          </div>
+        </>
+      )}
 
-        {tx.phase === "signing" && <p>Approve the request in your wallet…</p>}
-        {tx.phase === "submitting" && <p>Sending to the network…</p>}
-        {tx.phase === "confirming" && <p>Waiting for the network to confirm (about 20 seconds)…</p>}
+      {busy && (
+        <>
+          <ol className="steps" aria-label="Progress">
+            {STEPS.map((step, i) => (
+              <li key={step} className={i < current ? "done" : i === current ? "now" : ""}>
+                <span className="step-dot">{i < current ? <CheckIcon size={14} /> : i + 1}</span>
+                {t(`tx.step.${step}`)}
+              </li>
+            ))}
+          </ol>
+          <p className="sheet-lead" aria-live="polite">
+            {t(`tx.wait.${STEPS[current]!}`)}
+          </p>
+          <p className="hint">{t("tx.keepOpen")}</p>
+        </>
+      )}
 
-        {tx.phase === "done" && (
-          <>
-            <p style={{ color: "var(--cleared)", fontWeight: 700 }}>Done. The transaction is on chain.</p>
-            <p className="mono copy">
-              <a href={explorerTx(config?.network ?? "preprod", tx.txHash)} target="_blank" rel="noopener noreferrer">
-                {tx.txHash}
-              </a>
-            </p>
+      {tx.phase === "done" && (
+        <>
+          <div className="done-mark" aria-hidden="true">
+            <CheckIcon size={34} />
+          </div>
+          <p className="sheet-lead" style={{ textAlign: "center" }}>
+            {t("tx.done")}
+          </p>
+          <a className="link-row" href={explorerTx(config?.network ?? "preprod", tx.txHash)} target="_blank" rel="noopener noreferrer">
+            <span>{t("tx.receipt")}</span>
+            <ExternalIcon size={16} />
+          </a>
+          <div className="actions">
             <button className="btn block" onClick={closeTx}>
-              Close
+              {t("common.close")}
             </button>
-          </>
-        )}
+          </div>
+        </>
+      )}
 
-        {tx.phase === "error" && (
-          <>
-            <p className="error">{tx.message}</p>
+      {tx.phase === "error" && (
+        <>
+          <p className="error">{tr(tx.message)}</p>
+          <div className="actions">
             <button className="btn ghost block" onClick={closeTx}>
-              Close
+              {t("common.close")}
             </button>
-          </>
-        )}
-
-        {busy && tx.phase !== "building" && <p className="muted">Please keep this window open.</p>}
-      </div>
-    </div>
+          </div>
+        </>
+      )}
+    </Sheet>
   );
 }

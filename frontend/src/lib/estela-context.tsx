@@ -33,11 +33,15 @@ import {
 export type PublicConfig = {
   network: "preview" | "preprod" | "mainnet";
   settings: SettingsDeployment;
+  /** Every destination with official data, for planning a trip. */
   destinations: Destination[];
+  /** The destinations whose rule lives on chain, so a Pass can be issued for them. */
+  routeIds: string[];
 };
 
 export type Session = {
   walletId: string;
+  wallet: BrowserWallet;
   walletName: string;
   address: string;
   keyHash: string;
@@ -65,15 +69,20 @@ export type TxPlan = {
   title: string;
   /** Plain-language lines shown before the wallet is asked to sign. */
   lines: string[];
+  /** What it costs in test ADA, said before signing. Estela itself charges nothing. */
+  cost: string;
   build: () => Promise<BuiltTx>;
   /** Called with the transaction hash once it is on chain. */
   onDone?: (txHash: string) => void;
 };
 
+// The transaction is built only after the person confirms the review: a transaction is valid
+// for a short window, and building it before a person reads, decides and types a password
+// let it expire before it reached the network.
 export type TxState =
   | { phase: "idle" }
+  | { phase: "review"; plan: TxPlan }
   | { phase: "building"; plan: TxPlan }
-  | { phase: "review"; plan: TxPlan; built: BuiltTx }
   | { phase: "signing" | "submitting" | "confirming"; plan: TxPlan; built: BuiltTx }
   | { phase: "done"; plan: TxPlan; txHash: string }
   | { phase: "error"; plan: TxPlan; message: string };
@@ -87,13 +96,18 @@ type Context = {
   chainError: string | null;
   connectError: string | null;
   connecting: boolean;
-  connect: (walletId: string) => Promise<void>;
+  /** The wallet is showing the sign-in message to sign. */
+  signingIn: boolean;
+  connect: (walletId: string, resume?: boolean) => Promise<void>;
   disconnect: () => void;
   refresh: () => Promise<void>;
   tx: TxState;
   startTx: (plan: TxPlan) => Promise<void>;
   confirmTx: () => Promise<void>;
   closeTx: () => void;
+  /** The destination of the trip being planned (a destination id). */
+  tripId: string | null;
+  setTripId: (id: string) => void;
 };
 
 const EstelaCtx = createContext<Context | null>(null);
@@ -106,18 +120,70 @@ export function useEstela(): Context {
 
 const NETWORK_ID = { preview: 0, preprod: 0, mainnet: 1 } as const;
 
-function friendly(error: unknown): string {
-  const text = error instanceof Error ? error.message : String(error);
-  if (/No Cardano wallet available|create or restore a wallet/i.test(text)) {
-    return "Your wallet has no account yet. Open it, create or restore a test wallet, switch it to preprod, then try again.";
+/** Only the wallet's id is remembered, never an address, key or balance. */
+const REMEMBERED_WALLET = "estela:wallet";
+/** The destination being planned: a public id, a convenience for this browser only. */
+const REMEMBERED_TRIP = "estela:trip";
+
+function readStored(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
   }
-  if (/declin|reject|cancel|refus/i.test(text)) return "You cancelled the request in your wallet.";
-  if (/Not eligible yet/.test(text)) return text;
-  if (/insufficient|not enough|balance/i.test(text)) return "Not enough funds in your wallet for this transaction (it also needs a little ADA for fees).";
-  return text.length > 280 ? `${text.slice(0, 280)}…` : text;
 }
 
-async function waitForTx(provider: BlockfrostProvider, txHash: string, timeoutMs = 180_000) {
+function writeStored(key: string, value: string | null) {
+  try {
+    if (value === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, value);
+  } catch {
+    // storage may be unavailable (private mode); the app works without it
+  }
+}
+
+/**
+ * A message key the interface translates (see lib/i18n.tsx), or the raw text when the error is
+ * not one we know. Raw provider errors are cut short so they never flood the screen.
+ */
+function friendly(error: unknown): string {
+  const text = error instanceof Error ? error.message : typeof error === "string" ? error : JSON.stringify(error);
+  if (text.startsWith("err.")) return text;
+  if (/No Cardano wallet available|create or restore a wallet/i.test(text)) return "err.noAccount";
+  // Only a real "the person said no" counts as a cancellation. A network that refuses a
+  // transaction also says "rejected", and that must not be reported as the user's choice.
+  if (/user (declined|rejected|cancel)|declined|cancelled by (the )?user|"code":\s*-?[23]\b/i.test(text)) return "err.cancelled";
+  if (/Not eligible yet/.test(text)) return "err.notEligible";
+  if (/insufficient|not enough|balance/i.test(text)) return "err.funds";
+  return text.length > 200 ? `${text.slice(0, 200)}…` : text;
+}
+
+/** Sign in for real: the wallet signs a one-time challenge and the server checks it. */
+async function signIn(wallet: BrowserWallet, address: string) {
+  const challenge = await fetch("/api/auth/challenge", { method: "POST", cache: "no-store" });
+  if (!challenge.ok) throw new Error("err.signin");
+  const { message } = (await challenge.json()) as { message: string };
+  const signature = await wallet.signData(message, address);
+  const verify = await fetch("/api/auth/verify", {
+    method: "POST",
+    cache: "no-store",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ address, key: signature.key, signature: signature.signature }),
+  });
+  if (!verify.ok) throw new Error("err.signin");
+}
+
+async function signedInAs(): Promise<string | null> {
+  try {
+    const response = await fetch("/api/auth/session", { cache: "no-store" });
+    if (!response.ok) return null;
+    return ((await response.json()) as { address?: string }).address ?? null;
+  } catch {
+    return null;
+  }
+}
+
+async function waitForTx(provider: BlockfrostProvider, txHash: string, timeoutMs = 300_000) {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     try {
@@ -125,21 +191,47 @@ async function waitForTx(provider: BlockfrostProvider, txHash: string, timeoutMs
     } catch {
       // not indexed yet
     }
-    await new Promise((r) => setTimeout(r, 3_000));
+    await new Promise((r) => setTimeout(r, 1_500));
   }
-  throw new Error("The transaction was submitted but has not been confirmed yet. Check the explorer in a minute.");
+  throw new Error("err.expired");
+}
+
+/**
+ * A wallet that has not caught up still offers outputs the chain already spent. Building a
+ * transaction from them makes the network refuse it. Before building, check that every output
+ * the wallet offers is still unspent on the chain, and wait a little if it is not.
+ */
+async function waitForFreshWallet(session: Session, timeoutMs = 60_000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    try {
+      const [chainUtxos, offered] = await Promise.all([session.provider.fetchAddressUTxOs(session.address), session.wallet.getUtxos()]);
+      const onChain = new Set(chainUtxos.map((u) => `${u.input.txHash}#${u.input.outputIndex}`));
+      if (offered.every((u) => onChain.has(`${u.input.txHash}#${u.input.outputIndex}`))) return;
+    } catch {
+      return; // do not block the person if the check itself cannot run
+    }
+    await new Promise((r) => setTimeout(r, 1_500));
+  }
 }
 
 async function loadChain(session: Session): Promise<ChainState> {
   const { contract, provider, keyHash } = session;
-  const wallet = (await BrowserWallet.enable(session.walletId)) as BrowserWallet;
-  const [config, deposits, balance, block] = await Promise.all([
+  // Balances come from the chain itself, not from the wallet's own (slower) sync.
+  const [config, deposits, utxos, block] = await Promise.all([
     contract.readConfig(),
     contract.fetchDeposits(keyHash),
-    wallet.getBalance(),
+    provider.fetchAddressUTxOs(session.address),
     provider.get("blocks/latest"),
   ]);
-  const unit = (u: string) => balance.find((a) => a.unit === u)?.quantity ?? "0";
+  const totals = new Map<string, bigint>();
+  for (const utxo of utxos) {
+    for (const asset of utxo.output.amount) {
+      totals.set(asset.unit, (totals.get(asset.unit) ?? 0n) + BigInt(asset.quantity));
+    }
+  }
+  const unit = (u: string) => (totals.get(u) ?? 0n).toString();
+  const balance = [...totals].map(([u, quantity]) => ({ unit: u, quantity: quantity.toString() }));
   const passUnitPrefix = contract.scripts.pass.policyId + LABEL_USER;
   const ids = balance.filter((a) => a.unit.startsWith(passUnitPrefix)).map((a) => a.unit.slice(passUnitPrefix.length));
   const passes: ChainState["passes"] = [];
@@ -167,6 +259,7 @@ export function EstelaProvider({ children }: { children: ReactNode }) {
   const [chainError, setChainError] = useState<string | null>(null);
   const [connectError, setConnectError] = useState<string | null>(null);
   const [connecting, setConnecting] = useState(false);
+  const [signingIn, setSigningIn] = useState(false);
   const [tx, setTx] = useState<TxState>({ phase: "idle" });
   const sessionRef = useRef<Session | null>(null);
   sessionRef.current = session;
@@ -175,10 +268,10 @@ export function EstelaProvider({ children }: { children: ReactNode }) {
     fetch("/api/config", { cache: "no-store" })
       .then(async (response) => {
         const body = await response.json();
-        if (!response.ok) throw new Error(body.error ?? "The app is not configured yet");
+        if (!response.ok) throw new Error("err.config");
         setConfig(body as PublicConfig);
       })
-      .catch((error: unknown) => setConfigError(error instanceof Error ? error.message : String(error)));
+      .catch(() => setConfigError("err.config"));
   }, []);
 
   useEffect(() => {
@@ -200,36 +293,48 @@ export function EstelaProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  /**
+   * Sign in with a wallet. `resume` is the quiet reconnect after a reload: it reuses a session
+   * the server still holds for this address and never opens a signing prompt on its own.
+   */
   const connect = useCallback(
-    async (walletId: string) => {
+    async (walletId: string, resume = false) => {
       if (config === null) return;
       setConnecting(true);
       setConnectError(null);
       try {
         const wallet = (await BrowserWallet.enable(walletId)) as BrowserWallet;
         const expected = NETWORK_ID[config.network];
-        if ((await wallet.getNetworkId()) !== expected) {
-          throw new Error(`Your wallet is on the wrong network. Switch it to ${config.network} and connect again.`);
-        }
+        if ((await wallet.getNetworkId()) !== expected) throw new Error("err.wrongNetwork");
         const address = await wallet.getChangeAddress();
         const keyHash = deserializeAddress(address).pubKeyHash;
-        if (!keyHash) throw new Error("This wallet address has no payment key.");
+        if (!keyHash) throw new Error("err.noAccount");
+        if ((await signedInAs()) !== address) {
+          if (resume) return;
+          setSigningIn(true);
+          await signIn(wallet, address);
+        }
         const provider = new BlockfrostProvider(`${window.location.origin}/api/chain`);
         const contract = new EstelaContract({
           provider,
           network: config.network,
           wallet,
           settings: settingsRefFor(config.settings, expected),
+          // Room for the wallet's password prompt. The chain's "now" is the latest block, which
+          // can trail the clock by a block or two, so 60 s was not always enough.
+          txTtlMs: 3 * 60_000,
         });
         const info = BrowserWallet.getInstalledWallets().find((w) => w.id === walletId);
-        const next: Session = { walletId, walletName: info?.name ?? walletId, address, keyHash, contract, provider };
+        const next: Session = { walletId, wallet, walletName: info?.name ?? walletId, address, keyHash, contract, provider };
         sessionRef.current = next;
         setSession(next);
+        writeStored(REMEMBERED_WALLET, walletId);
         await refresh();
       } catch (error) {
-        setConnectError(friendly(error));
+        if (!resume) setConnectError(friendly(error));
       } finally {
         setConnecting(false);
+        setSigningIn(false);
       }
     },
     [config, refresh],
@@ -239,7 +344,31 @@ export function EstelaProvider({ children }: { children: ReactNode }) {
     sessionRef.current = null;
     setSession(null);
     setChain(null);
+    writeStored(REMEMBERED_WALLET, null);
+    void fetch("/api/auth/session", { method: "DELETE", cache: "no-store" });
   }, []);
+
+  const [tripId, setTripState] = useState<string | null>(null);
+  useEffect(() => {
+    if (config === null || tripId !== null) return;
+    const saved = readStored(REMEMBERED_TRIP);
+    const known = (id: string | null) => id !== null && config.destinations.some((d) => d.id === id);
+    setTripState(known(saved) ? saved : (config.routeIds[0] ?? config.destinations[0]?.id ?? null));
+  }, [config, tripId]);
+  const setTripId = useCallback((id: string) => {
+    setTripState(id);
+    writeStored(REMEMBERED_TRIP, id);
+  }, []);
+
+  // Reconnect on its own to the wallet the visitor already authorized, so a reload does not
+  // lose the session. A wallet that was authorized before does not ask again.
+  const triedAutoConnect = useRef(false);
+  useEffect(() => {
+    if (triedAutoConnect.current || config === null || wallets.length === 0 || session !== null) return;
+    triedAutoConnect.current = true;
+    const saved = readStored(REMEMBERED_WALLET);
+    if (saved !== null && wallets.some((w) => w.id === saved)) void connect(saved, true);
+  }, [config, wallets, session, connect]);
 
   // Keep the screen in step with the chain.
   useEffect(() => {
@@ -249,32 +378,39 @@ export function EstelaProvider({ children }: { children: ReactNode }) {
   }, [session, refresh]);
 
   const startTx = useCallback(async (plan: TxPlan) => {
-    setTx({ phase: "building", plan });
-    try {
-      const built = await plan.build();
-      setTx({ phase: "review", plan, built });
-    } catch (error) {
-      setTx({ phase: "error", plan, message: friendly(error) });
-    }
+    setTx({ phase: "review", plan });
   }, []);
 
   const confirmTx = useCallback(async () => {
     const state = tx;
     const current = sessionRef.current;
     if (state.phase !== "review" || current === null) return;
-    const { plan, built } = state;
+    const { plan } = state;
+    let step: "building" | "signing" | "submitting" | "confirming" = "building";
     try {
+      setTx({ phase: "building", plan });
+      await waitForFreshWallet(current);
+      const built = await plan.build();
+      step = "signing";
       setTx({ phase: "signing", plan, built });
       await built.sign();
+      step = "submitting";
       setTx({ phase: "submitting", plan, built });
       await built.submit();
+      step = "confirming";
       setTx({ phase: "confirming", plan, built });
       await waitForTx(current.provider, built.txHash);
-      await refresh();
+      // No need to wait for the wallet here: the next transaction checks that the wallet caught up
+      // (waitForFreshWallet) before it is built.
+      // Tell the person right away; the balances catch up in the background.
       setTx({ phase: "done", plan, txHash: built.txHash });
+      void refresh();
       plan.onDone?.(built.txHash);
     } catch (error) {
-      setTx({ phase: "error", plan, message: friendly(error) });
+      const base = friendly(error);
+      const message = step === "submitting" && base !== "err.cancelled" ? "err.rejected" : base;
+      if (message === "err.rejected") console.warn("submit refused:", base);
+      setTx({ phase: "error", plan, message });
     }
   }, [tx, refresh]);
 
@@ -290,6 +426,7 @@ export function EstelaProvider({ children }: { children: ReactNode }) {
       chainError,
       connectError,
       connecting,
+      signingIn,
       connect,
       disconnect,
       refresh,
@@ -297,8 +434,10 @@ export function EstelaProvider({ children }: { children: ReactNode }) {
       startTx,
       confirmTx,
       closeTx,
+      tripId,
+      setTripId,
     }),
-    [config, configError, wallets, session, chain, chainError, connectError, connecting, connect, disconnect, refresh, tx, startTx, confirmTx, closeTx],
+    [config, configError, wallets, session, chain, chainError, connectError, connecting, signingIn, connect, disconnect, refresh, tx, startTx, confirmTx, closeTx, tripId, setTripId],
   );
 
   return <EstelaCtx.Provider value={value}>{children}</EstelaCtx.Provider>;

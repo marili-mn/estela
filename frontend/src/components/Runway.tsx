@@ -1,6 +1,6 @@
-import { PlaneIcon } from "./Logo";
+import { PlaneMark } from "./Logo";
 
-/** The progress toward "Cleared" drawn as a plane on a runway leaving a contrail. */
+/** Progress toward "Cleared" drawn as a plane rolling down a runway, leaving its contrail. */
 export function Runway({ progressBps, cleared }: { progressBps: number; cleared: boolean }) {
   const percent = Math.min(100, Math.max(0, progressBps / 100));
   return (
@@ -14,8 +14,8 @@ export function Runway({ progressBps, cleared }: { progressBps: number; cleared:
     >
       <div className="track" />
       <div className="trail" style={{ width: `${percent}%` }} />
-      <div className="plane" style={{ left: `${percent}%` }}>
-        <PlaneIcon size={36} />
+      <div className="plane" style={{ left: `calc(17px + (100% - 34px) * ${percent / 100})` }}>
+        <PlaneMark size={34} angle={90} />
       </div>
     </div>
   );

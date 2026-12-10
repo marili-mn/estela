@@ -44,7 +44,16 @@ export function routeTitle(dest: { country: string; visa: { name: string } } | u
   return dest ? `${dest.country} · ${dest.visa.name}` : id;
 }
 
+const explorerHost = (network: string) => (network === "mainnet" ? "cardanoscan.io" : `${network}.cardanoscan.io`);
+
 export function explorerTx(network: string, hash: string): string {
-  const host = network === "mainnet" ? "cardanoscan.io" : `${network}.cardanoscan.io`;
-  return `https://${host}/transaction/${hash}`;
+  return `https://${explorerHost(network)}/transaction/${hash}`;
+}
+
+export function explorerAddress(network: string, address: string): string {
+  return `https://${explorerHost(network)}/address/${address}`;
+}
+
+export function explorerPolicy(network: string, policyId: string): string {
+  return `https://${explorerHost(network)}/tokenPolicy/${policyId}`;
 }

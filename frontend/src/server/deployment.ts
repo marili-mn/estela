@@ -32,9 +32,12 @@ export async function loadDeployment(): Promise<Deployment> {
   return data;
 }
 
-/** The destination records for the routes the deployment offers, validated against the schema. */
-export async function loadDestinations(routeIds: readonly string[]): Promise<Destination[]> {
+/**
+ * Destination records validated against the schema: only `ids` when given, otherwise all of
+ * them (every destination can be planned; only the deployment's routes can issue a Pass).
+ */
+export async function loadDestinations(ids?: readonly string[]): Promise<Destination[]> {
   const raw = await readFile(path.join(root(), "data", "destinations.json"), "utf8");
   const all = parseDestinations(JSON.parse(raw));
-  return all.filter((d) => routeIds.includes(d.id));
+  return ids === undefined ? all : all.filter((d) => ids.includes(d.id));
 }

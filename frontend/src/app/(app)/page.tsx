@@ -2,30 +2,40 @@
 
 import { useState } from "react";
 
+import { AccountsScreen } from "@/components/AccountsScreen";
 import { AppShell, type Tab } from "@/components/AppShell";
-import { ConnectScreen } from "@/components/ConnectScreen";
 import { PassScreen } from "@/components/PassScreen";
-import { RouteScreen } from "@/components/RouteScreen";
-import { WalletScreen } from "@/components/WalletScreen";
+import { SettingsScreen } from "@/components/SettingsScreen";
+import { SignIn } from "@/components/SignIn";
+import { Splash } from "@/components/Splash";
+import { TripScreen } from "@/components/TripScreen";
 import { useEstela } from "@/lib/estela-context";
 
 export default function Home() {
   const { session } = useEstela();
-  const [tab, setTab] = useState<Tab>("route");
-
-  if (session === null) {
-    return (
-      <AppShell>
-        <ConnectScreen />
-      </AppShell>
-    );
-  }
+  const [tab, setTab] = useState<Tab>("trip");
 
   return (
-    <AppShell tab={tab} onTab={setTab}>
-      {tab === "route" && <RouteScreen go={setTab} />}
-      {tab === "wallet" && <WalletScreen />}
-      {tab === "pass" && <PassScreen go={setTab} />}
-    </AppShell>
+    <>
+      <Splash />
+      {session === null ? (
+        <AppShell>
+          <SignIn />
+        </AppShell>
+      ) : (
+        <AppShell
+          tab={tab}
+          onTab={(next) => {
+            setTab(next);
+            window.scrollTo({ top: 0 });
+          }}
+        >
+          {tab === "trip" && <TripScreen go={setTab} />}
+          {tab === "accounts" && <AccountsScreen />}
+          {tab === "pass" && <PassScreen go={setTab} />}
+          {tab === "settings" && <SettingsScreen />}
+        </AppShell>
+      )}
+    </>
   );
 }
