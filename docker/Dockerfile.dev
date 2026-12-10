@@ -1,6 +1,6 @@
-# Isolated development image for Estela: Node 22, just, Aiken, Yaci DevKit and cardano-init.
+# Isolated development image for Estela: Node 26, just, Aiken, Yaci DevKit and cardano-init.
 # Used through compose.yaml (project "estela"); nothing is installed on the host.
-FROM node:22-bookworm
+FROM node:26.15.0-bookworm
 
 ARG JUST_VERSION=1.40.0
 ARG AIKEN_VERSION=v1.1.24

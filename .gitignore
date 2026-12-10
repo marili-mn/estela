@@ -14,6 +14,14 @@ node_modules/
 # connection seam and is committed.
 off-chain/.env
 
+# Build output of `just build` (regenerated from on-chain/)
+blueprint/plutus.json
+
+# Local devnet runtime files
+devnet/.yaci-devnet.log
+devnet/logs/
+off-chain/settings.json
+
 # IDE
 .idea/
 .vscode/

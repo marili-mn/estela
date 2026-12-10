@@ -12,9 +12,15 @@ services:
     labels:
       project: estela
     working_dir: /workspace
+    environment:
+      # The node image exports NODE_VERSION (the Node.js version). Yaci DevKit is a Spring Boot app,
+      # so that variable overrides its own `node.version` (the cardano-node version) and it tries to
+      # download a cardano-node release that does not exist. Pin it to Yaci's bundled default.
+      NODE_VERSION: "11.0.1"
     volumes:
       - .:/workspace
       - estela-aiken-cache:/root/.aiken
+      - estela-yaci-cache:/root/.yaci-cli
     networks:
       - estela-net
 
@@ -23,5 +29,7 @@ networks:
     name: estela-net
 
 volumes:
+  estela-yaci-cache:
+    name: estela-yaci-cache
   estela-aiken-cache:
     name: estela-aiken-cache
