@@ -1,0 +1,532 @@
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* Estela design tokens. Night sky, a white contrail, runway amber for actions and
+   green only for "Cleared". Mobile first: everything below is the phone layout and
+   the page simply gets a wider centered column on larger screens. */
+:root {
+  --bg: #0b1020;
+  --surface: #141b33;
+  --surface-2: #1c2547;
+  --line: #2b3560;
+  --trail: #f4f6fb;
+  --muted: #9aa6c7;
+  --accent: #ffb020;
+  --accent-ink: #1a1200;
+  --cleared: #2bd576;
+  --danger: #ff5a5f;
+  --font-display: "Space Grotesk Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --chamfer: 14px;
+  --dock-h: 68px;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--trail);
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  background:
+    radial-gradient(120% 60% at 80% -10%, #1d2a5a55 0%, transparent 60%),
+    var(--bg);
+}
+
+a {
+  color: var(--accent);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Focus rings are drawn inside the shape so clip-path never hides them. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* ---------- layout ---------- */
+.app {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px 16px calc(var(--dock-h) + 28px);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cleared);
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 1.9rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+.stack {
+  display: grid;
+  gap: 14px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* ---------- chamfered cards ---------- */
+.card {
+  position: relative;
+  padding: 18px;
+  background: var(--surface);
+  clip-path: polygon(
+    var(--chamfer) 0,
+    calc(100% - var(--chamfer)) 0,
+    100% var(--chamfer),
+    100% calc(100% - var(--chamfer)),
+    calc(100% - var(--chamfer)) 100%,
+    var(--chamfer) 100%,
+    0 calc(100% - var(--chamfer)),
+    0 var(--chamfer)
+  );
+}
+
+.card.accent {
+  background: linear-gradient(160deg, #20305f, var(--surface));
+}
+
+.label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.big {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--accent-ink);
+  background: var(--accent);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn.ghost {
+  color: var(--trail);
+  background: var(--surface-2);
+}
+
+.btn.cleared {
+  background: var(--cleared);
+  color: #04200f;
+}
+
+.btn.block {
+  width: 100%;
+}
+
+.btn.small {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 0.85rem;
+}
+
+/* ---------- forms ---------- */
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.input {
+  min-height: 48px;
+  padding: 0 14px;
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+/* ---------- route chips and dock ---------- */
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.pill {
+  flex: none;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.pill[aria-pressed="true"] {
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  width: min(448px, calc(100% - 32px));
+  height: var(--dock-h);
+  padding: 8px;
+  background: #101730ee;
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+
+.dock button {
+  flex: 1;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dock button[aria-current="page"] {
+  background: var(--surface-2);
+  color: var(--trail);
+}
+
+/* ---------- runway ---------- */
+.runway {
+  position: relative;
+  height: 64px;
+  margin: 14px 0 6px;
+}
+
+.runway .track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 40px;
+  height: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.runway .track::after {
+  content: "";
+  position: absolute;
+  inset: 3px 10px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 10px, transparent 10px 20px);
+  opacity: 0.8;
+}
+
+.runway .trail {
+  position: absolute;
+  left: 0;
+  top: 40px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffffff00, var(--trail));
+  transition: width 0.8s ease;
+}
+
+.runway.cleared .trail {
+  background: linear-gradient(90deg, #2bd57600, var(--cleared));
+}
+
+.runway .plane {
+  position: absolute;
+  top: 8px;
+  width: 36px;
+  height: 36px;
+  margin-left: -18px;
+  color: var(--accent);
+  transition: left 0.8s ease;
+}
+
+.runway.cleared .plane {
+  color: var(--cleared);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .runway .trail,
+  .runway .plane {
+    transition: none;
+  }
+}
+
+/* ---------- waypoints ---------- */
+.waypoints {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.waypoints li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.waypoints .pin {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+}
+
+.waypoints li.done .pin {
+  background: var(--cleared);
+  border-color: var(--cleared);
+}
+
+/* ---------- boarding pass ---------- */
+.pass {
+  position: relative;
+  display: grid;
+  background: linear-gradient(160deg, #ffffff, #dfe6ff);
+  color: #0b1020;
+  clip-path: polygon(
+    var(--chamfer) 0,
+    calc(100% - var(--chamfer)) 0,
+    100% var(--chamfer),
+    100% calc(100% - var(--chamfer)),
+    calc(100% - var(--chamfer)) 100%,
+    var(--chamfer) 100%,
+    0 calc(100% - var(--chamfer)),
+    0 var(--chamfer)
+  );
+}
+
+.pass .main {
+  padding: 18px 18px 14px;
+}
+
+.pass .stub {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px 18px;
+  border-top: 2px dashed #9aa6c7;
+}
+
+.pass .stub::before,
+.pass .stub::after {
+  content: "";
+  position: absolute;
+  top: -13px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.pass .stub::before {
+  left: -12px;
+}
+
+.pass .stub::after {
+  right: -12px;
+}
+
+.pass .cleared-stamp {
+  display: inline-block;
+  padding: 4px 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #04703a;
+  border: 2px solid #04703a;
+  border-radius: 6px;
+  transform: rotate(-4deg);
+}
+
+.pass .label {
+  color: #46517a;
+}
+
+.pass .qr {
+  width: 96px;
+  height: 96px;
+  flex: none;
+  background: #fff;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* ---------- sheet ---------- */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  align-items: end;
+  background: #050816bb;
+}
+
+.sheet {
+  width: min(480px, 100%);
+  max-height: 86dvh;
+  margin: 0 auto;
+  overflow: auto;
+  padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-radius: 22px 22px 0 0;
+}
+
+.sheet h2 {
+  font-size: 1.3rem;
+}
+
+.lines {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.lines li {
+  padding: 10px 12px;
+  background: var(--bg);
+  border-radius: 8px;
+}
+
+.error {
+  color: var(--danger);
+}
+
+.notice {
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  background: var(--bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+}
+
+.qr-img {
+  display: block;
+  width: 168px;
+  height: 168px;
+  margin: 8px auto;
+  background: #fff;
+  padding: 8px;
+}
+
+.copy {
+  word-break: break-all;
+  font-size: 0.75rem;
+}
+
+.empty {
+  text-align: center;
+  padding: 28px 12px;
+}

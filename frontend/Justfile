@@ -1,0 +1,30 @@
+# Frontend component of Estela (Next.js, mobile first). Part of estela.
+#
+# Reads the same connection seam as the other components: frontend/.env.local first, then the
+# shared ../.env (copy ../.env.example to ../.env and add your Demeter key). The key stays on
+# the server; the browser only talks to /api/chain.
+
+# Install dependencies only when needed (node_modules missing or package files changed).
+_install:
+    @if [ ! -d node_modules ] || [ package-lock.json -nt node_modules ] || [ package.json -nt node_modules ]; then npm install --no-fund --no-audit --loglevel=error; fi
+
+# The app imports the off-chain library from its built `dist/`.
+_off-chain:
+    @just -f ../off-chain/Justfile build
+
+build: _off-chain _install
+    @npm run --silent build
+
+test: _install
+    @npm run --silent test
+
+# Build and serve the app on http://localhost:3000
+start: build
+    npm run start
+
+# Development server with hot reload on http://localhost:3000
+dev: _off-chain _install
+    npm run dev
+
+clean:
+    @rm -rf node_modules .next

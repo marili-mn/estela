@@ -24,6 +24,21 @@ services:
     networks:
       - estela-net
 
+  web:
+    image: estela-dev:local
+    labels:
+      project: estela
+    working_dir: /workspace
+    environment:
+      NODE_VERSION: "11.0.1"
+    volumes:
+      - .:/workspace
+    networks:
+      - estela-net
+    ports:
+      - "127.0.0.1:3417:3000"
+    command: just -f frontend/Justfile dev
+
 networks:
   estela-net:
     name: estela-net
