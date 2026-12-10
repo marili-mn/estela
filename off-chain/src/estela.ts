@@ -146,6 +146,55 @@ export async function readPassFacts(
   return { facts: decodePassDatum(holder.output.plutusData!), txHash: holder.input.txHash };
 }
 
+/**
+ * The deposits held in the vault, optionally only those of `owner`. Only outputs carrying the
+ * authentic deposit token count. Pure read: a server can use it to show a Pass's live status.
+ */
+export async function fetchVaultDeposits(
+  fetcher: IFetcher,
+  scripts: EstelaScripts,
+  owner?: string,
+): Promise<(Deposit & { utxo: UTxO })[]> {
+  const utxos = await fetcher.fetchAddressUTxOs(scripts.vault.address, scripts.depositUnit);
+  const deposits: (Deposit & { utxo: UTxO })[] = [];
+  for (const utxo of utxos) {
+    if (utxo.output.plutusData === undefined) continue;
+    const datum = decodeDepositDatum(utxo.output.plutusData);
+    if (owner !== undefined && datum.owner !== owner) continue;
+    const tusd = utxo.output.amount.find((a) => a.unit === scripts.tusdUnit);
+    deposits.push({
+      ...datum,
+      amount: BigInt(tusd?.quantity ?? "0"),
+      ref: { txHash: utxo.input.txHash, outputIndex: utxo.input.outputIndex },
+      utxo,
+    });
+  }
+  return deposits;
+}
+
+/**
+ * Whether the holder's token of a Pass still exists. Burning it (Revoke) withdraws the Pass;
+ * the reference token, which holds the data, can never move, so it alone proves nothing.
+ */
+export async function passIsActive(
+  fetcher: { get(url: string): Promise<unknown> },
+  scripts: EstelaScripts,
+  passId: string,
+): Promise<boolean> {
+  if (!/^[0-9a-f]{56}$/.test(passId)) return false;
+  try {
+    const asset = (await fetcher.get(`assets/${scripts.pass.policyId}${LABEL_USER}${passId}`)) as {
+      quantity?: string;
+    };
+    return BigInt(asset.quantity ?? "0") > 0n;
+  } catch (error) {
+    // Never minted: the provider answers 404. Any other failure is not an answer about the
+    // Pass, so it must not be reported as "withdrawn".
+    if (/404|not found/i.test(error instanceof Error ? error.message : JSON.stringify(error))) return false;
+    throw error;
+  }
+}
+
 export class EstelaContract {
   private readonly provider: EstelaProvider;
   private readonly wallet: TxWallet;
@@ -285,24 +334,7 @@ export class EstelaContract {
 
   /** The deposits in the vault, optionally only those of `owner`. */
   async fetchDeposits(owner?: string): Promise<(Deposit & { utxo: UTxO })[]> {
-    const utxos = await this.provider.fetchAddressUTxOs(
-      this.scripts.vault.address,
-      this.scripts.depositUnit,
-    );
-    const deposits: (Deposit & { utxo: UTxO })[] = [];
-    for (const utxo of utxos) {
-      if (utxo.output.plutusData === undefined) continue;
-      const datum = decodeDepositDatum(utxo.output.plutusData);
-      if (owner !== undefined && datum.owner !== owner) continue;
-      const tusd = utxo.output.amount.find((a) => a.unit === this.scripts.tusdUnit);
-      deposits.push({
-        ...datum,
-        amount: BigInt(tusd?.quantity ?? "0"),
-        ref: { txHash: utxo.input.txHash, outputIndex: utxo.input.outputIndex },
-        utxo,
-      });
-    }
-    return deposits;
+    return fetchVaultDeposits(this.provider, this.scripts, owner);
   }
 
   /** Withdraw deposits whose lock has ended. Burns their deposit tokens. */
