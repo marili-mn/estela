@@ -5,13 +5,16 @@
 set -u
 cd "$(dirname "$0")/.."
 status=0
-trap 'for f in validators/pass.ak validators/vault.ak; do [ -f "/tmp/orig-$(basename $f)" ] && cp "/tmp/orig-$(basename $f)" "$f"; done' EXIT
+# Always restore the validators, even on Ctrl-C or kill: keep pristine copies and put them back.
+PRISTINE=$(mktemp -d)
+cp validators/pass.ak validators/vault.ak "$PRISTINE"/
+restore() { cp "$PRISTINE"/pass.ak "$PRISTINE"/vault.ak validators/; }
+trap restore EXIT INT TERM HUP
 
 run() { # file sed-expr label expected-test
   local f="$1" expr="$2" label="$3" expect="$4"
-  cp "$f" "/tmp/orig-$(basename $f)"
   sed -i "$expr" "$f"
-  if cmp -s "$f" "/tmp/orig-$(basename $f)"; then echo "NOCHANGE  $label (sed did not match)"; cp "/tmp/orig-$(basename $f)" "$f"; status=1; return; fi
+  if cmp -s "$f" "$PRISTINE/$(basename $f)"; then echo "NOCHANGE  $label (sed did not match)"; status=1; return; fi
   out=$(aiken check 2>&1)
   failed=$(printf '%s\n' "$out" | node -e '
 let s=require("fs").readFileSync(0,"utf8");const i=s.indexOf("\n{");
@@ -19,7 +22,7 @@ if(i<0){console.log("COMPILE-ERROR");process.exit(0)}
 const j=JSON.parse(s.slice(i,s.lastIndexOf("}")+1));
 const f=[];for(const m of j.modules)for(const t of m.tests)if(t.status!=="pass")f.push(t.title);
 console.log(f.join(","))')
-  cp "/tmp/orig-$(basename $f)" "$f"
+  cp "$PRISTINE/$(basename $f)" "$f"
   if printf '%s' "$failed" | grep -q "$expect"; then echo "CAUGHT    $label -> $failed"; else status=1; echo "MISSED    $label (expected $expect) got: [$failed]"; fi
 }
 
