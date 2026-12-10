@@ -7,11 +7,19 @@
 use aiken/collection/dict
 use aiken/collection/list
 use aiken/crypto.{VerificationKeyHash}
+use aiken/interval
 use aiken/math
 use aiken/primitive/bytearray
 use cardano/address
-use cardano/assets.{AssetName, PolicyId, quantity_of}
-use cardano/transaction.{InlineDatum, Input, OutputReference, Transaction}
+use cardano/assets.{AssetName, PolicyId, add, from_lovelace, quantity_of}
+use cardano/transaction.{
+  InlineDatum, Input, Output, OutputReference, Transaction,
+}
+use estela/fixtures.{
+  deposit_datum, deposit_input, deposit_value, fake_deposit_input, owner,
+  pass_hash, plain_output, ref, route, route_id, settings_input, settings_name,
+  settings_policy, stranger, token, tx_between, tx_id, vault_hash,
+}
 use estela/settings
 use estela/time
 use estela/types.{DepositDatum, PassDatum, PassExtra, Route, deposit_token}
@@ -149,4 +157,307 @@ validator pass(
   else(_) {
     fail
   }
+}
+
+// --------------------------------- TESTS --------------------------------------
+
+fn suffix() -> ByteArray {
+  bytearray.take(tx_id, 20)
+}
+
+fn reference_name() -> ByteArray {
+  bytearray.concat(label_reference, suffix())
+}
+
+fn user_name() -> ByteArray {
+  bytearray.concat(label_user, suffix())
+}
+
+fn pass_datum(amount: Int, oldest: Int, issued_at: Int) -> PassDatum {
+  PassDatum {
+    metadata: [Pair("name", "Estela Pass")],
+    version: 1,
+    extra: PassExtra {
+      route_id,
+      owner,
+      amount,
+      oldest_start: oldest,
+      issued_at,
+    },
+  }
+}
+
+fn good_settings() -> Input {
+  settings_input(settings_name, False, [route()])
+}
+
+/// One seasoned deposit of 1500 locked from 1000 to 5000.
+fn good_deposit() -> Input {
+  deposit_input(0, deposit_datum(owner, 1000, 5000), deposit_value(1500))
+}
+
+fn pass_tx(
+  refs: List<Input>,
+  lower: Int,
+  upper: Int,
+  datum: PassDatum,
+) -> Transaction {
+  Transaction {
+    ..tx_between(lower, upper),
+    reference_inputs: refs,
+    extra_signatories: [owner],
+    mint: token(pass_hash, reference_name(), 1)
+      |> add(pass_hash, user_name(), 1),
+    outputs: [
+      Output {
+        address: address.from_script(pass_hash),
+        value: from_lovelace(2_000_000) |> add(pass_hash, reference_name(), 1),
+        datum: InlineDatum(datum),
+        reference_script: None,
+      },
+      plain_output(
+        owner,
+        from_lovelace(2_000_000) |> add(pass_hash, user_name(), 1),
+      ),
+    ],
+  }
+}
+
+fn issue_for(who: ByteArray, id: ByteArray, tx: Transaction) -> Bool {
+  pass.mint(
+    vault_hash,
+    settings_policy,
+    settings_name,
+    Issue { owner: who, route_id: id },
+    pass_hash,
+    tx,
+  )
+}
+
+fn issue(tx: Transaction) -> Bool {
+  issue_for(owner, route_id, tx)
+}
+
+test issue_ok() {
+  issue(
+    pass_tx(
+      [good_settings(), good_deposit()],
+      1200,
+      1300,
+      pass_datum(1500, 1000, 1200),
+    ),
+  )
+}
+
+// Two seasoned deposits add up; the Pass records the oldest start.
+test issue_sums_seasoned_deposits_ok() {
+  let second = deposit_input(
+    1,
+    deposit_datum(owner, 1050, 5000),
+    deposit_value(600),
+  )
+  let first = deposit_input(
+    0,
+    deposit_datum(owner, 1000, 5000),
+    deposit_value(600),
+  )
+  issue(
+    pass_tx(
+      [good_settings(), first, second],
+      1200,
+      1300,
+      pass_datum(1200, 1000, 1200),
+    ),
+  )
+}
+
+// T8b: deposits that have not been locked long enough do not count.
+test pass_too_early_fails() fail {
+  issue(
+    pass_tx(
+      [good_settings(), good_deposit()],
+      1050,
+      1060,
+      pass_datum(0, 1060, 1050),
+    ),
+  )
+}
+
+// T4: fresh money never inherits an older holding period. 600 seasoned + 600
+// fresh is 1200 in the vault, but only the seasoned 600 counts: below the minimum.
+test pass_counts_only_seasoned_deposits() fail {
+  let seasoned = deposit_input(
+    0,
+    deposit_datum(owner, 1000, 5000),
+    deposit_value(600),
+  )
+  let fresh = deposit_input(
+    1,
+    deposit_datum(owner, 1250, 5000),
+    deposit_value(600),
+  )
+  issue(
+    pass_tx(
+      [good_settings(), seasoned, fresh],
+      1200,
+      1300,
+      pass_datum(600, 1000, 1200),
+    ),
+  )
+}
+
+// A deposit that is no longer locked when the Pass is issued does not count.
+test pass_unlocked_deposit_fails() fail {
+  let expiring = deposit_input(
+    0,
+    deposit_datum(owner, 1000, 1250),
+    deposit_value(1500),
+  )
+  issue(
+    pass_tx([good_settings(), expiring], 1200, 1300, pass_datum(0, 1300, 1200)),
+  )
+}
+
+// T9: not enough funds in the vault.
+test pass_low_amount_fails() fail {
+  let small = deposit_input(
+    0,
+    deposit_datum(owner, 1000, 5000),
+    deposit_value(500),
+  )
+  issue(
+    pass_tx([good_settings(), small], 1200, 1300, pass_datum(500, 1000, 1200)),
+  )
+}
+
+// T10: the emergency stop blocks new Passes.
+test pass_when_paused_fails() fail {
+  issue(
+    pass_tx(
+      [settings_input(settings_name, True, [route()]), good_deposit()],
+      1200,
+      1300,
+      pass_datum(1500, 1000, 1200),
+    ),
+  )
+}
+
+// T7: rules from a UTxO without the authentic Settings token are ignored.
+test pass_fake_settings_fails() fail {
+  issue(
+    pass_tx(
+      [settings_input("fake", False, [route()]), good_deposit()],
+      1200,
+      1300,
+      pass_datum(1500, 1000, 1200),
+    ),
+  )
+}
+
+// T8: another person's deposits never count towards my Pass.
+test pass_foreign_deposit_fails() fail {
+  let theirs = deposit_input(
+    0,
+    deposit_datum(stranger, 1000, 5000),
+    deposit_value(1500),
+  )
+  issue(
+    pass_tx([good_settings(), theirs], 1200, 1300, pass_datum(0, 1300, 1200)),
+  )
+}
+
+// T5: a UTxO at the vault without the authentic deposit token does not count.
+test pass_fake_deposit_fails() fail {
+  let fake = fake_deposit_input(0, deposit_datum(owner, 1000, 5000), 1500)
+  issue(pass_tx([good_settings(), fake], 1200, 1300, pass_datum(0, 1300, 1200)))
+}
+
+test pass_unknown_route_fails() fail {
+  issue_for(
+    owner,
+    "nowhere",
+    pass_tx(
+      [good_settings(), good_deposit()],
+      1200,
+      1300,
+      pass_datum(1500, 1000, 1200),
+    ),
+  )
+}
+
+test pass_unsigned_fails() fail {
+  let tx = Transaction {
+    ..pass_tx(
+      [good_settings(), good_deposit()],
+      1200,
+      1300,
+      pass_datum(1500, 1000, 1200),
+    ),
+    extra_signatories: [],
+  }
+  issue(tx)
+}
+
+// The Pass data is fixed by the policy: a tampered datum is rejected.
+test pass_tampered_datum_fails() fail {
+  issue(
+    pass_tx(
+      [good_settings(), good_deposit()],
+      1200,
+      1300,
+      pass_datum(999_999, 1000, 1200),
+    ),
+  )
+}
+
+// T11: no extra tokens can be minted alongside the Pass.
+test pass_mints_extra_fails() fail {
+  let base = pass_tx(
+    [good_settings(), good_deposit()],
+    1200,
+    1300,
+    pass_datum(1500, 1000, 1200),
+  )
+  issue(Transaction { ..base, mint: base.mint |> add(pass_hash, "extra", 1) })
+}
+
+// T12: an unbounded validity range cannot prove anything about time.
+test pass_unbounded_range_fails() fail {
+  let base = pass_tx(
+    [good_settings(), good_deposit()],
+    1200,
+    1300,
+    pass_datum(1500, 1000, 1200),
+  )
+  issue(Transaction { ..base, validity_range: interval.everything })
+}
+
+test revoke_ok() {
+  let tx = Transaction {
+    ..tx_between(0, 1),
+    mint: token(pass_hash, reference_name(), -1)
+      |> add(pass_hash, user_name(), -1),
+  }
+  pass.mint(vault_hash, settings_policy, settings_name, Revoke, pass_hash, tx)
+}
+
+test revoke_cannot_mint_fails() fail {
+  let tx = Transaction {
+    ..tx_between(0, 1),
+    mint: token(pass_hash, user_name(), 1),
+  }
+  pass.mint(vault_hash, settings_policy, settings_name, Revoke, pass_hash, tx)
+}
+
+// The reference output is immutable: it can never be spent.
+test pass_reference_is_unspendable() {
+  !pass.spend(
+    vault_hash,
+    settings_policy,
+    settings_name,
+    None,
+    Void,
+    ref(0),
+    tx_between(0, 1),
+  )
 }
