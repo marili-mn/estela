@@ -5,6 +5,10 @@ dist/
 # Generated code (e.g. blueprint bundled into the off-chain library)
 *.generated.ts
 
+# Build output of `just build` (regenerated from on-chain/)
+blueprint/plutus.json
+on-chain/plutus.json
+
 # Dependencies
 node_modules/
 
@@ -14,11 +18,9 @@ node_modules/
 # connection seam and is committed.
 off-chain/.env
 
-# Build output of `just build` (regenerated from on-chain/)
-blueprint/plutus.json
-
 # Local devnet runtime files
 devnet/.yaci-devnet.log
+devnet/yaci-cli.history
 devnet/logs/
 off-chain/settings.json
 
@@ -31,5 +33,3 @@ off-chain/settings.json
 # OS
 .DS_Store
 Thumbs.db
-on-chain/plutus.json
-devnet/yaci-cli.history
