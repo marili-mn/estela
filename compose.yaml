@@ -1,0 +1,27 @@
+# Isolated dev environment. Everything is namespaced "estela" so it never touches other projects.
+#   docker compose run --rm dev just build
+#   docker compose run --rm dev just test
+name: estela
+
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.dev
+    image: estela-dev:local
+    labels:
+      project: estela
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+      - estela-aiken-cache:/root/.aiken
+    networks:
+      - estela-net
+
+networks:
+  estela-net:
+    name: estela-net
+
+volumes:
+  estela-aiken-cache:
+    name: estela-aiken-cache
