@@ -31,3 +31,5 @@ off-chain/settings.json
 # OS
 .DS_Store
 Thumbs.db
+on-chain/plutus.json
+devnet/yaci-cli.history
