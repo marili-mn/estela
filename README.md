@@ -28,7 +28,7 @@ Estela shows public requirements with their official sources. It is not immigrat
 ## Running it
 
 ```bash
-cp off-chain/.env.example off-chain/.env   # add your keys
+cp off-chain/.env.example off-chain/.env.local   # add your keys (gitignored)
 just build
 just test
 just frontend                              # coming soon
@@ -113,4 +113,4 @@ The active network is controlled by a single variable — `CARDANO_NETWORK` in [
 ```bash
 CARDANO_NETWORK=preview
 ```
-To target a different network, edit that one line to `preview`, `preprod`, or `mainnet` and re-run your component's `just` task. Public networks also require a [Demeter](https://demeter.run) API key for that network (`DEMETER_API_KEY`) — set it alongside `CARDANO_NETWORK` in `.env`.
+To target a different network, edit that one line to `preview`, `preprod`, or `mainnet` and re-run your component's `just` task. Public networks also require a [Demeter](https://demeter.run) API key for that network (`DEMETER_API_KEY`). Put it in `off-chain/.env.local` (gitignored, copied from `off-chain/.env.example`), never in the root `.env`: that file is committed and must hold no secrets.
