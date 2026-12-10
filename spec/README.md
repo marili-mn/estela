@@ -21,5 +21,8 @@ against: if the code and the spec disagree, one of them is wrong.
 
 ## Documents
 
-- [`giftcard.md`](giftcard.md): the gift-card example protocol shipped with the
-  generated project. Replace it with your own protocol's spec.
+- [`estela.md`](estela.md): the Estela protocol (vault, Estela Pass, rules in Settings, Fuel).
+- [`threat-model.md`](threat-model.md): threats and the tests that cover them.
+- [`architecture.md`](architecture.md): components, decisions (ADRs) and design tokens.
+- [`giftcard.md`](giftcard.md): the gift-card example shipped with the generated
+  project. Kept as reference until Estela replaces it.
