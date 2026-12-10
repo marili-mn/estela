@@ -30,7 +30,7 @@ export function DestinationPicker({
     const q = query.trim().toLowerCase();
     const byCountry = new Map<string, Destination[]>();
     for (const d of destinations) {
-      if (q && !`${d.country} ${d.visa.name} ${d.visa.category}`.toLowerCase().includes(q)) continue;
+      if (q && !`${d.country} ${d.visa.name} ${d.visa.officialName} ${d.visa.category}`.toLowerCase().includes(q)) continue;
       byCountry.set(d.country, [...(byCountry.get(d.country) ?? []), d]);
     }
     // Countries with a Pass-ready route first, then alphabetical.

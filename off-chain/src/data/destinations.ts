@@ -63,6 +63,8 @@ export const destinationSchema = z
     confidence: z.enum(["high", "medium", "low"]),
     unverified: z.boolean(),
     notes: z.string(),
+    /** Conditions that are not money (degree, language, age, quota), each from the record's sources. */
+    eligibility: z.array(z.string().min(1)).optional(),
   })
   .refine((d) => d.id.startsWith(d.iso2.toLowerCase() + "-"), {
     message: "The id must start with the lowercase country code",

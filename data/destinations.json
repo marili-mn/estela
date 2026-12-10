@@ -2467,6 +2467,329 @@
       "confidence": "high",
       "unverified": false,
       "notes": "category set to temporary_resident because the schema has no permanent-residence value; the permanent Mercosur route is the stronger option for Argentines. 'Temporaria Mercosur': up to 2 years, renewable once, request renewal within 90 days before expiry."
+    },
+    {
+      "id": "de-opportunity-card",
+      "country": "Germany",
+      "iso2": "DE",
+      "nato": true,
+      "bloc": [
+        "EU",
+        "Schengen"
+      ],
+      "visa": {
+        "name": "Opportunity Card (job search)",
+        "officialName": "Chancenkarte",
+        "category": "job_search"
+      },
+      "argentinaNotes": "Argentine passport holders are visa-exempt for Schengen short stays; a long stay needs this national visa. No Argentina-specific rule was found. The card lasts up to one year and allows part-time work of up to 20 hours a week while looking for qualified work.",
+      "requirement": {
+        "type": "blocked_account",
+        "amount": 1091,
+        "currency": "EUR",
+        "period": "month",
+        "basis": "A blocked account with at least EUR 1,091 per month (2026), or bank statements in your name for at least three months showing a continuous balance of EUR 13,092, or a formal declaration of commitment (Verpflichtungserklaerung), or a combination.",
+        "seasoningDays": null,
+        "statementMonths": 3,
+        "evidenceAccepted": [
+          "blocked account (EUR 1,091 per month)",
+          "bank statements for at least three months with a continuous balance of EUR 13,092",
+          "formal declaration of commitment (Verpflichtungserklaerung)"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "blocked account holding minimum EUR 1,091/ month (2026 requirement, subject to change)"
+      },
+      "eligibility": [
+        "A degree or vocational training of at least two years: fully recognised in Germany, or recognised in the country where it was awarded and at least 6 points in the points system.",
+        "German at level A1 or English at level B2.",
+        "Private health insurance valid in the Schengen area, with at least EUR 30,000 of cover."
+      ],
+      "sources": [
+        {
+          "title": "Chancenkarte - Opportunity Card (updated 13.04.2026)",
+          "url": "https://wellington.diplo.de/nz-en/service/2659152-2659152",
+          "publisher": "Federal Foreign Office of Germany (Embassy in Wellington)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "medium",
+      "unverified": false,
+      "notes": "Read on a German embassy page; make-it-in-germany.com blocks automated reading behind a captcha. The points criteria themselves are on the official self-check, not on this page."
+    },
+    {
+      "id": "de-working-holiday",
+      "country": "Germany",
+      "iso2": "DE",
+      "nato": true,
+      "bloc": [
+        "EU",
+        "Schengen"
+      ],
+      "visa": {
+        "name": "Working Holiday (Argentina)",
+        "officialName": "Working Holiday Visum",
+        "category": "working_holiday"
+      },
+      "argentinaNotes": "Germany has a Working Holiday programme with Argentina. Applicants aged 18 to 30 can stay up to twelve months and take holiday jobs to help finance the stay. The amount of money to show is set by the German mission and was not found on an official page.",
+      "requirement": {
+        "type": "savings",
+        "amount": null,
+        "currency": "EUR",
+        "period": "total",
+        "basis": "Enough money for the start of the stay; the amount is set by the German mission and could not be read on an official page.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Germany has Working Holiday Programmes with Argentina"
+      },
+      "eligibility": [
+        "Age 18 to 30.",
+        "Stay of up to twelve months; holiday jobs are allowed to help finance it."
+      ],
+      "sources": [
+        {
+          "title": "What exactly is the Working Holiday programme?",
+          "url": "https://www.auswaertiges-amt.de/en/visa-service/buergerservice/faq/06-workingholiday/606672",
+          "publisher": "Federal Foreign Office of Germany"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "low",
+      "unverified": true,
+      "notes": "Amount is null because no official page with the figure for Argentine applicants could be read."
+    },
+    {
+      "id": "fr-working-holiday",
+      "country": "France",
+      "iso2": "FR",
+      "nato": true,
+      "bloc": [
+        "EU",
+        "Schengen"
+      ],
+      "visa": {
+        "name": "Working Holiday (Argentina)",
+        "officialName": "Visa vacances-travail",
+        "category": "working_holiday"
+      },
+      "argentinaNotes": "Argentina lists France among the countries it has a working holiday agreement with. The French conditions for Argentine applicants (amount, age, quota) could not be read on an official French page.",
+      "requirement": {
+        "type": "savings",
+        "amount": null,
+        "currency": "EUR",
+        "period": "total",
+        "basis": "Set by the agreement and the French consulate; not confirmed on an official page.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Alemania, Armenia, Australia, Austria, Corea del Sur, ... Francia, ..."
+      },
+      "sources": [
+        {
+          "title": "Programas de Vacaciones y Trabajo (extranjeros)",
+          "url": "https://cancilleria.gob.ar/es/servicios/programas-de-vacaciones-y-trabajo/extranjeros",
+          "publisher": "Ministerio de Relaciones Exteriores de la República Argentina"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "low",
+      "unverified": true,
+      "notes": "France-Visas returned 403 to automated reading. The source only confirms that the agreement exists."
+    },
+    {
+      "id": "gb-high-potential",
+      "country": "United Kingdom",
+      "iso2": "GB",
+      "nato": true,
+      "bloc": [
+        "Anglosphere"
+      ],
+      "visa": {
+        "name": "High Potential Individual visa",
+        "officialName": "High Potential Individual (HPI) visa",
+        "category": "graduate"
+      },
+      "argentinaNotes": "Open to any nationality with a degree from a listed university. No job offer is needed. It lasts 2 years (3 with a PhD) and cannot be extended.",
+      "requirement": {
+        "type": "savings",
+        "amount": 1270,
+        "currency": "GBP",
+        "period": "total",
+        "basis": "At least GBP 1,270 in your bank account, held for at least 28 days in a row; day 28 must be within 31 days of applying.",
+        "seasoningDays": 28,
+        "statementMonths": null,
+        "evidenceAccepted": [
+          "bank account in your name"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "You must have at least £1,270 in your bank account to show you can support yourself in the UK."
+      },
+      "eligibility": [
+        "A bachelor's, postgraduate or doctoral degree from a university on the official list, awarded in the last 5 years.",
+        "English at level B2."
+      ],
+      "sources": [
+        {
+          "title": "High Potential Individual (HPI) visa: How much it costs",
+          "url": "https://www.gov.uk/high-potential-individual-visa/how-much-it-costs",
+          "publisher": "GOV.UK"
+        },
+        {
+          "title": "High Potential Individual (HPI) visa: Eligibility",
+          "url": "https://www.gov.uk/high-potential-individual-visa/eligibility",
+          "publisher": "GOV.UK"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": ""
+    },
+    {
+      "id": "kr-working-holiday",
+      "country": "South Korea",
+      "iso2": "KR",
+      "nato": false,
+      "bloc": [
+        "Asia"
+      ],
+      "visa": {
+        "name": "Working Holiday (H-1)",
+        "officialName": "Visa Vacaciones y Trabajo (H-1)",
+        "category": "working_holiday"
+      },
+      "argentinaNotes": "200 places a year for Argentine citizens aged 18 to 34. Stay up to 12 months. The visa is free. Health and accident insurance of at least USD 30,000 is required.",
+      "requirement": {
+        "type": "savings",
+        "amount": 3000,
+        "currency": "USD",
+        "period": "total",
+        "basis": "At least USD 3,000, shown on bank statements for the last three full months; plus a return ticket or the money to buy one.",
+        "seasoningDays": null,
+        "statementMonths": 3,
+        "evidenceAccepted": [
+          "bank statements for the last three full months"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "mínimo de USD 3.000 dólares estadounidenses"
+      },
+      "eligibility": [
+        "Age 18 to 34.",
+        "Quota of 200 visas a year.",
+        "Health and accident insurance of at least USD 30,000 for the 12 months."
+      ],
+      "sources": [
+        {
+          "title": "Visa Vacaciones y Trabajo (H-1) (2025-12-15)",
+          "url": "https://www.mofa.go.kr/ar-es/brd/m_6300/view.do?page=1&seq=754261",
+          "publisher": "Embajada de la República de Corea en Argentina"
+        },
+        {
+          "title": "Working Holiday Info Center",
+          "url": "https://whic.mofa.go.kr/contents.do?contentsNo=38",
+          "publisher": "Ministry of Foreign Affairs of Korea"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "The general Korean page states KRW 3,000,000; the embassy page for Argentina states USD 3,000 and is the one used."
+    },
+    {
+      "id": "my-de-rantau",
+      "country": "Malaysia",
+      "iso2": "MY",
+      "nato": false,
+      "bloc": [
+        "Asia"
+      ],
+      "visa": {
+        "name": "DE Rantau Nomad Pass",
+        "officialName": "DE Rantau Nomad Pass",
+        "category": "digital_nomad"
+      },
+      "argentinaNotes": "Open to digital freelancers, independent contractors and remote workers. An initial stay of 3 to 12 months, with up to three 12-month renewals (48 months in total).",
+      "requirement": {
+        "type": "annual_income",
+        "amount": 36000,
+        "currency": "USD",
+        "period": "year",
+        "basis": "Tech talent: at least USD 36,000 a year; other professions: at least USD 60,000 a year. Freelancers show client contracts, invoices and bank statements for the last three months with consistent income.",
+        "seasoningDays": null,
+        "statementMonths": 3,
+        "evidenceAccepted": [
+          "signed client contracts or freelance agreements",
+          "invoices issued in the last three months",
+          "bank statements for the last three months with matching income"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "The minimum annual income is USD36,000 per year."
+      },
+      "eligibility": [
+        "Over 18 years old.",
+        "Tech talent: USD 36,000 a year; non-tech professions: USD 60,000 a year."
+      ],
+      "sources": [
+        {
+          "title": "DE Rantau Pass FAQ Version 11.0 (Nov 1, 2026)",
+          "url": "https://www.mdec.my/api/media/file/DE-Rantau_Pass_FAQ_Version-11_%2029102026.pdf",
+          "publisher": "Malaysia Digital Economy Corporation (MDEC)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": ""
+    },
+    {
+      "id": "th-dtv",
+      "country": "Thailand",
+      "iso2": "TH",
+      "nato": false,
+      "bloc": [
+        "Asia"
+      ],
+      "visa": {
+        "name": "Destination Thailand Visa (DTV)",
+        "officialName": "Destination Thailand Visa (DTV)",
+        "category": "digital_nomad"
+      },
+      "argentinaNotes": "Covers digital nomads, remote workers and freelancers ('Workcation'). Valid 5 years, multiple entries, up to 180 days per entry. Requirements vary by embassy; check the one where you apply.",
+      "requirement": {
+        "type": "savings",
+        "amount": 500000,
+        "currency": "THB",
+        "period": "total",
+        "basis": "A recent bank statement with an ending balance of at least THB 500,000 (Helsinki); the Washington embassy asks for statements for the last three months with that balance each month.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [
+          "recent savings or checking bank statement"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "ending balance of no less than 500,000 THB"
+      },
+      "eligibility": [
+        "Proof of remote work or freelance status (contract, certificate or professional portfolio)."
+      ],
+      "sources": [
+        {
+          "title": "Destination Thailand Visa (DTV)",
+          "url": "https://helsinki.thaiembassy.org/en/publicservice/destination-thailand-visa-dtv",
+          "publisher": "Royal Thai Embassy, Helsinki"
+        },
+        {
+          "title": "Destination Thailand Visa (DTV)",
+          "url": "https://washingtondc.thaiembassy.org/en/page/dtv-visa",
+          "publisher": "Royal Thai Embassy, Washington D.C."
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "medium",
+      "unverified": false,
+      "notes": "No page from a Thai mission in Argentina was read; the two embassies differ on how many months of statements they ask for."
     }
   ]
 }

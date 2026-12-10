@@ -1,7 +1,7 @@
 "use client";
 
 import { type Destination, readiness, type Route } from "estela-off-chain";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { useEstela } from "@/lib/estela-context";
 import { useI18n, type Vars } from "@/lib/i18n";
@@ -32,43 +32,12 @@ function requirement(dest: Destination, tr: Tr, official: (a: number, c: string)
   return { headline: tr(`req.${r.period ?? "total"}`, { money }), details: details.slice(0, 2) };
 }
 
-/** A rough trip budget, kept in this browser only. */
-type Budget = { flights: string; nights: string; stay: string; daily: string };
-const EMPTY: Budget = { flights: "", nights: "", stay: "", daily: "" };
-const num = (s: string) => {
-  const n = Number(s.replace(",", "."));
-  return Number.isFinite(n) && n > 0 ? n : 0;
-};
-
-function useBudget(id: string | null): [Budget, (b: Budget) => void] {
-  const [budget, setBudget] = useState<Budget>(EMPTY);
-  useEffect(() => {
-    if (id === null) return;
-    try {
-      const raw = localStorage.getItem(`estela:budget:${id}`);
-      setBudget(raw ? { ...EMPTY, ...(JSON.parse(raw) as Partial<Budget>) } : EMPTY);
-    } catch {
-      setBudget(EMPTY);
-    }
-  }, [id]);
-  const save = (b: Budget) => {
-    setBudget(b);
-    try {
-      if (id !== null) localStorage.setItem(`estela:budget:${id}`, JSON.stringify(b));
-    } catch {
-      // not remembering is fine
-    }
-  };
-  return [budget, save];
-}
-
 export function TripScreen({ go }: { go: (tab: Tab) => void }) {
   const { config, chain, session, startTx, tripId, setTripId } = useEstela();
   const { t, tr, f } = useI18n();
   const now = useChainNow(chain);
   const [picking, setPicking] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [budget, setBudget] = useBudget(tripId);
 
   if (chain === null || session === null || config === null || tripId === null) {
     return <p className="muted">{t("common.loading")}</p>;
@@ -90,10 +59,6 @@ export function TripScreen({ go }: { go: (tab: Tab) => void }) {
     else if (r.stage === "seasoning") status = t("trip.status.seasoning", { time: r.clearedAt === null ? "…" : f.time(r.clearedAt) });
     else status = t("trip.status.cleared");
   }
-
-  const budgetTotal = Math.round(num(budget.flights) + num(budget.nights) * (num(budget.stay) + num(budget.daily)));
-  const budgetUnits = BigInt(budgetTotal) * 1_000_000n;
-  const budgetPct = budgetUnits === 0n ? 0 : Math.min(100, Number((savedHere * 100n) / budgetUnits));
 
   const issuePass = () => {
     if (route === undefined || r === null) return;
@@ -171,6 +136,20 @@ export function TripScreen({ go }: { go: (tab: Tab) => void }) {
               {line}
             </p>
           ))}
+          {dest.eligibility !== undefined && dest.eligibility.length > 0 && (
+            <>
+              <span className="label" style={{ display: "block", marginTop: 12 }}>
+                {t("trip.alsoAsks")}
+              </span>
+              <ul className="facts" style={{ marginTop: 8 }}>
+                {dest.eligibility.map((line) => (
+                  <li key={line} lang="en">
+                    {line}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
           {dest.sources[0] !== undefined && (
             <a className="link-row" href={dest.sources[0].url} target="_blank" rel="noopener noreferrer" title={dest.sources[0].title}>
               <span>
@@ -192,51 +171,11 @@ export function TripScreen({ go }: { go: (tab: Tab) => void }) {
           )}
         </div>
 
-        <details className="card more budget-card">
-          <summary>
-            <span>{t("trip.budget")}</span>
-            {budgetTotal > 0 && <b className="mono">{f.money(budgetUnits)}</b>}
-          </summary>
-          <div className="budget">
-            {(
-              [
-                ["flights", "trip.flights"],
-                ["nights", "trip.nights"],
-                ["stay", "trip.stay"],
-                ["daily", "trip.daily"],
-              ] as const
-            ).map(([key, label]) => (
-              <label key={key} className="field">
-                <span className="label">{t(label)}</span>
-                <input
-                  className="input mono"
-                  inputMode="decimal"
-                  value={budget[key]}
-                  placeholder="0"
-                  onChange={(e) => setBudget({ ...budget, [key]: e.target.value })}
-                />
-              </label>
-            ))}
-          </div>
-          {budgetTotal > 0 && (
-            <>
-              <div className="row" style={{ marginTop: 14 }}>
-                <span>{t("trip.total")}</span>
-                <b className="mono">{f.money(budgetUnits)}</b>
-              </div>
-              <div className="meter" role="progressbar" aria-valuenow={budgetPct} aria-valuemin={0} aria-valuemax={100}>
-                <span style={{ width: `${budgetPct}%` }} />
-              </div>
-              <p className="hint">{t("trip.budgetSaved", { pct: budgetPct })}</p>
-            </>
-          )}
-          <p className="hint">{t("trip.budgetNote")}</p>
-        </details>
       </div>
 
       {picking && (
         <DestinationPicker
-          destinations={config.destinations}
+          destinations={config.destinations.filter((d) => d.visa.category !== "visitor")}
           passReady={config.routeIds}
           current={tripId}
           onPick={setTripId}
