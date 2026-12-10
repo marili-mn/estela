@@ -84,20 +84,26 @@ just build-off-chain
 just test-off-chain
 ```
 
-## contracts-library (beta)
+## Estela on Cardano
 
-The gift card is gated by a **Settings** instance from IOG's [contracts-library](https://github.com/input-output-hk/contracts-library): while its `pause_protocol` flag is `true`, no gift card can be redeemed. The Settings validator ships precompiled in `@contracts-library/meshjs`, so it isn't in `blueprint/plutus.json`. Drive it from the off-chain component, launching Settings before creating any gift card:
+The protocol is specified in [`spec/estela.md`](spec/estela.md) and its threats in [`spec/threat-model.md`](spec/threat-model.md).
+
+- `vault` holds time-locked deposits; each deposit is its own UTxO with its own holding period.
+- `pass` mints the Estela Pass (CIP-68) only when seasoned deposits meet a route's rule.
+- `faucet` mints demo `tUSD` for devnet and preprod.
+
+The route rules and the emergency pause live in a **Settings** instance from IOG's [contracts-library](https://github.com/input-output-hk/contracts-library) (beta, not audited). Its validator ships precompiled in `@contracts-library/meshjs`, so it is not in `blueprint/plutus.json`. Drive everything from the off-chain component:
 
 ```bash
-just -f off-chain/Justfile settings-init          # launch Settings (unpaused); saves settings.json
-just -f off-chain/Justfile create <name> <lovelace>
-just -f off-chain/Justfile pause                  # redeeming now fails
+just -f off-chain/Justfile settings-init          # launch Settings with the demo routes
+just -f off-chain/Justfile faucet 5000            # mint demo tUSD
+just -f off-chain/Justfile deposit au-work-holiday-462 5000 60
+just -f off-chain/Justfile dev                    # readiness per route
+just -f off-chain/Justfile pass au-work-holiday-462
+just -f off-chain/Justfile withdraw
+just -f off-chain/Justfile pause                  # emergency stop for new Passes
 just -f off-chain/Justfile unpause
-just -f off-chain/Justfile redeem <create-tx-hash>
 ```
-
-The library is pre-release and not audited: its behavior and script hashes may change between v0.x versions.
-
 ## Devnet: Yaci DevKit
 
 The `devnet/` directory runs a local throwaway chain via Yaci DevKit. `just test-integration` spins it up, runs an integration smoke test, and tears it down; `just -f devnet/Justfile dev` starts a persistent devnet that off-chain components connect to automatically (via `.env`).

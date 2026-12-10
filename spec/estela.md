@@ -45,7 +45,7 @@ pub type EstelaConfig {
 }
 
 pub type Route {
-  id: ByteArray,        // e.g. "au-working-holiday"
+  id: ByteArray,        // e.g. "au-work-holiday-462"
   min_amount: Int,      // base units of the route asset
   seasoning_ms: Int,    // minimum time a deposit must have been locked
   asset_policy: PolicyId,
