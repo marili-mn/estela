@@ -30,7 +30,12 @@ pub const label_reference: ByteArray = #"000643b0"
 pub const label_user: ByteArray = #"000de140"
 
 pub type PassAction {
-  Issue { owner: VerificationKeyHash, route_id: ByteArray }
+  /// `seed` is a UTxO the transaction spends: it names the Pass and makes it unique.
+  Issue {
+    owner: VerificationKeyHash,
+    route_id: ByteArray,
+    seed: OutputReference,
+  }
   Revoke
 }
 
@@ -86,7 +91,7 @@ validator pass(
   mint(redeemer: PassAction, policy_id: PolicyId, self: Transaction) {
     let minted = self.mint |> assets.tokens(policy_id) |> dict.to_pairs()
     when redeemer is {
-      Issue { owner, route_id } -> {
+      Issue { owner, route_id, seed } -> {
         let config = settings.read_config(
           self,
           settings_policy,
@@ -106,8 +111,12 @@ validator pass(
           lower,
           upper,
         )
-        // Both token names derive from the transaction id, so a Pass id is unique.
-        let suffix = bytearray.take(self.id, 20)
+        // Both token names derive from the seed UTxO (28 bytes: 27 of its tx id plus
+        // its index). Spending the seed means a Pass name can only be minted once.
+        let suffix = bytearray.concat(
+          bytearray.take(seed.transaction_id, 27),
+          bytearray.from_int_big_endian(seed.output_index, 1),
+        )
         let reference_name = bytearray.concat(label_reference, suffix)
         let user_name = bytearray.concat(label_user, suffix)
         // Exactly one reference output at this script's own address.
@@ -131,6 +140,7 @@ validator pass(
         and {
           !config.pause,
           list.has(self.extra_signatories, owner),
+          list.any(self.inputs, fn(input) { input.output_reference == seed }),
           amount >= route.min_amount,
           list.length(minted) == 2,
           quantity_of(self.mint, policy_id, reference_name) == 1,
@@ -163,8 +173,15 @@ validator pass(
 // Failure tests carry the datum the Pass WOULD record if the rule under test were
 // absent, so that only that rule can reject them (checked by mutation testing).
 
+fn seed() -> OutputReference {
+  ref(7)
+}
+
 fn suffix() -> ByteArray {
-  bytearray.take(tx_id, 20)
+  bytearray.concat(
+    bytearray.take(tx_id, 27),
+    bytearray.from_int_big_endian(7, 1),
+  )
 }
 
 fn reference_name() -> ByteArray {
@@ -198,6 +215,13 @@ fn good_deposit() -> Input {
   deposit_input(0, deposit_datum(owner, 1000, 5000), deposit_value(1500))
 }
 
+fn seed_input() -> Input {
+  Input {
+    output_reference: seed(),
+    output: plain_output(owner, from_lovelace(5_000_000)),
+  }
+}
+
 fn pass_tx(
   refs: List<Input>,
   lower: Int,
@@ -206,6 +230,7 @@ fn pass_tx(
 ) -> Transaction {
   Transaction {
     ..tx_between(lower, upper),
+    inputs: [seed_input()],
     reference_inputs: refs,
     extra_signatories: [owner],
     mint: token(pass_hash, reference_name(), 1)
@@ -230,7 +255,7 @@ fn issue_for(who: ByteArray, id: ByteArray, tx: Transaction) -> Bool {
     vault_hash,
     settings_policy,
     settings_name,
-    Issue { owner: who, route_id: id },
+    Issue { owner: who, route_id: id, seed: seed() },
     pass_hash,
     tx,
   )
@@ -469,4 +494,15 @@ test pass_reference_is_unspendable() {
     ref(0),
     tx_between(0, 1),
   )
+}
+
+// A Pass is named after a UTxO the transaction spends: without it the name is not unique.
+test pass_without_seed_input_fails() fail {
+  let base = pass_tx(
+    [good_settings(), good_deposit()],
+    1200,
+    1300,
+    pass_datum(1500, 1000, 1200),
+  )
+  issue(Transaction { ..base, inputs: [] })
 }

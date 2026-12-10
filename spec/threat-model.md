@@ -25,6 +25,7 @@ test (a transaction that must be rejected) in `on-chain/` or `off-chain/`.
 | T13 | Faucet drained | Per-transaction cap | `faucet_over_cap_fails` |
 | T14 | Double satisfaction: one burn releases two deposits | One burn required per vault input | `vault_two_inputs_one_burn_fails` |
 | T15 | Reference script hidden in a deposit | Deposit outputs must have no reference script | `deposit_reference_script_fails` |
+| T17 | Same Pass name minted twice | Names derive from a seed UTxO that must be spent | `pass_without_seed_input_fails` |
 | T16 | Pass data altered after issue | Reference output sits at a script whose spend always fails; datum is recomputed and compared at mint | `pass_tampered_datum_fails`, `pass_reference_is_unspendable` |
 
 ## Off-chain and frontend

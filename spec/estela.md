@@ -27,7 +27,7 @@ Source of truth for the code: `on-chain/validators/` (`vault.ak`, `pass.ak`,
 |---|---|
 | `tUSD` | Test stablecoin for devnet and preprod, minted by `faucet` (capped per transaction). On mainnet an existing stablecoin would be used. |
 | Deposit token | `vault` policy, name `deposit`, one per deposit UTxO. Proves a vault UTxO was created through the rules below. |
-| Estela Pass | CIP-68 pair minted by `pass`: reference token (label 100) locked forever at the `pass` address, user token (label 222) in the holder's wallet. Both names end with the first 20 bytes of the minting transaction id, so every Pass is unique. |
+| Estela Pass | CIP-68 pair minted by `pass`: reference token (label 100) locked forever at the `pass` address, user token (label 222) in the holder's wallet. Both names end with 28 bytes taken from a seed UTxO the minting transaction spends (27 bytes of its tx id plus its index), so every Pass name can be minted only once. |
 | Settings token | contracts-library `settings_typed` authenticity token. One Settings instance holds the whole configuration. |
 
 ## Settings (contracts-library, `settings_typed`)
@@ -85,11 +85,11 @@ per input, so one burn cannot release two deposits).
 
 ### `pass(vault_hash, settings_policy, settings_token_name)`: mint + spend
 
-**mint `Issue { owner, route_id }`** succeeds only when all hold:
+**mint `Issue { owner, route_id, seed }`** succeeds only when all hold:
 
 1. The Settings reference input (authenticated by its token) has `pause == False`
    and contains a route with `id == route_id`.
-2. `owner` signs the transaction.
+2. `owner` signs the transaction and the transaction spends the `seed` UTxO.
 3. Among the **reference inputs**, only deposits that sit at the vault address, carry
    the authentic deposit token, belong to `owner`, match `route_id`, have been locked
    long enough (`validity.lower - lock_start >= seasoning_ms`) and are still locked

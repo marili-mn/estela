@@ -31,6 +31,7 @@ run $P 's/amount >= route.min_amount,/True,/' "pass: drop min amount" pass_low_a
 run $P 's/lower - deposit.lock_start >= route.seasoning_ms/True/' "pass: drop seasoning" pass_too_early_fails
 run $P 's/deposit.lock_end >= upper/True/' "pass: drop still-locked check" pass_unlocked_deposit_fails
 run $P 's/^\(\s*\)datum == expected,/\1True,/' "pass: drop datum equality" pass_tampered_datum_fails
+run $P 's/^\(\s*\)list.any(self.inputs, fn(input) { input.output_reference == seed }),/\1True,/' "pass: drop seed input check" pass_without_seed_input_fails
 run $P 's/list.length(minted) == 2,/True,/' "pass: drop mint count" pass_mints_extra_fails
 run $P 's/deposit.owner == owner \&\& //' "pass: count foreign owners" pass_foreign_deposit_fails
 run $P 's/ == 1 {$/ >= 0 {/' "pass: accept deposits without token" pass_fake_deposit_fails
