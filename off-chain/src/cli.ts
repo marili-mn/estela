@@ -5,6 +5,7 @@ import { type BuiltTx, deserializeAddress } from "@meshsdk/core";
 import { demoRoutes } from "./demo.js";
 import { formatUnits, parseUnits } from "./domain/money.js";
 import { readiness } from "./domain/readiness.js";
+import type { Route } from "./domain/types.js";
 import { EstelaContract, TUSD_DECIMALS } from "./estela.js";
 import {
   createWalletFromEnv,
@@ -115,19 +116,30 @@ const commands: Record<string, (args: string[]) => Promise<void>> = {
     console.log(`Saved settings.json and ${publicFile} (${env.network}).`);
   },
 
-  // Bring the live Settings routes in line with demoRoutes(): routes already there keep their
-  // rule, new ones are added. Proposes the change, waits for the apply delay, then applies it.
+  // Bring the live Settings routes in line with demoRoutes(): a route whose rule changed is
+  // updated, a missing one is added, and a live route that is not a demo route is kept as it
+  // is. Proposes the change, waits for the apply delay, then applies it.
   async "routes-sync"() {
     const { env, settings, provider, address, deployment } = await settingsAndContract();
     const state = await settings.read();
+    const wanted = new Map(demoRoutes().map((r) => [r.id, r]));
+    const same = (a: Route, b: Route) =>
+      a.minAmount === b.minAmount &&
+      a.seasoningMs === b.seasoningMs &&
+      a.assetPolicy === b.assetPolicy &&
+      a.assetName === b.assetName;
+    const changed = state.config.routes.filter((r) => wanted.has(r.id) && !same(r, wanted.get(r.id)!));
     const live = new Set(state.config.routes.map((r) => r.id));
-    const added = demoRoutes().filter((r) => !live.has(r.id));
-    if (added.length === 0) {
-      console.log("Settings already has every demo route.");
+    const added = [...wanted.values()].filter((r) => !live.has(r.id));
+    if (changed.length === 0 && added.length === 0) {
+      console.log("Settings already matches the demo routes.");
       return;
     }
-    const routes = [...state.config.routes, ...added];
-    console.log(`Adding ${added.map((r) => r.id).join(", ")} ...`);
+    const routes = [...state.config.routes.map((r) => wanted.get(r.id) ?? r), ...added];
+    for (const r of changed) {
+      console.log(`Updating ${r.id}: ${fmt(r.minAmount)} → ${fmt(wanted.get(r.id)!.minAmount)}`);
+    }
+    if (added.length > 0) console.log(`Adding ${added.map((r) => r.id).join(", ")} ...`);
     const proposal = await settings.propose({ ...state.config, routes });
     await submit(provider, proposal.built, address);
     await waitUntil(provider, proposal.applyAfter);

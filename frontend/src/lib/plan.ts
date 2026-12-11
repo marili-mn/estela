@@ -11,8 +11,12 @@ export function savingsGoal(dest: Destination): SavingsGoal | null {
   const r = dest.requirement;
   if (r.amount === null || r.currency === null) return null;
   if (r.type !== "savings" && r.type !== "blocked_account") return null;
-  // A monthly amount means a year of funds (e.g. a blocked account paying out each month).
-  if (r.period === "month") return { amount: r.amount * 12, currency: r.currency, months: 12 };
+  // A monthly amount means a year of funds (e.g. a blocked account paying out each month),
+  // unless the source caps it (the UK asks for at most 9 months).
+  if (r.period === "month") {
+    const months = r.fundedMonths ?? 12;
+    return { amount: r.amount * months, currency: r.currency, months };
+  }
   if (r.period === "total" || r.period === "year") return { amount: r.amount, currency: r.currency, months: null };
   return null;
 }

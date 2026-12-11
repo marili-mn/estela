@@ -21,6 +21,15 @@ describe("savingsGoal", () => {
     });
   });
 
+  it("counts only the months the source asks for when it caps them", () => {
+    // UK Student: GBP 1,203 a month for up to 9 months (GBP 10,827), not a year.
+    expect(savingsGoal(dest({ amount: 1203, currency: "GBP", period: "month", fundedMonths: 9 }))).toEqual({
+      amount: 10827,
+      currency: "GBP",
+      months: 9,
+    });
+  });
+
   it("has no goal for income rules, per-day rules or rules without an amount", () => {
     expect(savingsGoal(dest({ type: "monthly_income", period: "month" }))).toBeNull();
     expect(savingsGoal(dest({ period: "day" }))).toBeNull();

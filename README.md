@@ -69,6 +69,10 @@ All validators are live on **preprod**. The route rules live in a contracts-libr
 The same values are in [`deployments/preprod.json`](deployments/preprod.json); the addresses are
 derived from it by `deriveScripts` in the off-chain library.
 
+Each on-chain rule is the route's official requirement converted to US dollars at the reference
+rate in [`data/fx-rates.json`](data/fx-rates.json) (European Central Bank, 11 Dec 2026), rounded up
+to the next hundred, in tUSD. For the demo, the holding periods are minutes instead of days.
+
 ## Quick start
 
 Everything runs in an isolated Docker project (`estela`), as your own user, never as root.
