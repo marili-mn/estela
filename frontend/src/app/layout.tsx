@@ -8,7 +8,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Estela",
-  description: "Plan the trip. Save for it. Prove it. Save toward a trip and its visa, and prove it on Cardano.",
+  description: "Paid in crypto? Estela turns it into the proof of savings and income your bank and your visa ask for, verifiable on Cardano.",
 };
 
 export const viewport: Viewport = {

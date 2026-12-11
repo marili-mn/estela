@@ -159,7 +159,11 @@ function friendly(error: unknown): string {
   if (/user (declined|rejected|cancel)|declined|cancelled by (the )?user|"code":\s*-?[23]\b/i.test(text)) return "err.cancelled";
   if (/Not eligible yet/.test(text)) return "err.notEligible";
   if (/insufficient|not enough|balance/i.test(text)) return "err.funds";
-  return text.length > 200 ? `${text.slice(0, 200)}…` : text;
+  if (/could not display|confirmation prompt|popup/i.test(text)) return "err.walletPrompt";
+  // Anything else is shown as a plain sentence in the person's language; the raw text (which can
+  // name internals) only goes to the browser console, for whoever is debugging.
+  console.warn("estela:", text.slice(0, 500));
+  return "err.unknown";
 }
 
 /** Sign in for real: the wallet signs a one-time challenge and the server checks it. */

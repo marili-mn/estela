@@ -4,6 +4,7 @@ import { averageMonthly, monthlyIncome } from "estela-off-chain";
 
 import { useEstela } from "@/lib/estela-context";
 import { useI18n } from "@/lib/i18n";
+import { monthsInARow } from "@/lib/plan";
 
 import { ExternalIcon } from "./Icons";
 
@@ -38,6 +39,7 @@ export function IncomeCard() {
               <span className="label">{t("inc.avg")}</span>
             </div>
           </div>
+          <p className="hint">{t("inc.streak", { months: monthsInARow(months), total: months.length })}</p>
           <ul className="deposits">
             {income.slice(0, 5).map((p) => (
               <li key={p.txHash}>
