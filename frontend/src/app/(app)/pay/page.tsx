@@ -54,7 +54,8 @@ export default function PayPage() {
 
   const terms = parsed.terms;
   const { toVault, toHolder } = splitFuel(terms.total, terms.fuelBps);
-  const title = routeTitle(config.destinations.find((d) => d.id === terms.routeId), terms.routeId);
+  const payDest = config.destinations.find((d) => d.id === terms.routeId);
+  const title = routeTitle(payDest, terms.routeId, payDest ? f.country(payDest.iso2, payDest.country) : undefined);
   const enough = chain.tusd >= terms.total;
   const duration = f.duration(terms.lockMinutes * 60_000);
 

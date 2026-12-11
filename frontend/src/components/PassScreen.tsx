@@ -13,7 +13,7 @@ import { CopyIcon, ExternalIcon } from "./Icons";
 
 export function PassScreen({ go }: { go: (tab: Tab) => void }) {
   const { chain, config } = useEstela();
-  const { t } = useI18n();
+  const { t, f } = useI18n();
   const [copied, setCopied] = useState<string | null>(null);
   if (chain === null || config === null) return <p className="muted">{t("common.loading")}</p>;
 
@@ -42,9 +42,9 @@ export function PassScreen({ go }: { go: (tab: Tab) => void }) {
               <BoardingPass
                 id={id}
                 facts={facts}
-                title={routeTitle(dest, facts.routeId)}
+                title={routeTitle(dest, facts.routeId, dest ? f.country(dest.iso2, dest.country) : undefined)}
                 verifyUrl={verifyUrl}
-                flag={dest ? <Flag iso2={dest.iso2} size={26} label={dest.country} /> : undefined}
+                flag={dest ? <Flag iso2={dest.iso2} size={26} label={f.country(dest.iso2, dest.country)} /> : undefined}
               />
               <div className="actions two" style={{ marginTop: 0 }}>
                 <a className="btn ghost link-btn" href={verifyUrl} target="_blank" rel="noopener noreferrer">

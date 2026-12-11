@@ -129,6 +129,8 @@ the signature; the browser builds transactions, but the validators decide.
 | W15 | Container escape or root-owned files | Image and compose never run as root; the host user's uid is used | `Dockerfile.dev`, `compose.yaml` |
 | W16 | Tampered build inputs | Base image pinned by digest, `just` checked against its published SHA-256, actions pinned by SHA | `Dockerfile.dev`, `ci.yml` |
 | W17 | Test money shown as income | Transactions that mint tUSD are not payments; the proof says "other addresses", not "other people" | `income.test.ts` |
+| W18 | Money sent where it cannot come back (a typo, another network, a smart contract) | The recipient is checked before any transaction is built: bech32 checksum, same network, and a payment key (script addresses are refused, since money sent there without a datum can be locked for good). ADA transfers below 1 ADA are refused. The review step shows the full address and that a transfer cannot be undone, and the wallet shows it again | `recipient.test.ts`, devnet end-to-end test |
+| W19 | A provider key that is malformed or for the wrong network | Both provider keys are format-checked before use; a blockfrost.io id for another network is refused; errors name the variable, never its value; the blockfrost.io id travels in a header, never in a URL | `provider.test.ts`, `chain.test.ts` |
 
 ## 6. OWASP mapping
 

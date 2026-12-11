@@ -42,9 +42,10 @@ import {
   vaultCreateRedeemer,
   vaultSpendRedeemer,
 } from "./codec.js";
-import { splitFuel } from "./domain/money.js";
+import { DomainError, splitFuel } from "./domain/money.js";
 import { passEligibility } from "./domain/pass.js";
 import type { Deposit, EstelaConfig, Route } from "./domain/types.js";
+import { cleanAddress, MIN_ADA_SEND, recipientProblem } from "./recipient.js";
 import { decodeSettingsDatum } from "./settings.js";
 
 // Transaction builders for Estela: the tUSD faucet, deposits (also used by Fuel),
@@ -201,6 +202,7 @@ export class EstelaContract {
   private readonly settings: SettingsRef;
   private readonly builder: TxBuilder;
   private readonly ttlMs: number;
+  private readonly networkId: 0 | 1;
   readonly scripts: EstelaScripts;
 
   constructor(input: EstelaContractInput) {
@@ -209,11 +211,8 @@ export class EstelaContract {
     this.settings = input.settings;
     this.ttlMs = input.txTtlMs ?? TX_TTL_MS;
     this.builder = new TxBuilder({ network: input.network, provider: input.provider });
-    this.scripts = deriveScripts(
-      input.settings,
-      networkConfig(input.network).networkId === 1 ? 1 : 0,
-      input.faucetCap,
-    );
+    this.networkId = networkConfig(input.network).networkId === 1 ? 1 : 0;
+    this.scripts = deriveScripts(input.settings, this.networkId, input.faucetCap);
   }
 
   /** The payment key hash and address of the connected wallet. */
@@ -244,6 +243,29 @@ export class EstelaContract {
       ],
       { payer: this.wallet },
     );
+  }
+
+  // ---- Everyday account ----
+
+  /**
+   * Send tUSD or ADA from the wallet to another wallet. The recipient must be a wallet
+   * address on this network: a smart contract address is refused, because money sent there
+   * without its datum can be locked for good. A transfer on chain cannot be undone.
+   */
+  async send(input: { to: string; asset: "tusd" | "ada"; amount: bigint }): Promise<BuiltTx> {
+    const problem = recipientProblem(input.to, this.networkId);
+    if (problem !== null) throw new DomainError(`The recipient cannot receive a transfer (${problem})`);
+    if (input.amount <= 0n) throw new DomainError("The amount must be positive");
+    if (input.asset === "ada" && input.amount < MIN_ADA_SEND) {
+      throw new DomainError("Send at least 1 ADA: smaller outputs are refused by the ledger");
+    }
+    const value =
+      input.asset === "ada"
+        ? { lovelace: input.amount }
+        : { lovelace: TOKEN_OUTPUT_LOVELACE, [this.scripts.tusdUnit]: input.amount };
+    return this.builder.build([output({ address: cleanAddress(input.to), value, label: "transfer" })], {
+      payer: this.wallet,
+    });
   }
 
   // ---- Deposits and Fuel ----

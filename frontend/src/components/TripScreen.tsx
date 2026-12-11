@@ -49,7 +49,8 @@ export function TripScreen({ go }: { go: (tab: Tab) => void }) {
 
   const tourist = config.destinations.find((d) => d.iso2 === dest.iso2 && d.visa.category === "visitor");
   const route: Route | undefined = chain.config.routes.find((r) => r.id === dest.id);
-  const title = `${dest.country} · ${dest.visa.name}`;
+  const countryName = f.country(dest.iso2, dest.country);
+  const title = `${countryName} · ${dest.visa.name}`;
   const need = requirement(dest, tr, f.official);
   const savedHere = chain.deposits.filter((d) => d.routeId === dest.id && d.lockEnd > now).reduce((s, d) => s + d.amount, 0n);
   const r = route === undefined ? null : readiness(chain.deposits, route, session.keyHash, now);
@@ -84,10 +85,10 @@ export function TripScreen({ go }: { go: (tab: Tab) => void }) {
         style={{ ["--flag" as string]: /^[A-Z]{2}$/.test(dest.iso2) ? `url(/flags/${dest.iso2.toLowerCase()}.svg)` : "none" }}
       >
         <div className="trip-head">
-          <Flag iso2={dest.iso2} size={42} label={dest.country} />
+          <Flag iso2={dest.iso2} size={42} label={countryName} />
           <div>
             <span className="label">{t("trip.your")}</span>
-            <h1>{dest.country}</h1>
+            <h1>{countryName}</h1>
             <p className="muted">{dest.visa.name}</p>
           </div>
         </div>
@@ -154,6 +155,7 @@ export function TripScreen({ go }: { go: (tab: Tab) => void }) {
                   </li>
                 ))}
               </ul>
+              <p className="hint">{t("trip.asPublished")}</p>
             </>
           )}
           {dest.sources[0] !== undefined && (
@@ -210,7 +212,7 @@ export function TripScreen({ go }: { go: (tab: Tab) => void }) {
             <p className="muted">{t("tour.none")}</p>
           ) : (
             <>
-              <p className="muted">{t("tour.lead", { country: dest.country })}</p>
+              <p className="muted">{t("tour.lead", { country: countryName })}</p>
               <p className="sheet-lead" style={{ margin: "4px 0" }}>
                 {tourist.visa.name}: {requirement(tourist, tr, f.official).headline}
               </p>

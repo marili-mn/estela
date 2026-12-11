@@ -40,8 +40,13 @@ export const shortKey = (value: string) => (value.length > 16 ? `${value.slice(0
 export const shortAddress = (value: string) => (value.length > 22 ? `${value.slice(0, 12)}…${value.slice(-8)}` : value);
 
 /** A route id such as "au-work-holiday-462" becomes a readable label from its record. */
-export function routeTitle(dest: { country: string; visa: { name: string } } | undefined, id: string): string {
-  return dest ? `${dest.country} · ${dest.visa.name}` : id;
+/** "Country · Visa" for a route; `countryName` is the country in the reader's language, when known. */
+export function routeTitle(
+  dest: { country: string; visa: { name: string } } | undefined,
+  id: string,
+  countryName?: string,
+): string {
+  return dest ? `${countryName ?? dest.country} · ${dest.visa.name}` : id;
 }
 
 const explorerHost = (network: string) => (network === "mainnet" ? "cardanoscan.io" : `${network}.cardanoscan.io`);

@@ -70,6 +70,7 @@ const en = {
   "trip.soon": "The Estela Pass for this destination is coming soon. You can already save for it.",
   "trip.visaAsks": "What the visa asks for",
   "trip.alsoAsks": "It also asks for",
+  "trip.asPublished": "As published by the official source, in English.",
   "trip.source": "Official source",
   "trip.verified": "Checked on {date}.",
   "trip.how": "How this demo works",
@@ -124,6 +125,36 @@ const en = {
   "acc.tripNote": "Locked for your trips",
   "acc.addTest": "Add test money",
   "acc.request": "Request a payment",
+  "acc.send": "Send",
+  "acc.receive": "Receive",
+  "acc.ada": "Plus {amount} for network fees",
+  "recv.title": "Receive money",
+  "recv.lead": "Share this address to receive tUSD or ADA from any Cardano wallet or exchange. It is your wallet's own address: Estela never holds the money.",
+  "recv.qrAlt": "QR code of your address",
+  "recv.copy": "Copy address",
+  "recv.copied": "Address copied",
+  "recv.network": "Test network only (preprod): send only test money to this address.",
+  "recv.tip": "To put part of each payment into your trip savings, use “Request a payment” instead.",
+  "send.title": "Send money",
+  "send.asset": "What to send",
+  "send.ada": "Test ADA",
+  "send.available": "You can send {amount}.",
+  "send.to": "Recipient's address",
+  "send.max": "Max",
+  "send.final": "Check the address: a transfer on the blockchain cannot be undone.",
+  "send.review": "Review",
+  "send.err.format": "That is not a Cardano wallet address. Copy it again from the recipient's wallet.",
+  "send.err.network": "That address is for another network. Estela runs on the test network (preprod).",
+  "send.err.script": "That address belongs to a smart contract. Money sent there could be locked for good, so Estela does not send to it.",
+  "send.err.amount": "Enter the amount as a number, for example 25.50.",
+  "send.err.minAda": "Send at least 1 ADA: the network refuses smaller transfers.",
+  "send.err.reserve": "Keep at least 3 ADA for network fees.",
+  "send.err.balance": "You do not have that much.",
+  "send.err.fee": "You need some test ADA for the network fee first.",
+  "plan.send.title": "Send money",
+  "plan.send.1": "Sends {amount} from your everyday account.",
+  "plan.send.2": "To: {address}",
+  "plan.send.3": "Once it is on the blockchain, it cannot be undone.",
   "acc.empty": "Nothing saved yet. Add money from your trip, or ask clients to pay you here.",
   "acc.availableNow": "Available now",
   "acc.availableAt": "Available {time}",
@@ -372,6 +403,7 @@ const es: Dict = {
   "trip.soon": "El Estela Pass para este destino llega pronto. Ya puedes ahorrar para él.",
   "trip.visaAsks": "Lo que pide la visa",
   "trip.alsoAsks": "Además pide",
+  "trip.asPublished": "Tal como lo publica la fuente oficial, en inglés.",
   "trip.source": "Fuente oficial",
   "trip.verified": "Revisado el {date}.",
   "trip.how": "Cómo funciona esta demo",
@@ -426,6 +458,36 @@ const es: Dict = {
   "acc.tripNote": "Bloqueada para tus viajes",
   "acc.addTest": "Agregar dinero de prueba",
   "acc.request": "Pedir un pago",
+  "acc.send": "Enviar",
+  "acc.receive": "Recibir",
+  "acc.ada": "Más {amount} para comisiones de red",
+  "recv.title": "Recibir dinero",
+  "recv.lead": "Comparte esta dirección para recibir tUSD o ADA desde cualquier wallet o exchange de Cardano. Es la dirección de tu propia wallet: Estela nunca guarda el dinero.",
+  "recv.qrAlt": "Código QR de tu dirección",
+  "recv.copy": "Copiar dirección",
+  "recv.copied": "Dirección copiada",
+  "recv.network": "Solo red de prueba (preprod): envía a esta dirección únicamente dinero de prueba.",
+  "recv.tip": "Para que una parte de cada pago vaya a tu ahorro de viaje, usa “Pedir un pago”.",
+  "send.title": "Enviar dinero",
+  "send.asset": "Qué enviar",
+  "send.ada": "ADA de prueba",
+  "send.available": "Puedes enviar {amount}.",
+  "send.to": "Dirección de destino",
+  "send.max": "Máx.",
+  "send.final": "Revisa la dirección: una transferencia en la blockchain no se puede deshacer.",
+  "send.review": "Revisar",
+  "send.err.format": "Eso no es una dirección de wallet de Cardano. Cópiala de nuevo desde la wallet de destino.",
+  "send.err.network": "Esa dirección es de otra red. Estela funciona en la red de prueba (preprod).",
+  "send.err.script": "Esa dirección es de un contrato inteligente. El dinero enviado ahí podría quedar bloqueado para siempre, así que Estela no envía a ella.",
+  "send.err.amount": "Escribe el monto como número, por ejemplo 25.50.",
+  "send.err.minAda": "Envía al menos 1 ADA: la red rechaza transferencias más chicas.",
+  "send.err.reserve": "Deja al menos 3 ADA para las comisiones de red.",
+  "send.err.balance": "No tienes tanto.",
+  "send.err.fee": "Primero necesitas algo de ADA de prueba para la comisión de red.",
+  "plan.send.title": "Enviar dinero",
+  "plan.send.1": "Envía {amount} desde tu cuenta diaria.",
+  "plan.send.2": "A: {address}",
+  "plan.send.3": "Una vez en la blockchain, no se puede deshacer.",
   "acc.empty": "Todavía no ahorraste nada. Agrega dinero desde tu viaje o pide a tus clientes que te paguen aquí.",
   "acc.availableNow": "Disponible ahora",
   "acc.availableAt": "Disponible {time}",
@@ -671,6 +733,7 @@ const pt: Dict = {
   "trip.soon": "O Estela Pass para este destino chega em breve. Você já pode economizar para ele.",
   "trip.visaAsks": "O que o visto pede",
   "trip.alsoAsks": "Também pede",
+  "trip.asPublished": "Como publicado pela fonte oficial, em inglês.",
   "trip.source": "Fonte oficial",
   "trip.verified": "Conferido em {date}.",
   "trip.how": "Como esta demo funciona",
@@ -725,6 +788,36 @@ const pt: Dict = {
   "acc.tripNote": "Bloqueada para as suas viagens",
   "acc.addTest": "Adicionar dinheiro de teste",
   "acc.request": "Pedir um pagamento",
+  "acc.send": "Enviar",
+  "acc.receive": "Receber",
+  "acc.ada": "Mais {amount} para taxas de rede",
+  "recv.title": "Receber dinheiro",
+  "recv.lead": "Compartilhe este endereço para receber tUSD ou ADA de qualquer carteira ou exchange da Cardano. É o endereço da sua própria carteira: a Estela nunca guarda o dinheiro.",
+  "recv.qrAlt": "Código QR do seu endereço",
+  "recv.copy": "Copiar endereço",
+  "recv.copied": "Endereço copiado",
+  "recv.network": "Somente rede de teste (preprod): envie para este endereço apenas dinheiro de teste.",
+  "recv.tip": "Para que parte de cada pagamento vá para a sua poupança de viagem, use “Pedir um pagamento”.",
+  "send.title": "Enviar dinheiro",
+  "send.asset": "O que enviar",
+  "send.ada": "ADA de teste",
+  "send.available": "Você pode enviar {amount}.",
+  "send.to": "Endereço de destino",
+  "send.max": "Máx.",
+  "send.final": "Confira o endereço: uma transferência na blockchain não pode ser desfeita.",
+  "send.review": "Revisar",
+  "send.err.format": "Isso não é um endereço de carteira Cardano. Copie de novo da carteira de destino.",
+  "send.err.network": "Esse endereço é de outra rede. A Estela funciona na rede de teste (preprod).",
+  "send.err.script": "Esse endereço é de um contrato inteligente. O dinheiro enviado para lá pode ficar bloqueado para sempre, então a Estela não envia para ele.",
+  "send.err.amount": "Digite o valor como número, por exemplo 25.50.",
+  "send.err.minAda": "Envie pelo menos 1 ADA: a rede recusa transferências menores.",
+  "send.err.reserve": "Deixe pelo menos 3 ADA para as taxas de rede.",
+  "send.err.balance": "Você não tem tudo isso.",
+  "send.err.fee": "Primeiro você precisa de um pouco de ADA de teste para a taxa de rede.",
+  "plan.send.title": "Enviar dinheiro",
+  "plan.send.1": "Envia {amount} da sua conta do dia a dia.",
+  "plan.send.2": "Para: {address}",
+  "plan.send.3": "Depois de entrar na blockchain, não pode ser desfeita.",
   "acc.empty": "Nada economizado ainda. Adicione dinheiro pela sua viagem ou peça para clientes pagarem aqui.",
   "acc.availableNow": "Disponível agora",
   "acc.availableAt": "Disponível {time}",
@@ -944,6 +1037,10 @@ export function detectLang(): Lang {
 type Formatters = {
   /** Test dollars (6 decimals) as money, e.g. "$5,000" or "US$ 5.000". */
   money: (units: bigint) => string;
+  /** Lovelace as ADA, e.g. "9,876.5 ADA". */
+  ada: (lovelace: bigint) => string;
+  /** A country's name in the interface language, from its ISO code; `fallback` if unknown. */
+  country: (iso2: string, fallback: string) => string;
   /** A time of day, with the date when it is not today. In the viewer's own time zone. */
   time: (ms: bigint | number) => string;
   date: (iso: string) => string;
@@ -958,11 +1055,22 @@ type I18n = { lang: Lang; setLang: (lang: Lang) => void; t: (key: MessageKey, va
 function formatters(lang: Lang): Formatters {
   const locale = LOCALES[lang];
   const usd = new Intl.NumberFormat(locale, { style: "currency", currency: "USD", maximumFractionDigits: 2, minimumFractionDigits: 0 });
+  const ada = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+  // Country names come from the browser's own data, so no list of names needs translating.
+  const regions = typeof Intl.DisplayNames === "function" ? new Intl.DisplayNames([locale], { type: "region" }) : null;
   const hm = new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit" });
   const dm = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short" });
   const full = new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric" });
   return {
     money: (units) => usd.format(Number(units) / 1_000_000),
+    ada: (lovelace) => `${ada.format(Number(lovelace) / 1_000_000)} ADA`,
+    country: (iso2, fallback) => {
+      try {
+        return regions?.of(iso2.toUpperCase()) ?? fallback;
+      } catch {
+        return fallback;
+      }
+    },
     time: (ms) => {
       const date = new Date(Number(ms));
       const time = hm.format(date);

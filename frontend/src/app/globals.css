@@ -463,6 +463,15 @@ html {
   }
 }
 
+/* Short labels (Send / Receive) fit side by side even on the narrowest phones. */
+.actions.pair {
+  grid-template-columns: 1fr 1fr;
+}
+
+.actions + .actions {
+  margin-top: 8px;
+}
+
 .field {
   display: grid;
   gap: 6px;
@@ -1146,6 +1155,21 @@ input[type="range"] {
   padding-left: 18px;
   color: var(--muted);
   font-size: 0.98rem;
+  /* A full address in a transaction plan must wrap, never widen the sheet. */
+  overflow-wrap: anywhere;
+}
+
+.address-full {
+  margin: 0;
+  font-size: 0.8rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.address-input {
+  resize: vertical;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
 }
 
 .facts li::before {

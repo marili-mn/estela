@@ -13,6 +13,7 @@ import { IncomeCard } from "./IncomeCard";
 import { CopyIcon, LockIcon } from "./Icons";
 import { LOCK_CHOICES } from "./SaveSheet";
 import { Sheet } from "./Sheet";
+import { ReceiveSheet, SendSheet } from "./TransferSheets";
 
 // The faucet policy allows up to 10,000 tUSD per transaction; the demo routes ask for a few thousand.
 const FAUCET_AMOUNT = 10_000n * 10n ** BigInt(TUSD_DECIMALS);
@@ -26,6 +27,7 @@ export function AccountsScreen() {
   const { t, f } = useI18n();
   const now = useChainNow(chain);
   const [requesting, setRequesting] = useState(false);
+  const [transfer, setTransfer] = useState<"send" | "receive" | null>(null);
 
   if (chain === null || session === null || config === null) return <p className="muted">{t("common.loading")}</p>;
   const destOf = (id: string) => config.destinations.find((x) => x.id === id);
@@ -46,9 +48,21 @@ export function AccountsScreen() {
           <div className="balance">
             <span className="big mono">{f.money(chain.tusd)}</span>
           </div>
+          <p className="muted small-text">{t("acc.ada", { amount: f.ada(chain.lovelace) })}</p>
+          <div className="actions pair">
+            <button className="btn" onClick={() => setTransfer("send")}>
+              {t("acc.send")}
+            </button>
+            <button className="btn" onClick={() => setTransfer("receive")}>
+              {t("acc.receive")}
+            </button>
+          </div>
           <div className="actions two">
+            <button className="btn ghost" onClick={() => setRequesting(true)}>
+              {t("acc.request")}
+            </button>
             <button
-              className="btn"
+              className="btn ghost"
               onClick={() =>
                 void startTx({
                   title: t("plan.faucet.title"),
@@ -59,9 +73,6 @@ export function AccountsScreen() {
               }
             >
               {t("acc.addTest")}
-            </button>
-            <button className="btn ghost" onClick={() => setRequesting(true)}>
-              {t("acc.request")}
             </button>
           </div>
         </div>
@@ -87,7 +98,7 @@ export function AccountsScreen() {
                     {dest !== undefined && <Flag iso2={dest.iso2} size={16} />}
                     <div>
                       <b className="mono">{f.money(d.amount)}</b>
-                      <span className="muted small-text">{dest?.country ?? d.routeId}</span>
+                      <span className="muted small-text">{dest !== undefined ? f.country(dest.iso2, dest.country) : d.routeId}</span>
                     </div>
                     <span className={d.lockEnd <= now ? "tag ok" : "tag"}>
                       {d.lockEnd <= now ? t("acc.availableNow") : t("acc.availableAt", { time: f.time(d.lockEnd) })}
@@ -125,6 +136,8 @@ export function AccountsScreen() {
       {requesting && (
         <RequestSheet defaultRoute={tripId ?? config.routeIds[0] ?? config.destinations[0]!.id} onClose={() => setRequesting(false)} />
       )}
+      {transfer === "send" && <SendSheet onClose={() => setTransfer(null)} />}
+      {transfer === "receive" && <ReceiveSheet onClose={() => setTransfer(null)} />}
     </div>
   );
 }
@@ -148,7 +161,7 @@ function RequestSheet({ defaultRoute, onClose }: { defaultRoute: string; onClose
 
   if (config === null || chain === null || session === null) return null;
   const dest = config.destinations.find((d) => d.id === defaultRoute);
-  const title = dest ? `${dest.country} · ${dest.visa.name}` : defaultRoute;
+  const title = dest ? `${f.country(dest.iso2, dest.country)} · ${dest.visa.name}` : defaultRoute;
 
   let total = 0n;
   try {
