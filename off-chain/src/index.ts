@@ -14,4 +14,5 @@ export * from "./domain/index.js";
 export * from "./estela.js";
 export * from "./income.js";
 export * from "./mesh.js";
+export * from "./provider.js";
 export * from "./settings.js";

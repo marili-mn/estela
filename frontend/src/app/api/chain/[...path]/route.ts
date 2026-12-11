@@ -1,7 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 
 import { decide, MAX_SUBMIT_BYTES, RateLimiter } from "@/server/allowlist";
-import { upstreamBase } from "@/server/chain";
+import { upstream as providerUpstream } from "@/server/chain";
 import { clientKey } from "@/server/public-read";
 import { readSession, SESSION_COOKIE, securityLog } from "@/server/session";
 
@@ -57,7 +57,10 @@ async function handle(request: NextRequest, context: { params: Promise<{ path: s
   }
 
   try {
-    const upstream = await fetch(`${upstreamBase()}/${decision.upstreamPath}${decision.query}`, init);
+    const target = providerUpstream();
+    // The provider's own headers (a blockfrost.io project id) go last, so nothing overrides them.
+    init.headers = { ...(init.headers as Record<string, string>), ...target.headers };
+    const upstream = await fetch(`${target.baseUrl}/${decision.upstreamPath}${decision.query}`, init);
     if (upstream.status === 404 && request.method === "GET" && EMPTY_LIST_ON_404.test(decision.upstreamPath)) {
       return NextResponse.json([], { headers: { "Cache-Control": "no-store" } });
     }
@@ -71,7 +74,7 @@ async function handle(request: NextRequest, context: { params: Promise<{ path: s
       },
     });
   } catch (error) {
-    // Never echo the error: the provider URL carries the API key.
+    // Never echo the error: the provider URL or headers carry the API key.
     console.error("chain proxy:", error instanceof Error ? error.name : "error");
     return refuse(502, "the chain provider did not answer");
   }

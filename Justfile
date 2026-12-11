@@ -38,8 +38,8 @@ test-frontend:
     @echo '{{BOLD + CYAN}}▶ frontend · typecheck and tests · Next.js{{NORMAL}}'
     @just -f frontend/Justfile test
 
-# Build and serve the web app on http://localhost:3000. Needs ../.env with DEMETER_API_KEY
-# (copy .env.example) and a built off-chain library.
+# Build and serve the web app on http://localhost:3000. Needs .env with DEMETER_API_KEY or
+# BLOCKFROST_PROJECT_ID (copy .env.example) and a built off-chain library.
 frontend:
     @echo '{{BOLD + CYAN}}▶ frontend · serving · Next.js{{NORMAL}}'
     @just -f frontend/Justfile start
