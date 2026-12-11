@@ -1870,3 +1870,74 @@ details.more[open] > summary::after {
 .tourist {
   border-left: 3px solid var(--line);
 }
+
+/* ---- Visa file checklist ---- */
+.checklist {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checklist li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.98rem;
+  color: var(--muted);
+}
+
+.checklist .mark {
+  flex: none;
+  width: 1.4em;
+  text-align: center;
+  font-weight: 700;
+}
+
+.checklist li.done {
+  color: var(--trail);
+}
+
+.checklist li.done .mark {
+  color: var(--cleared);
+}
+
+.checklist li.partial .mark {
+  color: var(--accent);
+}
+
+/* Read by screen readers only. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---- Printing the income proof (or saving it as PDF) ---- */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .no-print,
+  .segmented,
+  nav {
+    display: none !important;
+  }
+
+  .card {
+    break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+    background: #fff !important;
+  }
+}

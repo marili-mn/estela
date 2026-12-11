@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import { explorerAddress, explorerTx, shortAddress } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
+import { monthsInARow } from "@/lib/plan";
 
 import { ExternalIcon } from "./Icons";
 import { LanguageSwitch } from "./LanguageSwitch";
@@ -50,6 +51,9 @@ export function IncomeView({ network, data }: { network: string; data: IncomeDat
               <span className="mono">{shortAddress(data.address)}</span>
               <ExternalIcon size={16} />
             </a>
+            <button className="btn ghost block no-print" style={{ marginTop: 12 }} onClick={() => window.print()}>
+              {t("inc.print")}
+            </button>
           </div>
           <div className="grid">
             <div className="card">
@@ -57,6 +61,9 @@ export function IncomeView({ network, data }: { network: string; data: IncomeDat
               <div className="big mono" style={{ margin: "6px 0 12px" }}>
                 {f.money(BigInt(data.average))}
               </div>
+              <p className="hint" style={{ marginTop: -4 }}>
+                {t("inc.streak", { months: monthsInARow(data.months), total: data.months.length })}
+              </p>
               <ul className="deposits">
                 {data.months.map((m) => (
                   <li key={m.month}>

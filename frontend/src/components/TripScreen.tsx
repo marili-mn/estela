@@ -9,7 +9,9 @@ import { useChainNow } from "@/lib/use-now";
 
 import type { Tab } from "./AppShell";
 import { DestinationPicker } from "./DestinationPicker";
+import { DossierCard } from "./DossierCard";
 import { Flag } from "./Flag";
+import { GoalCard } from "./GoalCard";
 import { ExternalIcon } from "./Icons";
 import { Runway } from "./Runway";
 import { SaveSheet } from "./SaveSheet";
@@ -52,6 +54,9 @@ export function TripScreen({ go }: { go: (tab: Tab) => void }) {
   const savedHere = chain.deposits.filter((d) => d.routeId === dest.id && d.lockEnd > now).reduce((s, d) => s + d.amount, 0n);
   const r = route === undefined ? null : readiness(chain.deposits, route, session.keyHash, now);
   const cleared = r?.stage === "cleared";
+  const incomeAvg = income === null ? null : averageMonthly(monthlyIncome(income, Number(chain.chainNow), 3));
+  const savingsState = cleared ? "done" : savedHere > 0n ? "partial" : "todo";
+  const incomeState = income !== null && income.length > 0 ? "done" : "todo";
 
   let status = "";
   if (r !== null) {
@@ -172,6 +177,8 @@ export function TripScreen({ go }: { go: (tab: Tab) => void }) {
           )}
         </div>
 
+        <GoalCard dest={dest} savedUsd={savedHere} incomeAvgUsd={incomeAvg} />
+
         {(dest.requirement.type === "monthly_income" || dest.requirement.type === "annual_income") && dest.requirement.amount !== null && (
           <div className="card">
             <span className="label">{t("inc.compare")}</span>
@@ -182,7 +189,7 @@ export function TripScreen({ go }: { go: (tab: Tab) => void }) {
                 <p className="sheet-lead" style={{ margin: "6px 0 8px" }}>
                   {t("inc.compareBody", {
                     need: need.headline,
-                    avg: f.money(averageMonthly(monthlyIncome(income, Number(chain.chainNow), 3))),
+                    avg: f.money(incomeAvg ?? 0n),
                   })}
                 </p>
                 {dest.requirement.currency !== "USD" && <p className="hint">{t("inc.currencyNote")}</p>}
@@ -194,6 +201,8 @@ export function TripScreen({ go }: { go: (tab: Tab) => void }) {
             )}
           </div>
         )}
+
+        <DossierCard savings={savingsState} income={incomeState} />
 
         <div className="card tourist">
           <h2>{t("tour.title")}</h2>
