@@ -8,11 +8,15 @@
 // Runtime settings live in the Amplify console, never in this file: DEMETER_API_KEY or
 // BLOCKFROST_PROJECT_ID and SESSION_SECRET as secrets; CARDANO_NETWORK=preprod and
 // TRUSTED_PROXY_HOPS=1 as variables.
+//
+// The Amplify adapter is an exact dev dependency of the frontend, locked with its whole tree in
+// frontend/package-lock.json: the build runs only the installed copy (`--no-install`), never a
+// fresh download.
 {
   "name": "estela",
   "deploy": {
-    "install": "npm ci --prefix off-chain --no-fund --no-audit && npm ci --prefix frontend --no-fund --no-audit",
-    "build": "test -s blueprint/plutus.json && npm run build --prefix off-chain && cd frontend && npx --yes @aws-amplifygen3/adapter-nextjs@1.0.2",
+    "install": "npm ci --prefix off-chain --no-fund --no-audit && npm ci --prefix frontend --include=dev --no-fund --no-audit",
+    "build": "test -s blueprint/plutus.json && npm run build --prefix off-chain && cd frontend && npx --no-install adapter-nextjs",
     "output_directory": "frontend/.amplify"
   },
   "env": {
