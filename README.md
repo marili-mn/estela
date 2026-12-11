@@ -13,6 +13,8 @@ Paid in crypto? Estela turns it into the proof of funds and income that your ban
 ![next](https://img.shields.io/badge/app-Next.js%2016-111827)
 ![security](https://img.shields.io/badge/security-STRIDE%20%C2%B7%20OWASP-16a34a)
 
+**Live demo (preprod): [estela.amplify.app](https://estela.amplify.app)** · create an account with a password, or use Lace
+
 <sub>Built for the Cardano DevX Hackathon 2026 · Solo builder: Nahuel Marcilli ([@marili-mn](https://github.com/marili-mn))</sub>
 
 </div>
@@ -121,6 +123,17 @@ just -f off-chain/Justfile unpause
 ```
 
 </details>
+
+## Deploy
+
+The live demo runs on the new AWS Amplify, on the free Basic plan. [`amplify.jsonc`](amplify.jsonc)
+holds the build; the provider key and `SESSION_SECRET` are Amplify secrets, never files.
+
+```bash
+just build    # compiles the validators: the cloud build reuses this tested blueprint
+git archive --format=zip -o estela-src.zip HEAD   # tracked files only: no .env, no keys
+# add blueprint/plutus.json to the zip, then upload it in the Amplify console
+```
 
 ## Security
 
