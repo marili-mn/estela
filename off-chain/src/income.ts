@@ -63,6 +63,11 @@ export async function incomeHistory(
   for (const tx of txs) {
     const utxos = (await reader.get(`txs/${tx.tx_hash}/utxos`)) as TxUtxos;
     if (utxos.inputs.some((i) => keyHashOf(i.address) === me)) continue;
+    // More tUSD leaves the transaction than entered it: tUSD was minted here (the test faucet).
+    // Fresh test money is not a payment, even when someone else mints it straight to the person.
+    const tusdIn = utxos.inputs.reduce((sum, i) => sum + unitOf(i.amount, scripts.tusdUnit), 0n);
+    const tusdOut = utxos.outputs.reduce((sum, o) => sum + unitOf(o.amount, scripts.tusdUnit), 0n);
+    if (tusdOut > tusdIn) continue;
     let direct = 0n;
     let saved = 0n;
     for (const out of utxos.outputs) {

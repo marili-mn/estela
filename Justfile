@@ -34,6 +34,10 @@ test-integration:
     @just -f devnet/Justfile test
 
 # --- Frontend (Next.js) ---
+test-frontend:
+    @echo '{{BOLD + CYAN}}▶ frontend · typecheck and tests · Next.js{{NORMAL}}'
+    @just -f frontend/Justfile test
+
 # Build and serve the web app on http://localhost:3000. Needs ../.env with DEMETER_API_KEY
 # (copy .env.example) and a built off-chain library.
 frontend:
@@ -47,7 +51,7 @@ build: build-on-chain build-off-chain
 # Build the blueprint first (consumers read ../blueprint/plutus.json), then run
 # each component's tests in role order. A fullstack `protocol` component is the
 # blueprint producer, so it builds and tests first.
-test: build-on-chain test-on-chain test-off-chain test-integration
+test: build-on-chain test-on-chain test-off-chain test-frontend test-integration
     @echo '{{BOLD + BLACK + BG_GREEN}}  ✓  All tests passed  {{NORMAL}}'
 
 clean:

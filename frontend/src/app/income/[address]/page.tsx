@@ -3,12 +3,15 @@ import { averageMonthly, deriveScripts, incomeHistory, monthlyIncome, settingsRe
 import { type IncomeData, IncomeView } from "@/components/IncomeView";
 import { networkName, serverProvider } from "@/server/chain";
 import { loadDeployment } from "@/server/deployment";
+import { guardedRead, TtlCache } from "@/server/public-read";
 
 // Public income proof. The only input is the address in the URL; every payment is read from the
 // chain on the server, so the page cannot be made to show income the chain does not have.
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Income proof · Estela", robots: { index: false } };
+
+const cache = new TtlCache<IncomeData>(60_000);
 
 async function read(address: string): Promise<IncomeData> {
   const network = networkName();
@@ -40,5 +43,6 @@ async function read(address: string): Promise<IncomeData> {
 
 export default async function IncomePage({ params }: { params: Promise<{ address: string }> }) {
   const { address } = await params;
-  return <IncomeView network={networkName()} data={await read(address)} />;
+  const data = await guardedRead(cache, address, () => read(address), (d) => d.status !== "unavailable");
+  return <IncomeView network={networkName()} data={data ?? { status: "unavailable" }} />;
 }

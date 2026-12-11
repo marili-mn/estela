@@ -4,6 +4,7 @@ import { type VerifyData, VerifyView } from "@/components/VerifyView";
 import { routeTitle } from "@/lib/format";
 import { networkName, serverProvider } from "@/server/chain";
 import { loadDeployment, loadDestinations } from "@/server/deployment";
+import { guardedRead, TtlCache } from "@/server/public-read";
 
 // Public verification of an Estela Pass. Nothing here comes from the visitor except the id in
 // the URL: the Pass is read from the chain on the server and every figure shown is recomputed
@@ -14,6 +15,8 @@ import { loadDeployment, loadDestinations } from "@/server/deployment";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Verify an Estela Pass", robots: { index: false } };
+
+const cache = new TtlCache<VerifyData>(60_000);
 
 async function verify(id: string): Promise<VerifyData> {
   if (!/^[0-9a-f]{56}$/.test(id)) return { status: "invalid" };
@@ -61,5 +64,6 @@ async function verify(id: string): Promise<VerifyData> {
 
 export default async function VerifyPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  return <VerifyView id={id} network={networkName()} data={await verify(id)} />;
+  const data = await guardedRead(cache, id, () => verify(id), (d) => d.status !== "unavailable");
+  return <VerifyView id={id} network={networkName()} data={data ?? { status: "unavailable" }} />;
 }

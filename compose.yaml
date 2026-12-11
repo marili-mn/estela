@@ -9,6 +9,8 @@ services:
       context: .
       dockerfile: docker/Dockerfile.dev
     image: estela-dev:local
+    # Never root: run as the host user (set ESTELA_UID/ESTELA_GID to your `id -u`/`id -g` if not 1000).
+    user: "${ESTELA_UID:-1000}:${ESTELA_GID:-1000}"
     labels:
       project: estela
     working_dir: /workspace
@@ -19,13 +21,15 @@ services:
       NODE_VERSION: "11.0.1"
     volumes:
       - .:/workspace
-      - estela-aiken-cache:/root/.aiken
-      - estela-yaci-cache:/root/.yaci-cli
+      - estela-aiken-home:/home/node/.aiken
+      - estela-yaci-home:/home/node/.yaci-cli
     networks:
       - estela-net
 
   web:
     image: estela-dev:local
+    # Never root: run as the host user (set ESTELA_UID/ESTELA_GID to your `id -u`/`id -g` if not 1000).
+    user: "${ESTELA_UID:-1000}:${ESTELA_GID:-1000}"
     labels:
       project: estela
     working_dir: /workspace
@@ -47,7 +51,8 @@ networks:
     name: estela-net
 
 volumes:
-  estela-yaci-cache:
-    name: estela-yaci-cache
-  estela-aiken-cache:
-    name: estela-aiken-cache
+  # Named for the non-root home they mount into; Docker seeds them from the image with the right owner.
+  estela-yaci-home:
+    name: estela-yaci-home
+  estela-aiken-home:
+    name: estela-aiken-home

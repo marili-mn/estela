@@ -64,7 +64,10 @@ export default function PayPage() {
         <div className="card accent">
           <span className="label">{t("pay.request")}</span>
           <div className="big mono">{f.money(terms.total)}</div>
-          <p className="muted mono">{t("pay.to", { to: shortAddress(terms.to) })}</p>
+          {/* The whole address: a look-alike that shares only its start and end must not pass. */}
+          <p className="muted mono" style={{ overflowWrap: "anywhere" }}>
+            {t("pay.to", { to: terms.to })}
+          </p>
         </div>
         <div className="card">
           <h2>{t("pay.what")}</h2>

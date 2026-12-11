@@ -2,7 +2,8 @@ import { type NextRequest, NextResponse } from "next/server";
 
 import { decide, MAX_SUBMIT_BYTES, RateLimiter } from "@/server/allowlist";
 import { upstreamBase } from "@/server/chain";
-import { SESSION_COOKIE, type SessionPayload, unseal } from "@/server/session";
+import { clientKey } from "@/server/public-read";
+import { readSession, SESSION_COOKIE, securityLog } from "@/server/session";
 
 // Provider proxy. The browser's Cardano library talks to /api/chain/*, which forwards only
 // allow-listed read endpoints and transaction submit to the provider, holding the key
@@ -15,22 +16,6 @@ const limiter = new RateLimiter(600, 60_000);
 const ipLimiter = new RateLimiter(1_800, 60_000);
 const UPSTREAM_TIMEOUT_MS = 20_000;
 
-/**
- * Who is asking, for rate limiting. The left of X-Forwarded-For is whatever the client sent,
- * so it can be forged; each trusted proxy in front of the app appends the address it saw.
- * TRUSTED_PROXY_HOPS says how many there are (1 behind a CDN, 0 when the app is reached
- * directly), and the entry that many places from the right is the real client.
- */
-function clientKey(request: NextRequest): string {
-  const hops = Number(process.env.TRUSTED_PROXY_HOPS ?? "1");
-  if (!Number.isInteger(hops) || hops <= 0) return "direct";
-  const chain = (request.headers.get("x-forwarded-for") ?? "")
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean);
-  return chain[chain.length - hops] ?? "direct";
-}
-
 /** An address that never received anything is a 404 for the provider: for us it is empty. */
 const EMPTY_LIST_ON_404 = /^addresses\/[^/]+\/utxos(\/[0-9a-f]+)?$/;
 
@@ -41,12 +26,18 @@ function refuse(status: number, message: string): NextResponse {
 async function handle(request: NextRequest, context: { params: Promise<{ path: string[] }> }) {
   // Only signed-in wallets may use the provider: it protects the provider quota, and the
   // limit below then applies per wallet instead of per (spoofable) network address.
-  const session = unseal<SessionPayload>(request.cookies.get(SESSION_COOKIE)?.value);
+  const session = readSession(request.cookies.get(SESSION_COOKIE)?.value);
   if (session === null) return refuse(401, "sign in first");
   const { path } = await context.params;
   const decision = decide(request.method, path, request.nextUrl.searchParams);
-  if (!decision.ok) return refuse(404, decision.reason);
-  if (!limiter.allow(session.addr) || !ipLimiter.allow(clientKey(request))) return refuse(429, "too many requests");
+  if (!decision.ok) {
+    securityLog("proxy_refused", decision.reason);
+    return refuse(404, decision.reason);
+  }
+  if (!limiter.allow(session.addr) || !ipLimiter.allow(clientKey(request.headers))) {
+    securityLog("proxy_refused", "rate limit");
+    return refuse(429, "too many requests");
+  }
 
   const init: RequestInit = {
     method: request.method,
@@ -74,7 +65,8 @@ async function handle(request: NextRequest, context: { params: Promise<{ path: s
     return new NextResponse(text, {
       status: upstream.status,
       headers: {
-        "Content-Type": upstream.headers.get("content-type") ?? "application/json",
+        // Always JSON: whatever the provider sends must never render as a page on this origin.
+        "Content-Type": "application/json",
         "Cache-Control": "no-store",
       },
     });

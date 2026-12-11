@@ -1,7 +1,9 @@
-import { checkSignature } from "estela-off-chain";
+import { signedByPaymentKey } from "estela-off-chain";
 import { type NextRequest, NextResponse } from "next/server";
 
+import { RateLimiter } from "@/server/allowlist";
 import { networkName } from "@/server/chain";
+import { clientKey } from "@/server/public-read";
 import {
   CHALLENGE_COOKIE,
   publicHost,
@@ -10,6 +12,7 @@ import {
   seal,
   SESSION_COOKIE,
   SESSION_TTL_S,
+  securityLog,
   unseal,
 } from "@/server/session";
 
@@ -19,15 +22,22 @@ import {
 export const dynamic = "force-dynamic";
 
 const HEX = /^[0-9a-f]+$/i;
+/** The body is an address, a key and a signature: a few KB at most. */
+const MAX_BODY_BYTES = 8 * 1024;
+// Checking a signature costs CPU; a person needs one attempt, a script must not get thousands.
+const limiter = new RateLimiter(10, 60_000);
 
 function deny(message: string, status = 401) {
+  securityLog("sign_in_denied", message);
   const response = NextResponse.json({ error: message }, { status, headers: { "Cache-Control": "no-store" } });
   response.cookies.delete(CHALLENGE_COOKIE);
   return response;
 }
 
 export async function POST(request: NextRequest) {
+  if (!limiter.allow(clientKey(request.headers))) return deny("Too many sign-in attempts. Wait a minute.", 429);
   const challenge = unseal<{ nonce: string; issuedAt: string; host: string; exp: number }>(
+    "challenge",
     request.cookies.get(CHALLENGE_COOKIE)?.value,
   );
   if (challenge === null) return deny("The sign-in request expired. Try again.");
@@ -35,7 +45,9 @@ export async function POST(request: NextRequest) {
 
   let body: { address?: unknown; key?: unknown; signature?: unknown };
   try {
-    body = (await request.json()) as typeof body;
+    const text = await request.text();
+    if (text.length > MAX_BODY_BYTES) return deny("Bad request", 413);
+    body = JSON.parse(text) as typeof body;
   } catch {
     return deny("Bad request", 400);
   }
@@ -48,19 +60,15 @@ export async function POST(request: NextRequest) {
   if (!addressOk || !keyOk || !sigOk) return deny("Bad request", 400);
 
   const message = challengeMessage(challenge.host, challenge.nonce, challenge.issuedAt);
-  let valid = false;
-  try {
-    valid = await checkSignature(message, { key, signature }, address);
-  } catch {
-    valid = false;
-  }
+  // Signed with the address's own payment key (a stake key alone does not own an address).
+  const valid = await signedByPaymentKey(message, { key, signature }, address);
   if (!valid) return deny("The signature does not match this wallet.");
 
   const response = NextResponse.json({ address }, { headers: { "Cache-Control": "no-store" } });
   response.cookies.delete(CHALLENGE_COOKIE);
   response.cookies.set(
     SESSION_COOKIE,
-    seal({ addr: address, exp: Math.floor(Date.now() / 1000) + SESSION_TTL_S }),
+    seal("session", { addr: address, exp: Math.floor(Date.now() / 1000) + SESSION_TTL_S }),
     cookieOptions(SESSION_TTL_S),
   );
   return response;
