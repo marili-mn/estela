@@ -10,6 +10,7 @@
 
 import { mnemonicToEntropy } from "@meshsdk/common";
 import { MeshWallet } from "@meshsdk/core";
+import { wordlists } from "bip39";
 import { z } from "zod";
 
 export const VAULT_ITERATIONS = 600_000;
@@ -50,9 +51,27 @@ export function newRecoveryWords(): string[] {
   return MeshWallet.brew(false, 256) as string[];
 }
 
-/** Words as a person types or pastes them: lower case, any spacing. */
+const ENGLISH = new Set(wordlists.english);
+
+/**
+ * Words as a person types or pastes them: any case, numbered or not ("1. inform 2. output"),
+ * separated by spaces, commas or new lines. The BIP-39 English words are plain a-z, so anything
+ * else is a separator.
+ */
 export function normalizeWords(text: string): string[] {
-  return text.trim().toLowerCase().split(/\s+/).filter((w) => w.length > 0);
+  return text
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z]+/g, " ")
+    .trim()
+    .split(" ")
+    .filter((w) => w.length > 0);
+}
+
+/** Words that are not on the BIP-39 English list, with their position (1-based). */
+export function unknownWords(words: readonly string[]): { position: number; word: string }[] {
+  return words.flatMap((word, i) => (ENGLISH.has(word) ? [] : [{ position: i + 1, word }]));
 }
 
 /** Whether `words` are a valid 24-word BIP-39 phrase (word list and checksum). */

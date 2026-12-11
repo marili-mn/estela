@@ -7,6 +7,7 @@ import {
   parseSealedVault,
   passwordProblem,
   sealWords,
+  unknownWords,
   VAULT_ITERATIONS,
   validRecoveryWords,
   VaultError,
@@ -35,6 +36,23 @@ describe("recovery words", () => {
 
   it("reads words as people paste them", () => {
     expect(normalizeWords("  Abandon\n\tABILITY  able ")).toEqual(["abandon", "ability", "able"]);
+    // Numbered, with punctuation, a non-breaking space and an accent added by autocorrect.
+    expect(normalizeWords("1. inform, 2) Output;\u00a03 - b\u00e9ef\n4.ball")).toEqual(["inform", "output", "beef", "ball"]);
+  });
+
+  it("reads back a numbered copy of the words as the same phrase", () => {
+    const words = newRecoveryWords();
+    const numbered = words.map((w, i) => `${i + 1}. ${w.toUpperCase()}`).join("\n");
+    expect(normalizeWords(numbered)).toEqual(words);
+    expect(validRecoveryWords(normalizeWords(numbered))).toBe(true);
+  });
+
+  it("points at a word that is not on the list", () => {
+    const words = newRecoveryWords();
+    const typo = [...words];
+    typo[6] = "abandn";
+    expect(unknownWords(typo)).toEqual([{ position: 7, word: "abandn" }]);
+    expect(unknownWords(words)).toEqual([]);
   });
 });
 

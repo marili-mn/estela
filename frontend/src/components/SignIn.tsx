@@ -1,6 +1,6 @@
 "use client";
 
-import { MIN_PASSWORD_CHARS, normalizeWords, validRecoveryWords } from "estela-off-chain";
+import { MIN_PASSWORD_CHARS, normalizeWords, RECOVERY_WORDS, unknownWords, validRecoveryWords } from "estela-off-chain";
 import { type FormEvent, useEffect, useState } from "react";
 
 import { useEstela } from "@/lib/estela-context";
@@ -27,6 +27,7 @@ export function SignIn({ note }: { note?: string }) {
   const [wordsText, setWordsText] = useState("");
   const [words, setWords] = useState<string[] | null>(null);
   const [wroteDown, setWroteDown] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
 
   // The stored account is read after the page loads: greet a returning person with the password.
@@ -54,13 +55,17 @@ export function SignIn({ note }: { note?: string }) {
     if (made !== null) {
       setWords(made);
       setWroteDown(false);
+      setCopied(false);
       setMode("words");
     }
   };
 
+  const typedWords = normalizeWords(wordsText);
+  const firstUnknown = unknownWords(typedWords)[0];
+
   const onRestore = async (event: FormEvent) => {
     event.preventDefault();
-    const typed = normalizeWords(wordsText);
+    const typed = typedWords;
     if (!validRecoveryWords(typed)) return setFormError(t("err.words"));
     if (!newPasswordOk()) return;
     await restoreAccount(typed, password);
@@ -152,6 +157,23 @@ export function SignIn({ note }: { note?: string }) {
                 </li>
               ))}
             </ol>
+            <button
+              className="btn ghost block"
+              type="button"
+              onClick={() =>
+                navigator.clipboard.writeText(words.join(" ")).then(
+                  () => setCopied(true),
+                  () => setCopied(false),
+                )
+              }
+            >
+              {t("acct.copyWords")}
+            </button>
+            {copied && (
+              <p className="hint" role="status">
+                {t("acct.wordsCopied")}
+              </p>
+            )}
             <label className="check">
               <input type="checkbox" checked={wroteDown} onChange={(e) => setWroteDown(e.target.checked)} />
               <span>{t("acct.wordsSaved")}</span>
@@ -187,6 +209,13 @@ export function SignIn({ note }: { note?: string }) {
                 onChange={(e) => setWordsText(e.target.value)}
               />
             </label>
+            {wordsText.trim() !== "" && (
+              <p className={firstUnknown ? "error" : "hint"} role="status">
+                {firstUnknown
+                  ? t("acct.unknownWord", { n: firstUnknown.position, word: firstUnknown.word })
+                  : t("acct.wordCount", { n: typedWords.length, total: RECOVERY_WORDS })}
+              </p>
+            )}
             <PasswordFields password={password} confirm={confirm} setPassword={setPassword} setConfirm={setConfirm} />
             {localAccount !== null && <p className="hint">{t("acct.replaces")}</p>}
             {error !== null && <p className="error">{error}</p>}
