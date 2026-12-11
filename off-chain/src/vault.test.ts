@@ -58,9 +58,15 @@ describe("vault", () => {
 
   it("never stores the words or the password in clear", async () => {
     const words = newRecoveryWords();
-    const text = JSON.stringify(await sealWords(words, PASSWORD, ADDRESS, FAST));
-    for (const word of words) expect(text).not.toMatch(new RegExp(`\\b${word}\\b`));
+    const vault = await sealWords(words, PASSWORD, ADDRESS, FAST);
+    const text = JSON.stringify(vault);
+    // Single words are not checked: the BIP-39 list holds words such as "address" and
+    // "salt", which are also this format's field names.
+    expect(text).not.toContain(words.join(" "));
+    expect(text).not.toContain(words.slice(0, 3).join(" "));
     expect(text).not.toContain(PASSWORD);
+    const sealed = new TextDecoder("utf-8", { fatal: false }).decode(Uint8Array.from(atob(vault.data), (c) => c.charCodeAt(0)));
+    expect(sealed).not.toContain(words.slice(0, 2).join(" "));
   });
 
   it("refuses a wrong password", async () => {
