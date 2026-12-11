@@ -1159,6 +1159,47 @@ input[type="range"] {
   overflow-wrap: anywhere;
 }
 
+.recovery-words {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 10px;
+  margin: 0;
+  padding: 12px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.recovery-words li {
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.check input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+}
+
+.danger-text {
+  color: var(--danger, #e5484d);
+}
+
+.divider-label {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
 .address-full {
   margin: 0;
   font-size: 0.8rem;

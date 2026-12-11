@@ -1,6 +1,10 @@
 "use client";
 
+import { MIN_PASSWORD_CHARS, normalizeWords, validRecoveryWords } from "estela-off-chain";
+import { type FormEvent, useEffect, useState } from "react";
+
 import { useEstela } from "@/lib/estela-context";
+import { shortAddress } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
 
 import { Flag } from "./Flag";
@@ -8,11 +12,67 @@ import { LanguageSwitch } from "./LanguageSwitch";
 import { Logo } from "./Logo";
 import { TrustBar } from "./TrustBar";
 
-/** Sign in with a wallet: the wallet signs a one-time message, the server checks it. */
+type Mode = "unlock" | "create" | "words" | "restore";
+
+/**
+ * Sign in. The usual way is an Estela account kept on this device and opened with a password;
+ * a Cardano wallet extension works too. Either way the server only checks a signature.
+ */
 export function SignIn({ note }: { note?: string }) {
-  const { config, configError, wallets, connect, connecting, signingIn, connectError } = useEstela();
+  const { config, configError, connectError, connecting, localAccount, unlock, createAccount, restoreAccount } = useEstela();
   const { t, tr } = useI18n();
-  const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+  const [mode, setMode] = useState<Mode>("create");
+  const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [wordsText, setWordsText] = useState("");
+  const [words, setWords] = useState<string[] | null>(null);
+  const [wroteDown, setWroteDown] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
+
+  // The stored account is read after the page loads: greet a returning person with the password.
+  useEffect(() => {
+    if (localAccount !== null) setMode((m) => (m === "create" ? "unlock" : m));
+  }, [localAccount]);
+
+  const go = (next: Mode) => {
+    setMode(next);
+    setPassword("");
+    setConfirm("");
+    setFormError(null);
+  };
+
+  const newPasswordOk = () => {
+    const problem = [...password].length < MIN_PASSWORD_CHARS ? t("err.short") : password !== confirm ? t("err.mismatch") : null;
+    setFormError(problem);
+    return problem === null;
+  };
+
+  const onCreate = async (event: FormEvent) => {
+    event.preventDefault();
+    if (!newPasswordOk()) return;
+    const made = await createAccount(password);
+    if (made !== null) {
+      setWords(made);
+      setWroteDown(false);
+      setMode("words");
+    }
+  };
+
+  const onRestore = async (event: FormEvent) => {
+    event.preventDefault();
+    const typed = normalizeWords(wordsText);
+    if (!validRecoveryWords(typed)) return setFormError(t("err.words"));
+    if (!newPasswordOk()) return;
+    await restoreAccount(typed, password);
+  };
+
+  const onUnlock = async (event: FormEvent) => {
+    event.preventDefault();
+    await unlock(password);
+  };
+
+  const error = formError ?? (connectError !== null ? tr(connectError) : null);
+  const ready = config !== null;
 
   return (
     <div className="signin">
@@ -33,32 +93,113 @@ export function SignIn({ note }: { note?: string }) {
       </section>
 
       <section className="card signin-card">
-        <h2>{t("signin.title")}</h2>
         {note !== undefined && <p className="notice">{note}</p>}
         {configError !== null && <p className="error">{tr(configError)}</p>}
-        <p className="muted">{t("signin.body")}</p>
-        {config === null && configError === null && <p className="muted">{t("common.loading")}</p>}
-        {config !== null && (
+        {!ready && configError === null && <p className="muted">{t("common.loading")}</p>}
+
+        {ready && mode === "unlock" && localAccount !== null && (
+          <form className="stack" onSubmit={onUnlock}>
+            <h2>{t("acct.unlockTitle")}</h2>
+            <p className="muted">{t("acct.unlockBody", { address: shortAddress(localAccount) })}</p>
+            {/* For password managers: the account this password belongs to. */}
+            <input type="text" name="username" autoComplete="username" value={localAccount} readOnly hidden />
+            <label className="field">
+              <span className="label">{t("acct.password")}</span>
+              <input
+                className="input"
+                type="password"
+                name="password"
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                autoFocus
+              />
+            </label>
+            {error !== null && <p className="error">{error}</p>}
+            <button className="btn block" type="submit" disabled={connecting || password === ""}>
+              {connecting ? t("common.loading") : t("acct.enter")}
+            </button>
+            <button className="btn text block" type="button" onClick={() => go("restore")}>
+              {t("acct.forgot")}
+            </button>
+          </form>
+        )}
+
+        {ready && mode === "create" && (
+          <form className="stack" onSubmit={onCreate}>
+            <h2>{t("acct.createTitle")}</h2>
+            <p className="muted">{t("acct.createBody")}</p>
+            <PasswordFields password={password} confirm={confirm} setPassword={setPassword} setConfirm={setConfirm} />
+            {error !== null && <p className="error">{error}</p>}
+            <button className="btn block" type="submit" disabled={connecting}>
+              {connecting ? t("acct.creating") : t("acct.create")}
+            </button>
+            <button className="btn text block" type="button" onClick={() => go("restore")}>
+              {t("acct.haveWords")}
+            </button>
+          </form>
+        )}
+
+        {ready && mode === "words" && words !== null && (
           <div className="stack">
-            {wallets.map((wallet) => (
-              <button key={wallet.id} className="btn block wallet-btn" disabled={connecting} onClick={() => void connect(wallet.id)}>
-                {/* Wallet icons are data: URLs provided by the extension itself. */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                {wallet.icon.startsWith("data:image/") && <img src={wallet.icon} alt="" width={22} height={22} />}
-                {signingIn ? t("signin.waiting") : connecting ? t("common.loading") : t("signin.continue", { wallet: cap(wallet.name) })}
-              </button>
-            ))}
-            {wallets.length === 0 && (
-              <>
-                <p className="notice">{t("signin.noWallet")}</p>
-                <a className="btn ghost block" href="https://www.lace.io/" target="_blank" rel="noopener noreferrer">
-                  {t("signin.getLace")}
-                </a>
-              </>
-            )}
-            {connectError !== null && <p className="error">{tr(connectError)}</p>}
+            <h2>{t("acct.wordsTitle")}</h2>
+            <p className="notice">{t("acct.wordsBody")}</p>
+            <ol className="recovery-words" translate="no">
+              {words.map((word, i) => (
+                <li key={`${i}-${word}`}>
+                  <span className="muted">{i + 1}</span> <b className="mono">{word}</b>
+                </li>
+              ))}
+            </ol>
+            <label className="check">
+              <input type="checkbox" checked={wroteDown} onChange={(e) => setWroteDown(e.target.checked)} />
+              <span>{t("acct.wordsSaved")}</span>
+            </label>
+            {error !== null && <p className="error">{error}</p>}
+            <button
+              className="btn block"
+              disabled={!wroteDown || connecting}
+              onClick={async () => {
+                setWords(null);
+                await unlock(password);
+              }}
+            >
+              {connecting ? t("common.loading") : t("acct.continue")}
+            </button>
           </div>
         )}
+
+        {ready && mode === "restore" && (
+          <form className="stack" onSubmit={onRestore}>
+            <h2>{t("acct.restoreTitle")}</h2>
+            <p className="muted">{t("acct.restoreBody")}</p>
+            <label className="field">
+              <span className="label">{t("acct.words")}</span>
+              <textarea
+                className="input mono address-input"
+                rows={4}
+                autoComplete="off"
+                autoCapitalize="off"
+                autoCorrect="off"
+                spellCheck={false}
+                value={wordsText}
+                onChange={(e) => setWordsText(e.target.value)}
+              />
+            </label>
+            <PasswordFields password={password} confirm={confirm} setPassword={setPassword} setConfirm={setConfirm} />
+            {localAccount !== null && <p className="hint">{t("acct.replaces")}</p>}
+            {error !== null && <p className="error">{error}</p>}
+            <button className="btn block" type="submit" disabled={connecting}>
+              {connecting ? t("common.loading") : t("acct.restore")}
+            </button>
+            <button className="btn text block" type="button" onClick={() => go(localAccount !== null ? "unlock" : "create")}>
+              {t("acct.back")}
+            </button>
+          </form>
+        )}
+
+        {ready && mode !== "words" && <WalletOptions />}
         <p className="hint">{t("signin.testNote")}</p>
       </section>
 
@@ -109,6 +250,73 @@ export function SignIn({ note }: { note?: string }) {
       </section>
 
       <p className="fineprint">{t("common.notAdvice")}</p>
+    </div>
+  );
+}
+
+function PasswordFields(props: {
+  password: string;
+  confirm: string;
+  setPassword: (v: string) => void;
+  setConfirm: (v: string) => void;
+}) {
+  const { t } = useI18n();
+  return (
+    <>
+      <label className="field">
+        <span className="label">{t("acct.password")}</span>
+        <input
+          className="input"
+          type="password"
+          name="new-password"
+          autoComplete="new-password"
+          minLength={MIN_PASSWORD_CHARS}
+          value={props.password}
+          onChange={(e) => props.setPassword(e.target.value)}
+          required
+        />
+      </label>
+      <label className="field">
+        <span className="label">{t("acct.confirm")}</span>
+        <input
+          className="input"
+          type="password"
+          name="confirm-password"
+          autoComplete="new-password"
+          value={props.confirm}
+          onChange={(e) => props.setConfirm(e.target.value)}
+          required
+        />
+      </label>
+      <p className="hint">{t("acct.passwordHint")}</p>
+    </>
+  );
+}
+
+/** The other way in: a Cardano wallet extension (CIP-30) such as Lace. */
+function WalletOptions() {
+  const { wallets, connect, connecting, signingIn } = useEstela();
+  const { t } = useI18n();
+  const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+  return (
+    <div className="stack wallet-options">
+      <p className="divider-label">{t("acct.orWallet")}</p>
+      {wallets.map((wallet) => (
+        <button key={wallet.id} className="btn ghost block wallet-btn" disabled={connecting} onClick={() => void connect(wallet.id)}>
+          {/* Wallet icons are data: URLs provided by the extension itself. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {wallet.icon.startsWith("data:image/") && <img src={wallet.icon} alt="" width={22} height={22} />}
+          {signingIn ? t("signin.waiting") : t("signin.continue", { wallet: cap(wallet.name) })}
+        </button>
+      ))}
+      {wallets.length === 0 && (
+        <p className="hint">
+          {t("acct.noWallet")}{" "}
+          <a href="https://www.lace.io/" target="_blank" rel="noopener noreferrer">
+            {t("signin.getLace")}
+          </a>
+        </p>
+      )}
     </div>
   );
 }

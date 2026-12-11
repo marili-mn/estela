@@ -18,3 +18,4 @@ export * from "./mesh.js";
 export * from "./provider.js";
 export * from "./recipient.js";
 export * from "./settings.js";
+export * from "./vault.js";

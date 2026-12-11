@@ -35,6 +35,8 @@ prove they are ready.
 | ⛽ **Fuel** | Every payment you receive can send a share straight into savings for your destination, in the same transaction. |
 | 🔒 **A vault where savings age** | Each deposit is locked until a date you choose and builds its own holding period, the "seasoning" that banks and consulates look for. Only you can withdraw, and only after the lock ends. |
 | 🎫 **Estela Pass** | A CIP-68 certificate that the chain mints **only** when your seasoned savings meet the destination's rule. Anyone can verify it from a link or a QR code. |
+| 🔑 **An account without a seed-phrase wallet** | Create an Estela account with just a password: the app makes your wallet on your device, encrypted with that password, and shows 24 recovery words once. A Cardano wallet extension such as Lace works too. |
+| 💸 **Send and receive** | Receive from any Cardano wallet or exchange with your address or a QR code; send tUSD or ADA to another wallet after a review that shows the full address. |
 | 📈 **Income proof** | A public page that reads, from the chain, every payment you received from other addresses, month by month: evidence to bring to a bank as source of funds. |
 
 Estela never holds your money or your keys, and it is not immigration advice: it shows public

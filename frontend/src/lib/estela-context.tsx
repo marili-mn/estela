@@ -11,13 +11,16 @@ import {
   EstelaContract,
   type FxRates,
   incomeHistory,
+  type MeshWallet,
   type Payment,
   LABEL_USER,
   type PassFacts,
   type SettingsDeployment,
   settingsRefFor,
   type UTxO,
+  VaultError,
 } from "estela-off-chain";
+import { createVault, forgetVault, LOCAL_WALLET_ID, readVault, restoreVault, unlockVault } from "./local-wallet";
 import {
   createContext,
   type ReactNode,
@@ -44,9 +47,12 @@ export type PublicConfig = {
   fx: FxRates;
 };
 
+/** A browser extension (CIP-30), or the Estela account kept encrypted on this device. */
+export type SessionWallet = BrowserWallet | MeshWallet;
+
 export type Session = {
   walletId: string;
-  wallet: BrowserWallet;
+  wallet: SessionWallet;
   walletName: string;
   address: string;
   keyHash: string;
@@ -106,6 +112,16 @@ type Context = {
   /** The wallet is showing the sign-in message to sign. */
   signingIn: boolean;
   connect: (walletId: string, resume?: boolean) => Promise<void>;
+  /** The address of the Estela account stored on this device, or null when there is none. */
+  localAccount: string | null;
+  /** Create an Estela account on this device; returns its recovery words, to show once. */
+  createAccount: (password: string) => Promise<string[] | null>;
+  /** Open the Estela account on this device with its password. */
+  unlock: (password: string) => Promise<void>;
+  /** Bring back an Estela account from its recovery words, with a new password. */
+  restoreAccount: (words: string[], password: string) => Promise<void>;
+  /** Remove the Estela account from this device (sign out first). */
+  forgetAccount: () => void;
   disconnect: () => void;
   refresh: () => Promise<void>;
   tx: TxState;
@@ -154,6 +170,7 @@ function writeStored(key: string, value: string | null) {
  * not one we know. Raw provider errors are cut short so they never flood the screen.
  */
 function friendly(error: unknown): string {
+  if (error instanceof VaultError) return error.reason === "password" ? "err.password" : "err.words";
   const text = error instanceof Error ? error.message : typeof error === "string" ? error : JSON.stringify(error);
   if (text.startsWith("err.")) return text;
   if (/No Cardano wallet available|create or restore a wallet/i.test(text)) return "err.noAccount";
@@ -170,7 +187,7 @@ function friendly(error: unknown): string {
 }
 
 /** Sign in for real: the wallet signs a one-time challenge and the server checks it. */
-async function signIn(wallet: BrowserWallet, address: string) {
+async function signIn(wallet: SessionWallet, address: string) {
   const challenge = await fetch("/api/auth/challenge", { method: "POST", cache: "no-store" });
   if (!challenge.ok) throw new Error("err.signin");
   const { message } = (await challenge.json()) as { message: string };
@@ -317,52 +334,110 @@ export function EstelaProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const [localAccount, setLocalAccount] = useState<string | null>(null);
+  useEffect(() => setLocalAccount(readVault()?.address ?? null), []);
+
   /**
-   * Sign in with a wallet. `resume` is the quiet reconnect after a reload: it reuses a session
-   * the server still holds for this address and never opens a signing prompt on its own.
+   * Start a session with an unlocked wallet: sign in unless the server already holds a session
+   * for this address. With `resume` (the quiet reconnect after a reload) it never asks to sign.
    */
-  const connect = useCallback(
-    async (walletId: string, resume = false) => {
+  const begin = useCallback(
+    async (wallet: SessionWallet, walletId: string, walletName: string, provider: BlockfrostProvider, resume: boolean) => {
       if (config === null) return;
-      setConnecting(true);
-      setConnectError(null);
-      try {
-        const wallet = (await BrowserWallet.enable(walletId)) as BrowserWallet;
-        const expected = NETWORK_ID[config.network];
-        if ((await wallet.getNetworkId()) !== expected) throw new Error("err.wrongNetwork");
-        const address = await wallet.getChangeAddress();
-        const keyHash = deserializeAddress(address).pubKeyHash;
-        if (!keyHash) throw new Error("err.noAccount");
-        if ((await signedInAs()) !== address) {
-          if (resume) return;
-          setSigningIn(true);
-          await signIn(wallet, address);
-        }
-        const provider = new BlockfrostProvider(`${window.location.origin}/api/chain`);
-        const contract = new EstelaContract({
-          provider,
-          network: config.network,
-          wallet,
-          settings: settingsRefFor(config.settings, expected),
-          // Room for the wallet's password prompt. The chain's "now" is the latest block, which
-          // can trail the clock by a block or two, so 60 s was not always enough.
-          txTtlMs: 3 * 60_000,
-        });
-        const info = BrowserWallet.getInstalledWallets().find((w) => w.id === walletId);
-        const next: Session = { walletId, wallet, walletName: info?.name ?? walletId, address, keyHash, contract, provider };
-        sessionRef.current = next;
-        setSession(next);
-        writeStored(REMEMBERED_WALLET, walletId);
-        await refresh();
-        void loadIncome();
-      } catch (error) {
-        if (!resume) setConnectError(friendly(error));
-      } finally {
-        setConnecting(false);
-        setSigningIn(false);
+      const expected = NETWORK_ID[config.network];
+      const address = await wallet.getChangeAddress();
+      const keyHash = deserializeAddress(address).pubKeyHash;
+      if (!keyHash) throw new Error("err.noAccount");
+      if ((await signedInAs()) !== address) {
+        if (resume) return;
+        setSigningIn(true);
+        await signIn(wallet, address);
       }
+      const contract = new EstelaContract({
+        provider,
+        network: config.network,
+        wallet,
+        settings: settingsRefFor(config.settings, expected),
+        // Room for the wallet's password prompt. The chain's "now" is the latest block, which
+        // can trail the clock by a block or two, so 60 s was not always enough.
+        txTtlMs: 3 * 60_000,
+      });
+      const next: Session = { walletId, wallet, walletName, address, keyHash, contract, provider };
+      sessionRef.current = next;
+      setSession(next);
+      writeStored(REMEMBERED_WALLET, walletId);
+      await refresh();
+      void loadIncome();
     },
     [config, refresh, loadIncome],
+  );
+
+  /** Run a sign-in attempt with the shared busy and error state. */
+  const attempt = useCallback(async (run: () => Promise<void>, quiet = false) => {
+    setConnecting(true);
+    setConnectError(null);
+    try {
+      await run();
+    } catch (error) {
+      if (!quiet) setConnectError(friendly(error));
+    } finally {
+      setConnecting(false);
+      setSigningIn(false);
+    }
+  }, []);
+
+  const chainProvider = () => new BlockfrostProvider(`${window.location.origin}/api/chain`);
+
+  /** Sign in with a browser wallet extension (CIP-30). */
+  const connect = useCallback(
+    (walletId: string, resume = false) =>
+      attempt(async () => {
+        if (config === null) return;
+        const wallet = (await BrowserWallet.enable(walletId)) as BrowserWallet;
+        if ((await wallet.getNetworkId()) !== NETWORK_ID[config.network]) throw new Error("err.wrongNetwork");
+        const info = BrowserWallet.getInstalledWallets().find((w) => w.id === walletId);
+        await begin(wallet, walletId, info?.name ?? walletId, chainProvider(), resume);
+      }, resume),
+    [config, attempt, begin],
+  );
+
+  /** Open the Estela account on this device with its password. */
+  const unlock = useCallback(
+    (password: string) =>
+      attempt(async () => {
+        if (config === null) return;
+        const provider = chainProvider();
+        const wallet = await unlockVault(password, NETWORK_ID[config.network], provider);
+        await begin(wallet, LOCAL_WALLET_ID, "Estela", provider, false);
+      }),
+    [config, attempt, begin],
+  );
+
+  const createAccount = useCallback(
+    async (password: string) => {
+      if (config === null) return null;
+      let words: string[] | null = null;
+      await attempt(async () => {
+        words = await createVault(password, NETWORK_ID[config.network]);
+        setLocalAccount(readVault()?.address ?? null);
+      });
+      return words;
+    },
+    [config, attempt],
+  );
+
+  const restoreAccount = useCallback(
+    async (words: string[], password: string) => {
+      if (config === null) return;
+      let restored = false;
+      await attempt(async () => {
+        await restoreVault(words, password, NETWORK_ID[config.network]);
+        setLocalAccount(readVault()?.address ?? null);
+        restored = true;
+      });
+      if (restored) await unlock(password);
+    },
+    [config, attempt, unlock],
   );
 
   const disconnect = useCallback(() => {
@@ -373,6 +448,12 @@ export function EstelaProvider({ children }: { children: ReactNode }) {
     writeStored(REMEMBERED_WALLET, null);
     void fetch("/api/auth/session", { method: "DELETE", cache: "no-store" });
   }, []);
+
+  const forgetAccount = useCallback(() => {
+    disconnect();
+    forgetVault();
+    setLocalAccount(null);
+  }, [disconnect]);
 
   const [tripId, setTripState] = useState<string | null>(null);
   useEffect(() => {
@@ -456,6 +537,11 @@ export function EstelaProvider({ children }: { children: ReactNode }) {
       connecting,
       signingIn,
       connect,
+      localAccount,
+      createAccount,
+      unlock,
+      restoreAccount,
+      forgetAccount,
       disconnect,
       refresh,
       tx,
@@ -465,7 +551,7 @@ export function EstelaProvider({ children }: { children: ReactNode }) {
       tripId,
       setTripId,
     }),
-    [config, configError, wallets, session, chain, chainError, income, connectError, connecting, signingIn, connect, disconnect, refresh, tx, startTx, confirmTx, closeTx, tripId, setTripId],
+    [config, configError, wallets, session, chain, chainError, income, connectError, connecting, signingIn, connect, localAccount, createAccount, unlock, restoreAccount, forgetAccount, disconnect, refresh, tx, startTx, confirmTx, closeTx, tripId, setTripId],
   );
 
   return <EstelaCtx.Provider value={value}>{children}</EstelaCtx.Provider>;

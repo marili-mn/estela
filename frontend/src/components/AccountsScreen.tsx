@@ -17,6 +17,9 @@ import { ReceiveSheet, SendSheet } from "./TransferSheets";
 
 // The faucet policy allows up to 10,000 tUSD per transaction; the demo routes ask for a few thousand.
 const FAUCET_AMOUNT = 10_000n * 10n ** BigInt(TUSD_DECIMALS);
+// Below this, a new account cannot pay network fees and collateral: point it to the test ADA faucet.
+const LOW_ADA = 5_000_000n;
+const TESTNET_FAUCET = "https://docs.cardano.org/cardano-testnets/tools/faucet";
 
 /**
  * Two accounts: the everyday one is the wallet itself, free to use; the trip one is the vault,
@@ -49,6 +52,19 @@ export function AccountsScreen() {
             <span className="big mono">{f.money(chain.tusd)}</span>
           </div>
           <p className="muted small-text">{t("acc.ada", { amount: f.ada(chain.lovelace) })}</p>
+          {chain.lovelace < LOW_ADA && (
+            <div className="notice" style={{ marginTop: 10 }}>
+              <p style={{ margin: "0 0 8px" }}>{t("acc.needAda")}</p>
+              <div className="actions pair" style={{ marginTop: 0 }}>
+                <button className="btn ghost small" onClick={() => setTransfer("receive")}>
+                  {t("recv.copy")}
+                </button>
+                <a className="btn ghost small link-btn" href={TESTNET_FAUCET} target="_blank" rel="noopener noreferrer">
+                  {t("acc.faucet")}
+                </a>
+              </div>
+            </div>
+          )}
           <div className="actions pair">
             <button className="btn" onClick={() => setTransfer("send")}>
               {t("acc.send")}
