@@ -45,6 +45,29 @@ export function parseFxRates(json: unknown): FxRates {
   return result.data;
 }
 
+/** A rate older than this is flagged: the market can move enough to make an honest figure look wrong. */
+export const MAX_FX_AGE_DAYS = 7;
+
+/** Whole days between the table's date and `nowMs`. */
+export function fxAgeDays(fx: FxRates, nowMs: number): number {
+  return Math.max(0, Math.floor((nowMs - Date.parse(`${fx.date}T00:00:00Z`)) / 86_400_000));
+}
+
+/**
+ * The exact rates behind a conversion of `code` to dollars, so anyone can redo the sum later
+ * without the source page: "1 EUR = 1.6561 AUD = 1.082 USD", or "1 USD = 3530.93 COP".
+ */
+export function fxRateText(code: string, fx: FxRates): string | null {
+  if (code === "USD") return null;
+  const perUsd = fx.perUsd[code];
+  if (perUsd !== undefined) return `1 USD = ${perUsd} ${code}`;
+  const usd = fx.perEur.USD;
+  if (usd === undefined) return null;
+  if (code === "EUR") return `1 EUR = ${usd} USD`;
+  const perEur = fx.perEur[code];
+  return perEur === undefined ? null : `1 EUR = ${perEur} ${code} = ${usd} USD`;
+}
+
 /** Who publishes the rate used for `code` (the euro goes through the ECB's dollar rate). */
 export function fxSourceFor(code: string, fx: FxRates): FxRates["sources"][number] | null {
   const looked = code === "EUR" ? "USD" : code;

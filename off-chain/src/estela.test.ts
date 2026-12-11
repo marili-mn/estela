@@ -1,8 +1,10 @@
-import { TxBuilder } from "@meshsdk/core";
+import { mConStr0, mConStr1, serializeData, TxBuilder } from "@meshsdk/core";
 import { describe, expect, it } from "vitest";
 
 import { LANGUAGE_VERSION } from "./blueprint.js";
-import { deriveScripts, readPassFacts, tusdPolicyId } from "./estela.js";
+import { encodeSettings } from "./codec.js";
+import { deriveScripts, readPassFacts, readRuleAtIssue, tusdPolicyId } from "./estela.js";
+import type { Route } from "./domain/types.js";
 
 const settings = {
   policyId: "ab".repeat(28),
@@ -72,5 +74,35 @@ describe("readPassFacts", () => {
       address: scripts.pass.address,
       unit: scripts.pass.policyId + "000643b0" + "ab".repeat(28),
     });
+  });
+});
+
+describe("readRuleAtIssue", () => {
+  const route: Route = { id: "kr-working-holiday", minAmount: 3_000_000_000n, seasoningMs: 120_000n, assetPolicy: tusdPolicyId(), assetName: "74555344" };
+  const datum = serializeData(mConStr0([encodeSettings({ paused: false, routes: [route] }), mConStr1([]), mConStr1([])]));
+  const nft = settings.policyId + settings.tokenName;
+  const txHash = "cd".repeat(32);
+  const providerWith = (inputs: unknown[]) => ({ get: async (path: string) => (path === `txs/${txHash}/utxos` ? { inputs } : {}) }) as never;
+
+  it("reads the rule from the Settings the issuing transaction referenced", async () => {
+    const provider = providerWith([
+      { reference: false, inline_datum: null, amount: [{ unit: "lovelace" }] },
+      { reference: true, inline_datum: datum, amount: [{ unit: "lovelace" }, { unit: nft }] },
+    ]);
+    expect(await readRuleAtIssue(provider, settings, txHash, route.id)).toEqual(route);
+    expect(await readRuleAtIssue(provider, settings, txHash, "gb-student")).toBeNull();
+  });
+
+  it("ignores a spent input or one without the Settings token", async () => {
+    const provider = providerWith([
+      { reference: false, inline_datum: datum, amount: [{ unit: nft }] },
+      { reference: true, inline_datum: datum, amount: [{ unit: "lovelace" }] },
+    ]);
+    expect(await readRuleAtIssue(provider, settings, txHash, route.id)).toBeNull();
+  });
+
+  it("refuses anything that is not a transaction hash without touching the chain", async () => {
+    const never = { get: async () => { throw new Error("must not be called"); } } as never;
+    expect(await readRuleAtIssue(never, settings, "../etc", route.id)).toBeNull();
   });
 });

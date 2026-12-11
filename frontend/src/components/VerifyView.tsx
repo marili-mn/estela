@@ -1,6 +1,6 @@
 "use client";
 
-import type { PassFacts } from "estela-off-chain";
+import { MAX_FX_AGE_DAYS, type PassFacts } from "estela-off-chain";
 import { useEffect, useState } from "react";
 
 import { explorerTx } from "@/lib/format";
@@ -23,11 +23,24 @@ export type VerifyData =
       title: string;
       iso2: string | null;
       live: { locked: string; until: string | null };
+      /** The route rule the chain checked when the Pass was issued, read from the issuing transaction. */
+      rule: { minAmount: string; seasoningMs: string } | null;
+      /** The official requirement behind the route, with the reference rate used to show it in dollars. */
+      official: {
+        amount: number;
+        currency: string;
+        period: string | null;
+        usd: number | null;
+        rate: string | null;
+        source: string | null;
+        date: string;
+        ageDays: number;
+      } | null;
     };
 
 /** The public check of a Pass, in the visitor's language and time zone. */
 export function VerifyView({ id, network, data }: { id: string; network: string; data: VerifyData }) {
-  const { t, f } = useI18n();
+  const { t, tr, f } = useI18n();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
@@ -78,6 +91,42 @@ export function VerifyView({ id, network, data }: { id: string; network: string;
                   </a>
                 </div>
               </div>
+              <details className="card more">
+                <summary>{t("verify.checked")}</summary>
+                <ul className="facts" style={{ marginTop: 12 }}>
+                  {data.rule !== null && (
+                    <li>{t("verify.check.rule", { amount: f.money(BigInt(data.rule.minAmount)), duration: f.duration(BigInt(data.rule.seasoningMs)) })}</li>
+                  )}
+                  <li>
+                    {t("verify.check.counted", {
+                      amount: f.money(facts.amount),
+                      since: mounted ? f.time(facts.oldestStart) : "…",
+                      issued: mounted ? f.time(facts.issuedAt) : "…",
+                    })}
+                  </li>
+                  {data.official !== null &&
+                    (() => {
+                      const o = data.official;
+                      const requirement = tr(`req.${o.period ?? "total"}`, { money: f.official(o.amount, o.currency) });
+                      const stale = o.ageDays > MAX_FX_AGE_DAYS ? t("fx.stale", { days: o.ageDays }) : "";
+                      return o.currency === "USD" || o.usd === null ? (
+                        <li>{t("verify.check.officialUsd", { requirement })}</li>
+                      ) : (
+                        <li>
+                          {t("verify.check.official", {
+                            requirement,
+                            usd: f.official(Math.round(o.usd), "USD"),
+                            source: o.source ?? "",
+                            date: f.date(o.date),
+                            rate: o.rate ?? "",
+                          })}
+                          {stale}
+                        </li>
+                      );
+                    })()}
+                  <li>{t("verify.check.live")}</li>
+                </ul>
+              </details>
               <p className="notice">{t("verify.note")}</p>
             </div>
           );

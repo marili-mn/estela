@@ -196,6 +196,27 @@ export async function passIsActive(
   }
 }
 
+/**
+ * The route rule the chain checked when a Pass was issued: the Settings datum that the issuing
+ * transaction read as a reference input. Rules can change later, so this is the one that counts
+ * for that Pass. Null when the transaction or the rule cannot be found.
+ */
+export async function readRuleAtIssue(
+  provider: EstelaProvider,
+  settings: SettingsRef,
+  txHash: string,
+  routeId: string,
+): Promise<Route | null> {
+  if (!/^[0-9a-f]{64}$/.test(txHash)) return null;
+  const tx = (await provider.get(`txs/${txHash}/utxos`)) as {
+    inputs?: { reference?: boolean; inline_datum?: string | null; amount?: { unit: string }[] }[];
+  };
+  const unit = settings.policyId + settings.tokenName;
+  const input = tx.inputs?.find((i) => i.reference === true && i.amount?.some((a) => a.unit === unit));
+  if (!input?.inline_datum) return null;
+  return decodeSettingsDatum(input.inline_datum).state.config.routes.find((r) => r.id === routeId) ?? null;
+}
+
 export class EstelaContract {
   private readonly provider: EstelaProvider;
   private readonly wallet: TxWallet;

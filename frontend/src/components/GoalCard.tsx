@@ -15,11 +15,14 @@ export function GoalCard({
   savedUsd,
   incomeAvgUsd,
   fx,
+  fxStale = "",
 }: {
   dest: Destination;
   savedUsd: bigint;
   incomeAvgUsd: bigint | null;
   fx: FxRates;
+  /** A warning to add when the reference rate is old; empty when it is fresh. */
+  fxStale?: string;
 }) {
   const { t, f, lang } = useI18n();
   const goal = savingsGoal(dest);
@@ -48,6 +51,7 @@ export function GoalCard({
       {goal.currency !== "USD" && usdPerUnit !== null && (
         <p className="hint">
           {t("req.approx", { amount: f.official(Math.round(goal.amount * usdPerUnit), "USD"), date: f.date(fx.date) })}
+          {fxStale}
         </p>
       )}
       {goal.months !== null && <p className="hint">{t("goal.yearNote", { months: goal.months })}</p>}

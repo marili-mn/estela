@@ -1,6 +1,16 @@
 "use client";
 
-import { averageMonthly, type Destination, type FxRates, monthlyIncome, readiness, type Route, toUsd } from "estela-off-chain";
+import {
+  averageMonthly,
+  type Destination,
+  fxAgeDays,
+  type FxRates,
+  MAX_FX_AGE_DAYS,
+  monthlyIncome,
+  readiness,
+  type Route,
+  toUsd,
+} from "estela-off-chain";
 import { useState } from "react";
 
 import { useEstela } from "@/lib/estela-context";
@@ -54,6 +64,9 @@ export function TripScreen({ go }: { go: (tab: Tab) => void }) {
   const route: Route | undefined = chain.config.routes.find((r) => r.id === dest.id);
   const countryName = f.country(dest.iso2, dest.country);
   const title = `${countryName} · ${dest.visa.name}`;
+  const fxDays = fxAgeDays(config.fx, Number(chain.chainNow));
+  // Only an old rate adds a line: a fresh one needs no warning.
+  const fxStale = fxDays > MAX_FX_AGE_DAYS ? t("fx.stale", { days: fxDays }) : "";
   const need = requirement(dest, tr, f.official, config.fx, f.date(config.fx.date));
   const savedHere = chain.deposits.filter((d) => d.routeId === dest.id && d.lockEnd > now).reduce((s, d) => s + d.amount, 0n);
   const r = route === undefined ? null : readiness(chain.deposits, route, session.keyHash, now);
@@ -141,7 +154,12 @@ export function TripScreen({ go }: { go: (tab: Tab) => void }) {
         <div className="card">
           <span className="label">{t("trip.visaAsks")}</span>
           <h2 className="req-headline">{need.headline}</h2>
-          {need.approx !== null && <p className="hint" style={{ marginTop: 0 }}>{need.approx}</p>}
+          {need.approx !== null && (
+            <p className="hint" style={{ marginTop: 0 }}>
+              {need.approx}
+              {fxStale}
+            </p>
+          )}
           {need.details.map((line) => (
             <p key={line} className="muted" style={{ marginBottom: 6 }}>
               {line}
@@ -183,7 +201,7 @@ export function TripScreen({ go }: { go: (tab: Tab) => void }) {
           )}
         </div>
 
-        <GoalCard dest={dest} savedUsd={savedHere} incomeAvgUsd={incomeAvg} fx={config.fx} />
+        <GoalCard dest={dest} savedUsd={savedHere} incomeAvgUsd={incomeAvg} fx={config.fx} fxStale={fxStale} />
 
         {(dest.requirement.type === "monthly_income" || dest.requirement.type === "annual_income") && dest.requirement.amount !== null && (
           <div className="card">

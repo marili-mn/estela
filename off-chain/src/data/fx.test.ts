@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { parseDestinations } from "./destinations.js";
-import { fxSourceFor, parseFxRates, toUsd } from "./fx.js";
+import { fxAgeDays, fxRateText, fxSourceFor, MAX_FX_AGE_DAYS, parseFxRates, toUsd } from "./fx.js";
 
 const fx = parseFxRates(JSON.parse(readFileSync("../data/fx-rates.json", "utf8")));
 const destinations = parseDestinations(JSON.parse(readFileSync("../data/destinations.json", "utf8")));
@@ -28,6 +28,22 @@ describe("data/fx-rates.json", () => {
   it("returns null for a currency it has no rate for", () => {
     expect(toUsd(1, "XYZ", fx)).toBeNull();
     expect(fxSourceFor("XYZ", fx)).toBeNull();
+  });
+
+  it("states the exact rates used, so a figure can be recomputed later", () => {
+    expect(fxRateText("USD", fx)).toBeNull();
+    expect(fxRateText("EUR", fx)).toBe(`1 EUR = ${fx.perEur.USD} USD`);
+    expect(fxRateText("AUD", fx)).toBe(`1 EUR = ${fx.perEur.AUD} AUD = ${fx.perEur.USD} USD`);
+    expect(fxRateText("COP", fx)).toBe(`1 USD = ${fx.perUsd.COP} COP`);
+    expect(fxRateText("XYZ", fx)).toBeNull();
+  });
+
+  it("knows how old the rates are", () => {
+    const day = Date.parse(`${fx.date}T00:00:00Z`);
+    expect(fxAgeDays(fx, day + 5 * 3_600_000)).toBe(0);
+    expect(fxAgeDays(fx, day + 8 * 86_400_000)).toBe(8);
+    expect(fxAgeDays(fx, day - 86_400_000)).toBe(0);
+    expect(MAX_FX_AGE_DAYS).toBe(7);
   });
 
   it("names the publisher of every rate it uses", () => {
