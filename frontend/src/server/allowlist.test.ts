@@ -14,6 +14,7 @@ describe("provider proxy allowlist", () => {
       ["epochs", "latest", "parameters"],
       ["addresses", addr, "utxos"],
       ["addresses", addr, "utxos", unit],
+      ["addresses", addr, "transactions"],
       ["txs", "cd".repeat(32)],
       ["txs", "cd".repeat(32), "utxos"],
       ["assets", unit],

@@ -1,6 +1,6 @@
 "use client";
 
-import { type Destination, readiness, type Route } from "estela-off-chain";
+import { averageMonthly, type Destination, monthlyIncome, readiness, type Route } from "estela-off-chain";
 import { useState } from "react";
 
 import { useEstela } from "@/lib/estela-context";
@@ -33,7 +33,7 @@ function requirement(dest: Destination, tr: Tr, official: (a: number, c: string)
 }
 
 export function TripScreen({ go }: { go: (tab: Tab) => void }) {
-  const { config, chain, session, startTx, tripId, setTripId } = useEstela();
+  const { config, chain, session, startTx, tripId, setTripId, income } = useEstela();
   const { t, tr, f } = useI18n();
   const now = useChainNow(chain);
   const [picking, setPicking] = useState(false);
@@ -45,6 +45,7 @@ export function TripScreen({ go }: { go: (tab: Tab) => void }) {
   const dest = config.destinations.find((d) => d.id === tripId);
   if (dest === undefined) return <p className="notice">{t("common.loading")}</p>;
 
+  const tourist = config.destinations.find((d) => d.iso2 === dest.iso2 && d.visa.category === "visitor");
   const route: Route | undefined = chain.config.routes.find((r) => r.id === dest.id);
   const title = `${dest.country} · ${dest.visa.name}`;
   const need = requirement(dest, tr, f.official);
@@ -171,6 +172,50 @@ export function TripScreen({ go }: { go: (tab: Tab) => void }) {
           )}
         </div>
 
+        {(dest.requirement.type === "monthly_income" || dest.requirement.type === "annual_income") && dest.requirement.amount !== null && (
+          <div className="card">
+            <span className="label">{t("inc.compare")}</span>
+            {income === null ? (
+              <p className="muted">{t("inc.loading")}</p>
+            ) : (
+              <>
+                <p className="sheet-lead" style={{ margin: "6px 0 8px" }}>
+                  {t("inc.compareBody", {
+                    need: need.headline,
+                    avg: f.money(averageMonthly(monthlyIncome(income, Number(chain.chainNow), 3))),
+                  })}
+                </p>
+                {dest.requirement.currency !== "USD" && <p className="hint">{t("inc.currencyNote")}</p>}
+                <a className="link-row" href={`/income/${session.address}`} target="_blank" rel="noopener noreferrer">
+                  <span>{t("inc.share")}</span>
+                  <ExternalIcon size={16} />
+                </a>
+              </>
+            )}
+          </div>
+        )}
+
+        <div className="card tourist">
+          <h2>{t("tour.title")}</h2>
+          {tourist === undefined ? (
+            <p className="muted">{t("tour.none")}</p>
+          ) : (
+            <>
+              <p className="muted">{t("tour.lead", { country: dest.country })}</p>
+              <p className="sheet-lead" style={{ margin: "4px 0" }}>
+                {tourist.visa.name}: {requirement(tourist, tr, f.official).headline}
+              </p>
+              {tourist.sources[0] !== undefined && (
+                <a className="link-row" href={tourist.sources[0].url} target="_blank" rel="noopener noreferrer">
+                  <span>
+                    {t("trip.source")} · {tourist.sources[0].publisher}
+                  </span>
+                  <ExternalIcon size={16} />
+                </a>
+              )}
+            </>
+          )}
+        </div>
       </div>
 
       {picking && (

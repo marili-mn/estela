@@ -9,6 +9,8 @@ import {
   type Destination,
   type EstelaConfig,
   EstelaContract,
+  incomeHistory,
+  type Payment,
   LABEL_USER,
   type PassFacts,
   type SettingsDeployment,
@@ -94,6 +96,8 @@ type Context = {
   session: Session | null;
   chain: ChainState | null;
   chainError: string | null;
+  /** Payments received from other people, newest first; null while loading. */
+  income: Payment[] | null;
   connectError: string | null;
   connecting: boolean;
   /** The wallet is showing the sign-in message to sign. */
@@ -282,6 +286,19 @@ export function EstelaProvider({ children }: { children: ReactNode }) {
     return () => clearTimeout(timer);
   }, []);
 
+  const [income, setIncome] = useState<Payment[] | null>(null);
+  /** Income is read once after sign-in and after each transaction, not on every tick: it costs
+   *  one request per transaction of the address. */
+  const loadIncome = useCallback(async () => {
+    const current = sessionRef.current;
+    if (current === null) return;
+    try {
+      setIncome(await incomeHistory(current.provider, current.contract.scripts, current.address, 25));
+    } catch {
+      setIncome((previous) => previous ?? []);
+    }
+  }, []);
+
   const refresh = useCallback(async () => {
     const current = sessionRef.current;
     if (current === null) return;
@@ -330,6 +347,7 @@ export function EstelaProvider({ children }: { children: ReactNode }) {
         setSession(next);
         writeStored(REMEMBERED_WALLET, walletId);
         await refresh();
+        void loadIncome();
       } catch (error) {
         if (!resume) setConnectError(friendly(error));
       } finally {
@@ -337,13 +355,14 @@ export function EstelaProvider({ children }: { children: ReactNode }) {
         setSigningIn(false);
       }
     },
-    [config, refresh],
+    [config, refresh, loadIncome],
   );
 
   const disconnect = useCallback(() => {
     sessionRef.current = null;
     setSession(null);
     setChain(null);
+    setIncome(null);
     writeStored(REMEMBERED_WALLET, null);
     void fetch("/api/auth/session", { method: "DELETE", cache: "no-store" });
   }, []);
@@ -405,6 +424,7 @@ export function EstelaProvider({ children }: { children: ReactNode }) {
       // Tell the person right away; the balances catch up in the background.
       setTx({ phase: "done", plan, txHash: built.txHash });
       void refresh();
+      void loadIncome();
       plan.onDone?.(built.txHash);
     } catch (error) {
       const base = friendly(error);
@@ -412,7 +432,7 @@ export function EstelaProvider({ children }: { children: ReactNode }) {
       if (message === "err.rejected") console.warn("submit refused:", base);
       setTx({ phase: "error", plan, message });
     }
-  }, [tx, refresh]);
+  }, [tx, refresh, loadIncome]);
 
   const closeTx = useCallback(() => setTx({ phase: "idle" }), []);
 
@@ -424,6 +444,7 @@ export function EstelaProvider({ children }: { children: ReactNode }) {
       session,
       chain,
       chainError,
+      income,
       connectError,
       connecting,
       signingIn,
@@ -437,7 +458,7 @@ export function EstelaProvider({ children }: { children: ReactNode }) {
       tripId,
       setTripId,
     }),
-    [config, configError, wallets, session, chain, chainError, connectError, connecting, signingIn, connect, disconnect, refresh, tx, startTx, confirmTx, closeTx, tripId, setTripId],
+    [config, configError, wallets, session, chain, chainError, income, connectError, connecting, signingIn, connect, disconnect, refresh, tx, startTx, confirmTx, closeTx, tripId, setTripId],
   );
 
   return <EstelaCtx.Provider value={value}>{children}</EstelaCtx.Provider>;

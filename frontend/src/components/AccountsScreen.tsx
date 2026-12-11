@@ -9,6 +9,7 @@ import { useI18n } from "@/lib/i18n";
 import { useChainNow } from "@/lib/use-now";
 
 import { Flag } from "./Flag";
+import { IncomeCard } from "./IncomeCard";
 import { CopyIcon, LockIcon } from "./Icons";
 import { LOCK_CHOICES } from "./SaveSheet";
 import { Sheet } from "./Sheet";
@@ -112,6 +113,8 @@ export function AccountsScreen() {
             </button>
           )}
         </div>
+
+        <IncomeCard />
 
         <div className="card">
           <h2>{t("acc.bank")}</h2>

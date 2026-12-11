@@ -157,6 +157,23 @@ const commands: Record<string, (args: string[]) => Promise<void>> = {
     console.log(`  route ${facts.routeId}, counted ${fmt(facts.amount)}`);
   },
 
+  /** Pay someone with Fuel, as a client would: `pay <address> <routeId> <amount> [fuel%] [minutes]`. */
+  async pay([to, routeId, amount, fuelPercent = "20", minutes = "60"]) {
+    if (!to || !routeId || !amount) fail("Usage: pay <address> <routeId> <amount tUSD> [fuel %] [lock minutes]");
+    const { estela, provider, address } = await settingsAndContract();
+    const holderKeyHash = deserializeAddress(to).pubKeyHash;
+    if (!holderKeyHash) fail("That address has no payment key.");
+    const { built } = await estela.fuelPayment({
+      holder: { keyHash: holderKeyHash, address: to },
+      routeId,
+      total: parseUnits(amount, TUSD_DECIMALS),
+      fuelBps: Math.round(Number(fuelPercent) * 100),
+      lockForMs: Number(minutes) * 60_000,
+    });
+    await submit(provider, built, address);
+    console.log(`Paid ${amount} tUSD to ${to.slice(0, 20)}… (${fuelPercent}% to the vault)`);
+  },
+
   async withdraw() {
     const { estela, provider, address } = await settingsAndContract();
     const owner = deserializeAddress(address).pubKeyHash;

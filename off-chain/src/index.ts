@@ -11,5 +11,6 @@ export * from "./codec.js";
 export * from "./data/destinations.js";
 export * from "./domain/index.js";
 export * from "./estela.js";
+export * from "./income.js";
 export * from "./mesh.js";
 export * from "./settings.js";

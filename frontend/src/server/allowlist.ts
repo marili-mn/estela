@@ -10,6 +10,7 @@ const GET_PATTERNS: RegExp[] = [
   /^genesis$/,
   /^epochs\/latest\/parameters$/,
   new RegExp(`^addresses/${ADDR}/utxos(/${HEX}{56,120})?$`),
+  new RegExp(`^addresses/${ADDR}/transactions$`),
   new RegExp(`^txs/${HEX}{64}(/utxos)?$`),
   new RegExp(`^assets/${HEX}{56,120}$`),
   new RegExp(`^scripts/${HEX}{56}(/cbor|/json)?$`),
