@@ -24,6 +24,9 @@ USER node
 ENV HOME=/home/node \
     NPM_CONFIG_PREFIX=/home/node/.npm-global
 ENV PATH="/home/node/.npm-global/bin:/home/node/.aiken/bin:${PATH}"
+# yaci-cli resolves its home from the passwd entry, which a host uid without one in the image
+# (the CI runner's, for example) does not have: give it the path explicitly.
+ENV YACI_CLI_HOME=/home/node/.yaci-cli
 
 RUN npm install -g --no-fund --no-audit @aiken-lang/aikup "@bloxbean/yaci-devkit@${YACI_DEVKIT_VERSION}" "cardano-init@${CARDANO_INIT_VERSION}" \
  && aikup install "${AIKEN_VERSION}" \
