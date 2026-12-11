@@ -42,6 +42,10 @@ pause: _install
 unpause: _install
     npx tsx src/cli.ts unpause
 
+# Add any demo route the live Settings does not have yet (propose, then apply).
+routes-sync: _install
+    npx tsx src/cli.ts routes-sync
+
 # Mint demo tUSD to your wallet (devnet and preprod only).
 faucet amount: _install
     npx tsx src/cli.ts faucet {{amount}}

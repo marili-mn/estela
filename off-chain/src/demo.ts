@@ -20,6 +20,11 @@ export function demoRoutes(): Route[] {
     { id: "gb-student", minAmount: 8_000n * TUSD, seasoningMs: 3n * MINUTE, ...asset },
     // Portugal D8 digital nomad: income for 3 months. Demo: 4 min.
     { id: "pt-digital-nomad", minAmount: 4_000n * TUSD, seasoningMs: 4n * MINUTE, ...asset },
+    // Germany Opportunity Card: a blocked account of EUR 1,091 a month, a year of it
+    // (EUR 13,092). Demo: the same figure in tUSD, held 3 min.
+    { id: "de-opportunity-card", minAmount: 13_092n * TUSD, seasoningMs: 3n * MINUTE, ...asset },
+    // South Korea Working Holiday: USD 3,000 in savings, so tUSD matches it one to one. Demo: 2 min.
+    { id: "kr-working-holiday", minAmount: 3_000n * TUSD, seasoningMs: 2n * MINUTE, ...asset },
   ];
 }
 

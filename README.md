@@ -64,7 +64,7 @@ All validators are live on **preprod**. The route rules live in a contracts-libr
 | tUSD faucet (demo asset policy) | `7bb291faf6a207de90df3b1eee07873d22e0000c11ab747d8b50e70c` |
 | Settings (policy and address) | `1399f265daf9950607030ea45e0ae60d30b97bcfe171f143eb4f1f1f`<br/>`addr_test1wqfenun9mtue2ps8qv82ghs2ucxnpwtmelshru2rad8378cesvf4c` |
 | Settings seed UTxO | `ae5bdae58036b34b141beb1ac0d2a60a4e7bd6f0a4aa27032e7dc665591e4a84#0` |
-| Routes with an on-chain rule | `au-work-holiday-462`, `gb-student`, `pt-digital-nomad` |
+| Routes with an on-chain rule | `au-work-holiday-462`, `gb-student`, `pt-digital-nomad`, `de-opportunity-card`, `kr-working-holiday` |
 
 The same values are in [`deployments/preprod.json`](deployments/preprod.json); the addresses are
 derived from it by `deriveScripts` in the off-chain library.
