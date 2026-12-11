@@ -1,0 +1,37 @@
+{
+  "name": "estela-frontend",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Estela web app: mobile-first wallet, Fuel, Route and Estela Pass",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.2.0",
+    "@fontsource-variable/space-grotesk": "^5.2.0",
+    "dotenv": "^16.4.0",
+    "estela-off-chain": "file:../off-chain",
+    "next": "16.5.1",
+    "qrcode": "1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/qrcode": "1.5.6",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "^5.0.0",
+    "vitest": "4.1.12"
+  },
+  "overrides": {
+    "vite": "7.3.8"
+  }
+}

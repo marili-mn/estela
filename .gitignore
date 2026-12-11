@@ -5,14 +5,24 @@ dist/
 # Generated code (e.g. blueprint bundled into the off-chain library)
 *.generated.ts
 
+# Build output of `just build` (regenerated from on-chain/)
+blueprint/plutus.json
+on-chain/plutus.json
+
 # Dependencies
 node_modules/
 
-# Environment
+# Environment: only the .env.example templates are committed.
+# The root .env is the shared connection seam, written locally by `just dev`.
+.env
 .env.local
-# The off-chain secrets file (MNEMONIC). The root .env is the shared
-# connection seam and is committed.
 off-chain/.env
+
+# Local devnet runtime files
+devnet/.yaci-devnet.log
+devnet/yaci-cli.history
+devnet/logs/
+off-chain/settings.json
 
 # IDE
 .idea/
@@ -23,3 +33,8 @@ off-chain/.env
 # OS
 .DS_Store
 Thumbs.db
+
+# Next.js
+.next/
+next-env.d.ts
+*.tsbuildinfo

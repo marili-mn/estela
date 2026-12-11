@@ -1,249 +1,191 @@
-import { getBundledValidators, hasBundledBlueprint } from "./contract.js";
+import { mkdirSync, writeFileSync } from "node:fs";
+
+import { type BuiltTx, deserializeAddress } from "@meshsdk/core";
+
+import { demoRoutes } from "./demo.js";
+import { formatUnits, parseUnits } from "./domain/money.js";
+import { readiness } from "./domain/readiness.js";
+import { EstelaContract, TUSD_DECIMALS } from "./estela.js";
 import {
-  createGiftCardContractFromEnv,
   createWalletFromEnv,
-  DEPLOYMENT_FILE,
-  type GiftCardEnv,
+  type EstelaEnv,
   loadDeployment,
   loadEnv,
   resolveNetwork,
   saveDeployment,
-  topupOnDevnet,
   waitForTx,
   waitUntil,
 } from "./node.js";
-import { launchSettings } from "./settings.js";
+import { chainTime, launchSettings, ProtocolSettings } from "./settings.js";
 
-// Runnable entry point for `just dev` / `npm start` and the Settings and gift
-// card commands. It submits real transactions when the blueprint is bundled and
-// the required environment variables are present, and degrades to guidance
-// otherwise. The blueprint is bundled from ../blueprint/plutus.json before this
-// runs (the npm "pre" hooks call scripts/bundle-blueprint.mjs).
-//
-//   npm start                                 # status: blueprint + env + settings
-//   npx tsx src/cli.ts settings-init [delayMs] # launch the Settings instance
-//   npx tsx src/cli.ts pause | unpause         # propose + apply the pause flag
-//   npx tsx src/cli.ts create <name> <lovelace>
-//   npx tsx src/cli.ts redeem <createTxHash>
+// Developer CLI. Run through `just` in this folder (see the Justfile). It connects to a
+// local devnet when INDEXER_URL is set in ../.env, otherwise to Demeter (DEMETER_API_KEY).
 
-async function printStatus(): Promise<void> {
-  if (!hasBundledBlueprint()) {
-    console.log("No blueprint bundled.");
-    console.log(
-      "Build the on-chain component first:  just -f ../on-chain/Justfile build",
-    );
-    return;
-  }
+const fmt = (amount: bigint) => `${formatUnits(amount, TUSD_DECIMALS)} tUSD`;
 
-  const { giftCard, redeem } = getBundledValidators();
-  console.log("Bundled on-chain blueprint:");
-  console.log(`  gift_card (mint):  ${giftCard.length} hex chars`);
-  console.log(`  redeem    (spend): ${redeem.length} hex chars`);
-  console.log("");
-
-  const env = loadEnv();
-  if (!env.ok) {
-    console.log("To submit transactions, set the following (see .env.example):");
-    for (const key of env.missing) console.log(`  - ${key}`);
-    return;
-  }
-
-  const deployment = loadDeployment();
-  if (deployment === null) {
-    console.log("Environment ready. No Settings instance yet; launch one with:");
-    console.log("  npx tsx src/cli.ts settings-init");
-    return;
-  }
-  const { settings } = await createGiftCardContractFromEnv({ env: env.env, deployment });
-  try {
-    const state = await settings.read();
-    console.log(`Settings: pause_protocol = ${state.paused}`);
-    if (state.pending) {
-      const at = new Date(state.pending.applyAfter).toISOString();
-      console.log(`  pending: pause_protocol = ${state.pending.paused} (apply after ${at})`);
-    }
-  } catch (err) {
-    console.log(err instanceof Error ? err.message : String(err));
-  }
+function fail(message: string): never {
+  console.error(message);
+  process.exit(1);
 }
 
-function requireEnv(): GiftCardEnv {
-  if (!hasBundledBlueprint()) {
-    throw new Error(
-      "No blueprint bundled. Build on-chain first: " +
-        "just -f ../on-chain/Justfile build",
+function requireEnv(): EstelaEnv {
+  const result = loadEnv();
+  if (!result.ok) {
+    fail(
+      `Missing configuration: ${result.missing.join(", ")}.\n` +
+        "See .env.example (secrets go in .env.local, never in the committed .env).",
     );
   }
-  const env = loadEnv();
-  if (!env.ok) {
-    throw new Error(
-      `Missing required configuration: ${env.missing.join(", ")}. ` +
-        "See .env.example.",
-    );
-  }
-  return env.env;
+  return result.env;
+}
+
+async function submit(provider: Parameters<typeof waitForTx>[0], built: BuiltTx, address?: string) {
+  await built.sign();
+  await built.submit();
+  await waitForTx(provider, built.txHash, address);
+  console.log(`  tx ${built.txHash}`);
 }
 
 async function connect() {
   const env = requireEnv();
-  const deployment = loadDeployment();
-  if (deployment === null) {
-    throw new Error(
-      `No Settings instance (${DEPLOYMENT_FILE} missing). Launch one first: ` +
-        "npx tsx src/cli.ts settings-init",
-    );
-  }
-  return createGiftCardContractFromEnv({ env, deployment });
-}
-
-async function settingsInit(applyDelay: number): Promise<void> {
-  const env = requireEnv();
   const { wallet, provider } = await createWalletFromEnv(env);
-
-  // On a local devnet, top the wallet up from the faucet so a fresh wallet has
-  // funds + collateral. Amount is in ADA. No-op (and not needed) on Blockfrost.
+  const network = await resolveNetwork(env, provider);
   const address = await wallet.getChangeAddress();
-  if (await topupOnDevnet(provider, address, "10000")) {
-    console.log(`Funded ${address.slice(0, 20)}… from the devnet faucet.`);
-  }
-
-  const { built, deployment } = await launchSettings({
-    provider,
-    wallet,
-    network: await resolveNetwork(env, provider),
-    applyDelay,
-  });
-  await built.sign();
-  await built.submit();
-  const { txHash } = built;
-  await waitForTx(provider, txHash, address);
-  saveDeployment(deployment);
-
-  console.log("Settings launched with pause_protocol = false.");
-  console.log(`  tx: ${txHash}`);
-  console.log(`  saved to ${DEPLOYMENT_FILE}; gift cards are bound to it.`);
+  return { env, wallet, provider, network, address };
 }
 
-async function setPaused(paused: boolean): Promise<void> {
-  const { settings, provider, wallet } = await connect();
-  const address = await wallet.getChangeAddress();
-
-  // The settings validator rejects a proposal that doesn't change the value.
-  const state = await settings.read();
-  if (state.paused === paused && state.pending === null) {
-    console.log(`Already pause_protocol = ${paused}; nothing to do.`);
-    return;
-  }
-
-  let applyAfter: number;
-  if (state.pending?.paused === paused) {
-    applyAfter = state.pending.applyAfter;
-    console.log(`pause_protocol = ${paused} is already proposed; applying it.`);
-  } else {
-    const proposal = await settings.proposePaused(paused);
-    await proposal.built.sign();
-    await proposal.built.submit();
-    const proposeTx = proposal.built.txHash;
-    console.log(`Proposed pause_protocol = ${paused}.`);
-    console.log(`  tx: ${proposeTx}`);
-    await waitForTx(provider, proposeTx, address);
-    applyAfter = proposal.applyAfter;
-  }
-
-  console.log(`Waiting until ${new Date(applyAfter).toISOString()} to apply it…`);
-  await waitUntil(provider, applyAfter);
-
-  const apply = await settings.apply();
-  await apply.sign();
-  await apply.submit();
-  const applyTx = apply.txHash;
-  await waitForTx(provider, applyTx, address);
-  console.log(`Applied: pause_protocol = ${paused}.`);
-  console.log(`  tx: ${applyTx}`);
+async function settingsAndContract() {
+  const ctx = await connect();
+  const deployment = loadDeployment();
+  if (deployment === null) fail("No settings.json yet. Run `just settings-init` first.");
+  const settings = new ProtocolSettings({ ...ctx, deployment });
+  const estela = new EstelaContract({ ...ctx, settings: settings.ref });
+  return { ...ctx, deployment, settings, estela };
 }
 
-async function create(tokenName: string, lovelace: string): Promise<void> {
-  const { contract, wallet, provider } = await connect();
-
-  const address = await wallet.getChangeAddress();
-  const topped = await topupOnDevnet(provider, address, "10000"); // 10,000 ADA
-  if (topped) console.log(`Funded ${address.slice(0, 20)}… from the devnet faucet.`);
-
-  const built = await contract.createGiftCard(tokenName, { lovelace: BigInt(lovelace) });
-  await built.sign(); // the wallet signs
-  await built.submit();
-  const { txHash } = built;
-  await waitForTx(provider, txHash, address);
-
-  console.log(`Gift card "${tokenName}" created.`);
-  console.log(`  tx: ${txHash}`);
-  console.log("Redeem it with:");
-  console.log(`  npx tsx src/cli.ts redeem ${txHash}`);
-}
-
-async function redeem(createTxHash: string): Promise<void> {
-  const { contract, provider, wallet } = await connect();
-
-  const giftCardUtxo = await contract.getGiftCardUtxo(createTxHash);
-  if (giftCardUtxo === undefined) {
-    throw new Error(
-      `No gift-card UTxO (output with an inline datum) found in tx ${createTxHash}.`,
-    );
-  }
-
-  const built = await contract.redeemGiftCard(giftCardUtxo);
-  await built.sign();
-  await built.submit();
-  const { txHash } = built;
-  await waitForTx(provider, txHash, await wallet.getChangeAddress());
-
-  console.log("Gift card redeemed; assets released to your wallet.");
-  console.log(`  tx: ${txHash}`);
-}
-
-async function main(): Promise<void> {
-  const [command, ...args] = process.argv.slice(2);
-
-  switch (command) {
-    case undefined:
-    case "status":
-      await printStatus();
-      break;
-    case "settings-init": {
-      const delay = Number(args[0] ?? "0");
-      if (!Number.isSafeInteger(delay) || delay < 0) {
-        throw new Error("usage: settings-init [applyDelayMs]");
-      }
-      await settingsInit(delay);
-      break;
-    }
-    case "pause":
-      await setPaused(true);
-      break;
-    case "unpause":
-      await setPaused(false);
-      break;
-    case "create":
-      if (args.length < 2) {
-        throw new Error("usage: create <tokenName> <lovelace>");
-      }
-      await create(args[0]!, args[1]!);
-      break;
-    case "redeem":
-      if (args.length < 1) {
-        throw new Error("usage: redeem <createTxHash>");
-      }
-      await redeem(args[0]!);
-      break;
-    default:
-      throw new Error(
-        `Unknown command "${command}". ` +
-          "Use: status | settings-init | pause | unpause | create | redeem",
+const commands: Record<string, (args: string[]) => Promise<void>> = {
+  async status() {
+    const { settings, estela, wallet, address, provider } = await settingsAndContract();
+    const state = await settings.read();
+    const keyHash = deserializeAddress(address).pubKeyHash;
+    console.log(`Wallet     ${address}`);
+    console.log(`Paused     ${state.config.paused}`);
+    console.log(`Routes     ${state.config.routes.map((r) => r.id).join(", ") || "none"}`);
+    console.log(`Vault      ${estela.scripts.vault.address}`);
+    console.log(`Pass       ${estela.scripts.pass.address}`);
+    console.log(`tUSD       ${estela.scripts.tusdUnit}`);
+    const balance = (await wallet.getBalance()).find((a) => a.unit === estela.scripts.tusdUnit);
+    console.log(`Balance    ${fmt(BigInt(balance?.quantity ?? "0"))}`);
+    const now = BigInt(await chainTime(provider));
+    const deposits = await estela.fetchDeposits(keyHash);
+    for (const route of state.config.routes) {
+      const r = readiness(deposits, route, keyHash, now);
+      console.log(
+        `  ${route.id.padEnd(20)} ${r.stage.padEnd(10)} saved ${fmt(r.saved)} / ${fmt(r.required)} (${r.progressBps / 100}%)`,
       );
-  }
-}
+    }
+  },
 
-main().catch((err) => {
-  console.error(err instanceof Error ? err.message : err);
-  process.exit(1);
-});
+  async "settings-init"() {
+    const { env, wallet, provider, network, address } = await connect();
+    const routes = demoRoutes();
+    console.log(`Launching Settings with ${routes.length} demo routes ...`);
+    const { built, deployment } = await launchSettings({
+      provider,
+      wallet,
+      network,
+      config: { paused: false, routes },
+      applyDelay: 0,
+    });
+    await submit(provider, built, address);
+    saveDeployment(deployment);
+    // Public chain data only (a seed UTxO, a key hash, the route ids). It is committed so the
+    // frontend and anyone reviewing can find this deployment.
+    const publicFile = `../deployments/${env.network}.json`;
+    mkdirSync("../deployments", { recursive: true });
+    writeFileSync(
+      publicFile,
+      `${JSON.stringify({ network: env.network, settings: deployment, routeIds: routes.map((r) => r.id) }, null, 2)}\n`,
+    );
+    console.log(`Saved settings.json and ${publicFile} (${env.network}).`);
+  },
+
+  async pause() {
+    const { settings, provider, address } = await settingsAndContract();
+    const proposal = await settings.proposePaused(true);
+    await submit(provider, proposal.built, address);
+    await waitUntil(provider, proposal.applyAfter);
+    await submit(provider, await settings.apply(), address);
+    console.log("Protocol paused: no new Passes can be issued.");
+  },
+
+  async unpause() {
+    const { settings, provider, address } = await settingsAndContract();
+    const proposal = await settings.proposePaused(false);
+    await submit(provider, proposal.built, address);
+    await waitUntil(provider, proposal.applyAfter);
+    await submit(provider, await settings.apply(), address);
+    console.log("Protocol live again.");
+  },
+
+  async faucet([amount]) {
+    if (!amount) fail("Usage: faucet <tUSD amount>, e.g. faucet 1000");
+    const { estela, provider, address } = await settingsAndContract();
+    await submit(provider, await estela.faucetMint(parseUnits(amount, TUSD_DECIMALS)), address);
+    console.log(`Minted ${amount} tUSD.`);
+  },
+
+  async deposit([routeId, amount, minutes]) {
+    if (!routeId || !amount || !minutes) fail("Usage: deposit <route> <tUSD amount> <lock minutes>");
+    const { estela, provider, address } = await settingsAndContract();
+    const owner = deserializeAddress(address).pubKeyHash;
+    const { built } = await estela.createDeposit({
+      owner,
+      routeId,
+      amount: parseUnits(amount, TUSD_DECIMALS),
+      lockForMs: Number(minutes) * 60_000,
+    });
+    await submit(provider, built, address);
+  },
+
+  async pass([routeId]) {
+    if (!routeId) fail("Usage: pass <route>");
+    const { estela, provider, address } = await settingsAndContract();
+    const { built, passId, facts } = await estela.mintPass(routeId);
+    await submit(provider, built, address);
+    console.log(`Estela Pass issued: ${passId}`);
+    console.log(`  route ${facts.routeId}, counted ${fmt(facts.amount)}`);
+  },
+
+  /** Pay someone with Fuel, as a client would: `pay <address> <routeId> <amount> [fuel%] [minutes]`. */
+  async pay([to, routeId, amount, fuelPercent = "20", minutes = "60"]) {
+    if (!to || !routeId || !amount) fail("Usage: pay <address> <routeId> <amount tUSD> [fuel %] [lock minutes]");
+    const { estela, provider, address } = await settingsAndContract();
+    const holderKeyHash = deserializeAddress(to).pubKeyHash;
+    if (!holderKeyHash) fail("That address has no payment key.");
+    const { built } = await estela.fuelPayment({
+      holder: { keyHash: holderKeyHash, address: to },
+      routeId,
+      total: parseUnits(amount, TUSD_DECIMALS),
+      fuelBps: Math.round(Number(fuelPercent) * 100),
+      lockForMs: Number(minutes) * 60_000,
+    });
+    await submit(provider, built, address);
+    console.log(`Paid ${amount} tUSD to ${to.slice(0, 20)}… (${fuelPercent}% to the vault)`);
+  },
+
+  async withdraw() {
+    const { estela, provider, address } = await settingsAndContract();
+    const owner = deserializeAddress(address).pubKeyHash;
+    const now = BigInt(await chainTime(provider));
+    const unlocked = (await estela.fetchDeposits(owner)).filter((d) => d.lockEnd <= now);
+    if (unlocked.length === 0) fail("No deposits are unlocked yet.");
+    await submit(provider, await estela.withdraw(unlocked), address);
+    console.log(`Withdrew ${unlocked.length} deposit(s).`);
+  },
+};
+
+const [command, ...args] = process.argv.slice(2);
+const run = command ? commands[command] : undefined;
+if (!run) fail(`Usage: cli <${Object.keys(commands).join("|")}>`);
+run(args).catch((error) => fail(error instanceof Error ? error.message : String(error)));

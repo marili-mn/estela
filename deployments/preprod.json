@@ -1,0 +1,16 @@
+{
+  "network": "preprod",
+  "settings": {
+    "seedUtxo": {
+      "txHash": "ae5bdae58036b34b141beb1ac0d2a60a4e7bd6f0a4aa27032e7dc665591e4a84",
+      "outputIndex": 0
+    },
+    "authKeyHash": "957d3f80eca91bc5dfd0f8aa2605ce3d5fe3e223c702da89fbdbcbd4",
+    "applyDelay": 0
+  },
+  "routeIds": [
+    "au-work-holiday-462",
+    "gb-student",
+    "pt-digital-nomad"
+  ]
+}

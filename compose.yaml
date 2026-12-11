@@ -1,0 +1,58 @@
+# Isolated dev environment. Everything is namespaced "estela" so it never touches other projects.
+#   docker compose run --rm dev just build
+#   docker compose run --rm dev just test
+name: estela
+
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.dev
+    image: estela-dev:local
+    # Never root: run as the host user (set ESTELA_UID/ESTELA_GID to your `id -u`/`id -g` if not 1000).
+    user: "${ESTELA_UID:-1000}:${ESTELA_GID:-1000}"
+    labels:
+      project: estela
+    working_dir: /workspace
+    environment:
+      # The node image exports NODE_VERSION (the Node.js version). Yaci DevKit is a Spring Boot app,
+      # so that variable overrides its own `node.version` (the cardano-node version) and it tries to
+      # download a cardano-node release that does not exist. Pin it to Yaci's bundled default.
+      NODE_VERSION: "11.0.1"
+    volumes:
+      - .:/workspace
+      - estela-aiken-home:/home/node/.aiken
+      - estela-yaci-home:/home/node/.yaci-cli
+    networks:
+      - estela-net
+
+  web:
+    image: estela-dev:local
+    # Never root: run as the host user (set ESTELA_UID/ESTELA_GID to your `id -u`/`id -g` if not 1000).
+    user: "${ESTELA_UID:-1000}:${ESTELA_GID:-1000}"
+    labels:
+      project: estela
+    working_dir: /workspace
+    environment:
+      NODE_VERSION: "11.0.1"
+      # File events do not cross the Windows bind mount: poll for changes so hot reload works.
+      WATCHPACK_POLLING: "true"
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - .:/workspace
+    networks:
+      - estela-net
+    ports:
+      - "127.0.0.1:3417:3000"
+    command: just -f frontend/Justfile dev
+
+networks:
+  estela-net:
+    name: estela-net
+
+volumes:
+  # Named for the non-root home they mount into; Docker seeds them from the image with the right owner.
+  estela-yaci-home:
+    name: estela-yaci-home
+  estela-aiken-home:
+    name: estela-aiken-home

@@ -1,7 +1,7 @@
 {
   "name": "estela-off-chain",
   "version": "0.0.0",
-  "description": "Off-chain GiftCard + contracts-library Settings bindings for estela — importable as a library",
+  "description": "Estela off-chain library: transaction builders and domain logic",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -36,12 +36,18 @@
   "dependencies": {
     "@contracts-library/meshjs": "0.2.0",
     "@meshsdk/core": "2.0.1",
-    "dotenv": "^16.4.0"
+    "dotenv": "^16.4.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
+    "fast-check": "^3.23.0",
     "tsx": "^4.0.0",
     "typescript": "^5.0.0",
-    "vitest": "^2.0.0"
+    "vitest": "4.1.12"
+  },
+  "overrides": {
+    "undici": "6.29.1",
+    "vite": "7.3.8"
   }
 }

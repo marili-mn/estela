@@ -1,0 +1,2795 @@
+{
+  "schemaVersion": 1,
+  "generatedFrom": "official government sources, verified 2026-12-10",
+  "destinations": [
+    {
+      "id": "au-student-500",
+      "country": "Australia",
+      "iso2": "AU",
+      "nato": false,
+      "bloc": [
+        "Anglosphere"
+      ],
+      "visa": {
+        "name": "Student visa (subclass 500)",
+        "officialName": "Student visa (subclass 500)",
+        "category": "student"
+      },
+      "argentinaNotes": "No Argentina-specific financial rule was found. Your document checklist decides whether financial-capacity evidence must be attached at lodgement, but Home Affairs may ask for it at any time. The visa application charge starts from AUD 2,500.",
+      "requirement": {
+        "type": "savings",
+        "amount": 29710,
+        "currency": "AUD",
+        "period": "year",
+        "basis": "12-month living costs for the student (pro rata if staying less than 12 months). On top of that: the first 12 months of course fees, minus amounts already paid, and travel (guide: AUD 2,000 if applying from outside Australia, other than Africa). Alternative: evidence that a parent's or partner's personal annual income was at least AUD 87,856 in the previous 12 months.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [
+          "deposits of money from a financial institution",
+          "government loan or loans from a financial institution",
+          "scholarships or similar financial support",
+          "parents'/partner's income via official government documents (e.g., tax assessments under 12 months old)",
+          "recent bank transaction statements showing the history of funds (for genuine access)"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "12-month living costs are for: students - AUD29,710"
+      },
+      "sources": [
+        {
+          "title": "Student visa (subclass 500)",
+          "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+          "publisher": "Australian Government Department of Home Affairs"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "Read from the live Home Affairs page on 2026-12-10. Genuine access to funds: Home Affairs says a bank balance certificate for a single day does not show how the funds were built up; deposits must have their source explained. Income alternative: bank statements and direct employer evidence are not accepted for the parent/partner income route. Funds total = AUD 29,710 + 12 months of fees + travel."
+    },
+    {
+      "id": "au-work-holiday-462",
+      "country": "Australia",
+      "iso2": "AU",
+      "nato": false,
+      "bloc": [
+        "Anglosphere"
+      ],
+      "visa": {
+        "name": "Work and Holiday visa (subclass 462)",
+        "officialName": "Work and Holiday visa (subclass 462) - First Work and Holiday visa",
+        "category": "working_holiday"
+      },
+      "argentinaNotes": "Argentina is an eligible passport. Age: 18 to 30 inclusive at application (lodge before the 31st birthday, AEST/AEDT). Annual cap for first 462 visas: 3,400 for Argentina, status 'Open' (caps page last updated 4/12/2026, 2026-27 program year; caps restart each program year with applications opening 2 July). No ballot for Argentina, and no government letter of support needed. Education: a tertiary qualification or 2 years of undergraduate study. Functional English is required. Applicants must not have entered Australia before on a 462 or 417 visa, and must apply from outside Australia without dependent children.",
+      "requirement": {
+        "type": "savings",
+        "amount": 5000,
+        "currency": "AUD",
+        "period": "total",
+        "basis": "Funds for the initial stay ('usually about AUD5,000'), plus the fare to leave Australia or a ticket already bought.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [
+          "evidence of enough money for the stay (document type not specified on the page)",
+          "onward/return ticket or evidence of money to buy one"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "This is usually about AUD5,000 for your initial stay, plus the fare to where you are going after leaving Australia."
+      },
+      "sources": [
+        {
+          "title": "First Work and Holiday visa (subclass 462)",
+          "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-462/first-work-holiday-462",
+          "publisher": "Australian Government Department of Home Affairs"
+        },
+        {
+          "title": "Status of country caps (Work and Holiday)",
+          "url": "https://immi.homeaffairs.gov.au/what-we-do/whm-program/status-of-country-caps",
+          "publisher": "Australian Government Department of Home Affairs"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "Visa page last updated 27 November 2026; caps page last updated 4 December 2026. Home Affairs words the amount as a guide ('usually about'), not a hard legal minimum. The cap status (Open/Paused/Closed) can change during the program year."
+    },
+    {
+      "id": "br-digital-nomad-income",
+      "country": "Brazil",
+      "iso2": "BR",
+      "nato": false,
+      "bloc": [
+        "LatAm",
+        "Mercosur"
+      ],
+      "visa": {
+        "name": "Temporary visa for digital nomads (VITEM XIV) - monthly income route",
+        "officialName": "Visto temporário para nômade digital (VITEM XIV - RN CNIg 45/2021)",
+        "category": "digital_nomad"
+      },
+      "argentinaNotes": "Argentines rarely need this: as Mercosur nationals they can obtain a 2-year residence with no proof of funds (see br-mercosur-residence), and a separate Brazil-Argentina bilateral residence agreement also exists (not researched here). VITEM XIV is only for those working for a foreign employer/clients and not for Brazilian companies. Since 1 Sep 2026 temporary visas for visa-exempt nationals are issued electronically via the SCI system (per the London consulate page).",
+      "requirement": {
+        "type": "monthly_income",
+        "amount": 1500,
+        "currency": "USD",
+        "period": "month",
+        "basis": "Proof of monthly income from a foreign source of at least USD 1,500 (alternative to the USD 18,000 funds route). Resolução Normativa CNIg nº 45/2021, as published on Brazilian consulate pages.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [
+          "Pay slips showing monthly amount >= USD 1,500",
+          "Notarised employer letter confirming functions can be performed remotely",
+          "Employment or service contract (if requested)"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Pay slip in a monthly amount equal to or greater to US$ 1.500"
+      },
+      "sources": [
+        {
+          "title": "Digital Nomads (VITEM XIV - RN 45/2021) - updated 03/09/2026",
+          "url": "https://www.gov.br/mre/pt-br/consulado-londres/visa-section/types-of-visa/temporary-visa-vitem/digital-nomads-vitem-xiv-2013-rn-45-2021",
+          "publisher": "Ministério das Relações Exteriores - Consulado-Geral do Brasil em Londres"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "Consulate checklists vary slightly by post; the London page (updated 3 Sep 2026) is the source used. For a freelancer without pay slips, consulates may accept contracts/invoices, but this is not stated. Stay up to 1 year; register with Polícia Federal within 90 days."
+    },
+    {
+      "id": "br-digital-nomad-savings",
+      "country": "Brazil",
+      "iso2": "BR",
+      "nato": false,
+      "bloc": [
+        "LatAm",
+        "Mercosur"
+      ],
+      "visa": {
+        "name": "Temporary visa for digital nomads (VITEM XIV) - bank funds route",
+        "officialName": "Visto temporário para nômade digital (VITEM XIV - RN CNIg 45/2021)",
+        "category": "digital_nomad"
+      },
+      "argentinaNotes": "Same as the income route; Argentines can instead use the Mercosur residence (no funds).",
+      "requirement": {
+        "type": "savings",
+        "amount": 18000,
+        "currency": "USD",
+        "period": "total",
+        "basis": "Bank funds of at least USD 18,000, shown with bank statements for the last 3 months (alternative to USD 1,500/month income). RN CNIg 45/2021 as implemented on Brazilian consulate pages.",
+        "seasoningDays": null,
+        "statementMonths": 3,
+        "evidenceAccepted": [
+          "Bank statements for the last 3 months showing USD 18,000 in funds"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Bank statements for the last 3 months as proof of funds in the amount of US$ 18.000"
+      },
+      "sources": [
+        {
+          "title": "Digital Nomads (VITEM XIV - RN 45/2021) - updated 03/09/2026",
+          "url": "https://www.gov.br/mre/pt-br/consulado-londres/visa-section/types-of-visa/temporary-visa-vitem/digital-nomads-vitem-xiv-2013-rn-45-2021",
+          "publisher": "Ministério das Relações Exteriores - Consulado-Geral do Brasil em Londres"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "The page does not say whether the USD 18,000 must be held continuously for 3 months or only appear in 3 months of statements; treat 3 months of statements as the evidence window. Exchange-held stablecoins are not mentioned; funds should be in a bank account."
+    },
+    {
+      "id": "br-mercosur-residence",
+      "country": "Brazil",
+      "iso2": "BR",
+      "nato": false,
+      "bloc": [
+        "LatAm",
+        "Mercosur"
+      ],
+      "visa": {
+        "name": "Mercosur Residence Agreement temporary residence (2 years)",
+        "officialName": "Autorização de residência temporária - Acordo sobre Residência para Nacionais dos Estados Partes do Mercosul, Bolívia e Chile (Decreto 6.975/2009)",
+        "category": "temporary_resident"
+      },
+      "argentinaNotes": "Argentine nationals qualify. Temporary residence of up to 2 years with no proof of funds; documents are ID/passport, birth certificate and civil status, criminal-record certificates for the last 5 years, sworn declaration of no international criminal record, and the fee. Converting to permanent residence (requested 90 days before expiry) DOES require proof of lawful means of living. Brazil also runs a separate Brazil-Argentina bilateral residence route (not researched here).",
+      "requirement": {
+        "type": "none",
+        "amount": null,
+        "currency": null,
+        "period": null,
+        "basis": "Art. 4 of the Mercosur Residence Agreement (promulgated by Decreto 6.975/2009) lists the documents for the 2-year temporary residence; none is a proof of funds. Proof of 'meios de vida lícitos' is only required at the permanent-residence stage (Art. 5.1.d), with no amount specified.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [],
+        "cryptoPosition": "not_mentioned",
+        "quote": "poderá outorgar uma residência temporária de até dois anos, mediante prévia apresentação da seguinte documentação"
+      },
+      "sources": [
+        {
+          "title": "Decreto nº 6.975, de 7 de outubro de 2009 - Acordo sobre Residência para Nacionais dos Estados Partes do Mercosul, Bolívia e Chile",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/decreto/d6975.htm",
+          "publisher": "Presidência da República (Planalto)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "Source is the treaty text as promulgated in Brazilian law. The Polícia Federal operational checklist (gov.br/pf) was not read in full; it may add forms/photos/fees but no funds threshold was found. Requirement for permanence: 'Comprovação de meios de vida lícitos que permitam a subsistência do peticionante e de seu grupo familiar' (no amount)."
+    },
+    {
+      "id": "ca-express-entry",
+      "country": "Canada",
+      "iso2": "CA",
+      "nato": true,
+      "bloc": [
+        "Anglosphere"
+      ],
+      "visa": {
+        "name": "Express Entry settlement funds",
+        "officialName": "Express Entry - Federal Skilled Worker Program / Federal Skilled Trades Program (proof of settlement funds)",
+        "category": "skilled_migration"
+      },
+      "argentinaNotes": "Express Entry has no Argentina-specific rule. Proof of funds is needed for FSWP/FSTP but not for the Canadian Experience Class, or if you are authorized to work in Canada and have a valid job offer.",
+      "requirement": {
+        "type": "savings",
+        "amount": 15263,
+        "currency": "CAD",
+        "period": "total",
+        "basis": "Minimum settlement funds for a family size of 1 (table 'Updated July 7, 2025', still shown on the IRCC page as of its 2026-11-18 update). Funds must be available both when you apply and when the PR visa is issued.",
+        "seasoningDays": null,
+        "statementMonths": 6,
+        "evidenceAccepted": [
+          "official letters from each bank/financial institution on letterhead showing account numbers, opening dates, current balances, average balance for the past 6 months and outstanding debts"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Funds you need (CAD) Updated July 7, 2025 ... 1 | $15,263"
+      },
+      "sources": [
+        {
+          "title": "Proof of funds - Express Entry",
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/proof-funds.html",
+          "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "Figure version: July 7, 2025 table, which is still current per the page modified 2026-11-18. IRCC usually updates it once a year, so re-check before use. Not accepted: equity on real property, and money borrowed from another person. statement_months=6 is the 'average balance for the past 6 months' the bank letter must show."
+    },
+    {
+      "id": "ca-study-permit",
+      "country": "Canada",
+      "iso2": "CA",
+      "nato": true,
+      "bloc": [
+        "Anglosphere"
+      ],
+      "visa": {
+        "name": "Study permit",
+        "officialName": "Study permit",
+        "category": "student"
+      },
+      "argentinaNotes": "Argentina is a visa-required country for Canada. IRCC says that for a first study permit, 'If you need a visa or an eTA, we'll issue it automatically once your application is approved.' IRCC also says applicants from countries with foreign exchange controls must prove they can export the funds, which may matter for Argentina.",
+      "requirement": {
+        "type": "savings",
+        "amount": 23448,
+        "currency": "CAD",
+        "period": "year",
+        "basis": "Living expenses for 1 person (the applicant alone) for the first year, all provinces and territories except Quebec, for applications on or after September 1, 2026. Tuition and transportation are extra. Applications from Jan 1, 2025 to Aug 31, 2026 used CAD 22,895. Quebec follows MIFI rules instead.",
+        "seasoningDays": null,
+        "statementMonths": 6,
+        "evidenceAccepted": [
+          "bank statements for the past 6 months (Canadian or foreign) with the source of income",
+          "proof of a Canadian bank account in your name",
+          "guaranteed investment certificate (GIC) from a Canadian financial institution",
+          "proof of paid tuition and housing",
+          "student or education loan from a bank",
+          "scholarship / Government of Canada-funded program",
+          "letter from the person or institution giving you money",
+          "pay stubs",
+          "pension plan documents",
+          "proof of rental property income"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "If you apply on or after September 1, 2026 ... All provinces and territories except Quebec ... 1 | $23,448"
+      },
+      "sources": [
+        {
+          "title": "Proof of financial support (study permit)",
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+          "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)"
+        },
+        {
+          "title": "Get the right documents (study permit)",
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html",
+          "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)"
+        },
+        {
+          "title": "Entry requirements by country or territory",
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/entry-requirements-country.html",
+          "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "Figure version: applications on or after 2026-09-01 (IRCC page modified 2026-08-28). IRCC updates the amounts every year. The 6-month statement period comes from the list of example documents; it is not a holding-period (seasoning) rule. Total needed = CAD 23,448 + first-year tuition + travel."
+    },
+    {
+      "id": "ca-visitor",
+      "country": "Canada",
+      "iso2": "CA",
+      "nato": true,
+      "bloc": [
+        "Anglosphere"
+      ],
+      "visa": {
+        "name": "Visitor visa / eTA",
+        "officialName": "Visitor visa (temporary resident visa) or electronic travel authorization (eTA)",
+        "category": "visitor"
+      },
+      "argentinaNotes": "Argentina is visa-required for Canada. Argentines may get an eTA instead of a visa only if they fly in, come for a temporary stay (normally up to 6 months), AND have held a Canadian visitor visa in the past 10 years OR currently hold a valid U.S. nonimmigrant visa. Anyone arriving by car, bus, train or boat needs a visitor visa.",
+      "requirement": {
+        "type": "case_by_case",
+        "amount": null,
+        "currency": "CAD",
+        "period": null,
+        "basis": "No published minimum; it depends on length of stay and accommodation (hotel vs. friends or relatives).",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [],
+        "cryptoPosition": "not_mentioned",
+        "quote": "The amount of money you will need depends on how long you will stay and if you will stay in a hotel..."
+      },
+      "sources": [
+        {
+          "title": "Visitor visa: Who can apply (eligibility)",
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eligibility.html",
+          "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)"
+        },
+        {
+          "title": "Entry requirements by country or territory",
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/entry-requirements-country.html",
+          "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)"
+        },
+        {
+          "title": "Electronic travel authorization: Citizens from some visa-required countries",
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/eligibility/eta-x.html",
+          "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "Entry-requirements page dated 2026-12-07; eligibility page dated 2026-08-28. There is no fixed amount by design."
+    },
+    {
+      "id": "cl-mercosur-temporary-residence",
+      "country": "Chile",
+      "iso2": "CL",
+      "nato": false,
+      "bloc": [
+        "LatAm",
+        "Mercosur"
+      ],
+      "visa": {
+        "name": "Temporary residence - Mercosur international reciprocity",
+        "officialName": "Residencia Temporal - Mercosur: Principio de reciprocidad internacional (Subcategoría 15)",
+        "category": "temporary_resident"
+      },
+      "argentinaNotes": "Argentine citizens qualify (Ley 21.325 art. 70 N° 13). Must be requested from abroad via the SERMIG online portal. Documents: passport (valid at least 1 year), criminal record certificate from country of origin/residence in the last 5 years (issued within 60 days), photo. Valid up to 2 years; holder may do any lawful paid activity. Extension requires showing continuity of the activities that justified the permit.",
+      "requirement": {
+        "type": "none",
+        "amount": null,
+        "currency": null,
+        "period": null,
+        "basis": "The official SERMIG requirements list for this subcategory contains no proof of income or savings (only passport, criminal record certificate and photograph).",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Se les otorgará Residencia Temporal en virtud del principio de reciprocidad internacional a ciudadanos/as de Argentina, Bolivia, Brasil, Paraguay y Uruguay"
+      },
+      "sources": [
+        {
+          "title": "Mercosur: Principio de reciprocidad internacional (actualización 18 diciembre 2025)",
+          "url": "https://serviciomigraciones.cl/residencia-temporal/subcategorias/reciprocidad-internacional/",
+          "publisher": "Servicio Nacional de Migraciones (SERMIG), Gobierno de Chile"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "Confirmed: no funds requirement for the initial permit. Fee depends on nationality (see SERMIG aranceles page; not checked for Argentina). Chile is a Mercosur associate state."
+    },
+    {
+      "id": "co-digital-nomad-v",
+      "country": "Colombia",
+      "iso2": "CO",
+      "nato": false,
+      "bloc": [
+        "LatAm",
+        "Mercosur"
+      ],
+      "visa": {
+        "name": "Visitor (V) visa - digital nomads",
+        "officialName": "Visa V Nómadas digitales",
+        "category": "digital_nomad"
+      },
+      "argentinaNotes": "Eligible: the visa requires a passport from a country exempt from short-stay visas, and Argentina is listed (Res. 5488/2022 art. 3, literal A, no. 5). Alternatively Argentines can stay up to 90 days (extendable to 180 per calendar year) visa-free while working remotely, provided no payments come from Colombian companies. Argentines may also use the Visa M Migrante Mercosur (see co-mercosur-visa-m).",
+      "requirement": {
+        "type": "monthly_income",
+        "amount": 5252715,
+        "currency": "COP",
+        "period": "month",
+        "basis": "Official rule: bank statements showing minimum income equal to 3 SMMLV during the last 3 months (Res. 5477/2022 art. 46). Amount computed from the official 2026 SMMLV of COP 1,750,905 (Decreto 1469 de 2025 art. 1; value kept by transitional Decreto 0159 de 2026): 3 x 1,750,905 = COP 5,252,715 per month. Re-check each January when the SMMLV changes.",
+        "seasoningDays": null,
+        "statementMonths": 3,
+        "evidenceAccepted": [
+          "Bank statements (extractos bancarios) for the last 3 months",
+          "Letter (Spanish or English) from the foreign company/companies stating type of relationship and remuneration, or contract",
+          "Proof of being partner/co-owner of a foreign company plus letter stating remote work",
+          "Health insurance valid in Colombia (separate requirement)"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Demostrar mediante extractos bancarios contar con ingresos mínimos equivalentes a tres (3) Salarios Mínimos Legales Mensuales Vigentes (SMLMV) durante los últimos 3 meses."
+      },
+      "sources": [
+        {
+          "title": "Visa V Nómadas digitales",
+          "url": "https://cancilleria.gov.co/node/26950",
+          "publisher": "Cancillería de Colombia (Ministerio de Relaciones Exteriores)"
+        },
+        {
+          "title": "Resolución 5477 de 2022 (art. 46 Visa V Nómadas digitales) - normograma",
+          "url": "https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minrelaciones_5477_2022.htm",
+          "publisher": "Cancillería de Colombia"
+        },
+        {
+          "title": "Resolución 5488 de 2022 (exención de visa de corta estancia; Argentina listada)",
+          "url": "https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minrelaciones_5488_2022.htm",
+          "publisher": "Cancillería de Colombia"
+        },
+        {
+          "title": "Decreto 1469 de 2025 (salario mínimo 2026)",
+          "url": "https://cancilleria.gov.co/normograma/compilacion/docs/decreto_1469_2025.htm",
+          "publisher": "Gobierno de Colombia (copia normograma Cancillería)"
+        },
+        {
+          "title": "Decreto 0159 de 2026 (salario mínimo transitorio 2026)",
+          "url": "https://cancilleria.gov.co/normograma/compilacion/docs/decreto_0159_2026.htm",
+          "publisher": "Gobierno de Colombia (copia normograma Cancillería)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "The peso amount is a direct multiplication of two official figures (3 x SMMLV 2026), not published as a single number by Cancillería. Decreto 1469/2025 was provisionally suspended by the Consejo de Estado in Feb 2026 and replaced transitionally by Decreto 0159/2026 with the same COP 1,750,905 value; normograma notes the suspension was later lifted. 'Ingresos' are shown via bank statements; the rule does not say whether a stablecoin off-ramp counts - deposits must appear in bank statements. Colombia is a Mercosur associate state."
+    },
+    {
+      "id": "co-mercosur-visa-m",
+      "country": "Colombia",
+      "iso2": "CO",
+      "nato": false,
+      "bloc": [
+        "LatAm",
+        "Mercosur"
+      ],
+      "visa": {
+        "name": "Migrant visa (M) - Mercosur Residence Agreement",
+        "officialName": "Visa M Migrante Mercosur",
+        "category": "temporary_resident"
+      },
+      "argentinaNotes": "Available to Argentine nationals under the Mercosur, Bolivia and Chile Residence Agreement. Valid 2 years, granted once, with an open work permit (any lawful activity, including remote work). No minimum amount or bank statement is required; the application letter must describe the activity and means of subsistence.",
+      "requirement": {
+        "type": "case_by_case",
+        "amount": null,
+        "currency": null,
+        "period": null,
+        "basis": "No published threshold. Requirement is a request letter explaining the planned activity in Colombia and the means of subsistence available; no amount, statement period or evidence type is specified (Res. 5477/2022 art. 71).",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [
+          "Self-declared description of means of subsistence in the application letter"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "explicando la actividad que desarrollará en Colombia y los medios de subsistencia con que cuenta para su permanencia"
+      },
+      "sources": [
+        {
+          "title": "Resolución 5477 de 2022 (art. 71 Visa M Migrante Mercosur) - normograma",
+          "url": "https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minrelaciones_5477_2022.htm",
+          "publisher": "Cancillería de Colombia"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "Classified case_by_case rather than none because the letter must mention means of subsistence, but there is no proof-of-funds threshold. Res. 5477/2022 also states (paragraph on reciprocity) that Visa M holders under the Mercosur agreement may be asked for additional requirements equivalent to those demanded of Colombians in the other member country. Extra record added (not in the original brief) because it is the no-threshold route for Argentines."
+    },
+    {
+      "id": "cr-remote-worker-stay",
+      "country": "Costa Rica",
+      "iso2": "CR",
+      "nato": false,
+      "bloc": [
+        "LatAm"
+      ],
+      "visa": {
+        "name": "Stay for remote workers and service providers (digital nomads)",
+        "officialName": "Estancia para Trabajadores y Prestadores Remotos de Servicios de carácter internacional (Ley 10008)",
+        "category": "remote_work"
+      },
+      "argentinaNotes": "Open to any foreign national providing paid remote services to people/companies outside Costa Rica, including freelancers. Nationals of countries that need a consular visa must obtain it first; Argentina's visa group was not verified in this research. Costa Rica is not part of the Mercosur residence agreement.",
+      "requirement": {
+        "type": "monthly_income",
+        "amount": 3000,
+        "currency": "USD",
+        "period": "month",
+        "basis": "At least USD 3,000 per month from sources outside Costa Rica (USD 4,000/month if dependents are included), evidenced over the previous year, at the Central Bank of Costa Rica official sale rate. Set by Ley 10008 and its regulation (Decreto 43619-H-MGP-TUR).",
+        "seasoningDays": null,
+        "statementMonths": 12,
+        "evidenceAccepted": [
+          "Bank statements for the previous year with an affidavit that they were obtained from the financial institution",
+          "Certification of income by a public accountant or notary (apostilled/legalised if issued abroad)"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "earning a minimum amount of three thousand U.S. dollars ($3,000.00) per month originating from outside of Costa Rica for the provision of such services"
+      },
+      "sources": [
+        {
+          "title": "Digital Nomads Requirements",
+          "url": "https://www.visitcostarica.com/digital-nomads/requirements",
+          "publisher": "Instituto Costarricense de Turismo (ICT) - official Visit Costa Rica site"
+        },
+        {
+          "title": "Nómadas digitales (Dirección General de Migración y Extranjería)",
+          "url": "https://www.migracion.go.cr/nomadas-digitales/",
+          "publisher": "Dirección General de Migración y Extranjería"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "Figure taken from the ICT (government tourism institute) requirements page, which reproduces the legal requirement. The DGME page returned HTTP 403 (Cloudflare) and could not be read directly. Income must be received from abroad 'during the previous year'; for a freelancer paid in stablecoins, income would need to show up in bank statements or be certified by an accountant. A June 2025 regulatory amendment was reported (EY) but no change to the USD 3,000 threshold was found."
+    },
+    {
+      "id": "hr-digital-nomad",
+      "country": "Croatia",
+      "iso2": "HR",
+      "nato": true,
+      "bloc": [
+        "EU",
+        "Schengen"
+      ],
+      "visa": {
+        "name": "Temporary stay of digital nomads",
+        "officialName": "Privremeni boravak digitalnih nomada",
+        "category": "digital_nomad"
+      },
+      "argentinaNotes": "Argentine passport holders are visa-exempt for Schengen short stays. ETIAS is not in operation yet (European Commission, checked 2026-12-10). Visa-exempt nationals can apply online, at a Croatian embassy or consulate, or at the police station for their intended address if legally in Croatia. Per MUP, they may then stay until the decision becomes enforceable. The stay lasts up to 18 months.",
+      "requirement": {
+        "type": "monthly_income",
+        "amount": 3622.5,
+        "currency": "EUR",
+        "period": "month",
+        "basis": "At least 2.5 x the previous year's average monthly net salary (Croatian Bureau of Statistics), per the means-of-subsistence regulation (OG 14/21 and 3/26). MUP currently states 3,622.50 EUR per month, shown as regular income or payslips for the last 6 months. Alternative savings: 43,470.00 EUR for a 12-month stay or 65,205.00 EUR for 18 months. +10% of the average monthly net salary per additional family member.",
+        "seasoningDays": null,
+        "statementMonths": 6,
+        "evidenceAccepted": [
+          "bank statement showing the total amount required for the intended stay",
+          "bank statement showing regular income of the required monthly amount",
+          "payslips for at least six months",
+          "documents must be in Croatian or English and clearly state the currency"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Currently, the amount required on a monthly basis is a minimum of 3.622,50 EUR"
+      },
+      "sources": [
+        {
+          "title": "Temporary stay of digital nomads",
+          "url": "https://mup.gov.hr/aliens-281621/stay-and-work/temporary-stay-of-digital-nomads/286833",
+          "publisher": "Ministarstvo unutarnjih poslova Republike Hrvatske (MUP)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "Indexed to the prior year's average net salary, so it is likely to change in 2027. The six-month payslip rule is treated as statement_months = 6."
+    },
+    {
+      "id": "ec-digital-nomad-rentista",
+      "country": "Ecuador",
+      "iso2": "EC",
+      "nato": false,
+      "bloc": [
+        "LatAm",
+        "Mercosur"
+      ],
+      "visa": {
+        "name": "Temporary residence visa - rentista for remote work (digital nomad visa)",
+        "officialName": "Visa de residencia temporal rentista para trabajo remoto (Visa Nómada)",
+        "category": "digital_nomad"
+      },
+      "argentinaNotes": "Open to all nationalities. Argentines may alternatively use the Mercosur temporary residence visa (ec-mercosur-temporary-residence), which has no income threshold.",
+      "requirement": {
+        "type": "monthly_income",
+        "amount": 1446,
+        "currency": "USD",
+        "period": "month",
+        "basis": "Official rule: foreign-source income of at least 3 Salarios Básicos Unificados (SBU) per month for the 3 months before applying, OR a total of 36 SBU per year, shown with international account statements. Computed with the 2026 SBU of USD 482 (Acuerdo Ministerial MDT-2025-195, Registro Oficial Supl. 187, 18 Dec 2025): 3 x 482 = USD 1,446/month; 36 x 482 = USD 17,352/year. Plus USD 250/month per dependent.",
+        "seasoningDays": null,
+        "statementMonths": 3,
+        "evidenceAccepted": [
+          "International account statements showing the foreign-source income",
+          "Documents proving work/services for a foreign employer, client or company (or ownership of a foreign-registered company)",
+          "Health insurance with coverage in Ecuador (separate requirement)"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Demostrar ingresos de fuente extranjera de al menos tres (3) Salarios Básicos Unificados por mes, de los tres (3) meses previos a la solicitud"
+      },
+      "sources": [
+        {
+          "title": "Concesión de visa de residencia temporal rentista para trabajo remoto (Visa Nómada)",
+          "url": "https://www.gob.ec/mremh/tramites/concesion-visa-residencia-temporal-rentista-trabajo-remoto-visa-nomada",
+          "publisher": "Ministerio de Relaciones Exteriores y Movilidad Humana (gob.ec)"
+        },
+        {
+          "title": "Acuerdo Ministerial No. 0000070 (28 jun 2024) - medios de vida lícitos",
+          "url": "https://www.cancilleria.gob.ec/wp-content/uploads/2024/07/0000070.pdf",
+          "publisher": "Ministerio de Relaciones Exteriores y Movilidad Humana"
+        },
+        {
+          "title": "Informe narrativo Planta Central - Rendición de Cuentas 2025 (SBU USD 482 desde 1 ene 2026)",
+          "url": "https://www.trabajo.gob.ec/wp-content/uploads/2026/03/Informe-narrativo-Planta-Central-Rendicion-de-Cuentas-2025-signed.pdf",
+          "publisher": "Ministerio del Trabajo del Ecuador"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "medium",
+      "unverified": false,
+      "notes": "The 3-SBU rule is official (gob.ec). The USD 482 SBU value was confirmed from the text of Acuerdo MDT-2025-195 as published in Registro Oficial Supl. 187 (read via a university mirror, procuraduria.utpl.edu.ec) and a Ministerio del Trabajo document seen in search results; trabajo.gob.ec itself did not respond from this network. The dollar amounts are computed, not published as such. The '36 SBU per year' alternative is ambiguously worded (could mean annual income or available funds). gob.ec page last updated 2024/12/31."
+    },
+    {
+      "id": "ec-mercosur-temporary-residence",
+      "country": "Ecuador",
+      "iso2": "EC",
+      "nato": false,
+      "bloc": [
+        "LatAm",
+        "Mercosur"
+      ],
+      "visa": {
+        "name": "Mercosur temporary residence visa",
+        "officialName": "Visa de residencia temporal MERCOSUR",
+        "category": "temporary_resident"
+      },
+      "argentinaNotes": "For nationals of States Party to the Mercosur Residence Agreement (Argentina is a party). 2-year temporary residence; apply via e-VISAS. Fee USD 50 application + USD 200 visa. A permanent Mercosur visa can be requested within 90 days before the temporary one expires.",
+      "requirement": {
+        "type": "none",
+        "amount": null,
+        "currency": null,
+        "period": null,
+        "basis": "The gob.ec sheet lists 'acreditar medios de vida lícitos conforme el Acuerdo Ministerial No. 70', but AM 70 art. 20 states that for residence 'por convenio' the means-of-living requirement is subject to the international instrument itself; the Mercosur Residence Agreement (art. 4) requires no proof of funds for temporary residence. No amount is set.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Para esta categoría migratoria se está supeditado a lo determinado en el propio instrumento internacional."
+      },
+      "sources": [
+        {
+          "title": "Concesión de visa de residencia temporal MERCOSUR",
+          "url": "https://www.gob.ec/mremh/tramites/concesion-visa-residencia-temporal-mercosur",
+          "publisher": "Ministerio de Relaciones Exteriores y Movilidad Humana (gob.ec)"
+        },
+        {
+          "title": "Acuerdo Ministerial No. 0000070 (28 jun 2024), art. 20",
+          "url": "https://www.cancilleria.gob.ec/wp-content/uploads/2024/07/0000070.pdf",
+          "publisher": "Ministerio de Relaciones Exteriores y Movilidad Humana"
+        },
+        {
+          "title": "Decreto nº 6.975/2009 - texto del Acuerdo sobre Residencia Mercosur (art. 4)",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/decreto/d6975.htm",
+          "publisher": "Presidência da República do Brasil (treaty text)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "medium",
+      "unverified": false,
+      "notes": "Medium because the gob.ec sheet still names AM 70 as a requirement; reading AM 70 (scanned PDF) shows art. 20 defers to the treaty, so in practice a consular officer may still ask for some evidence of lawful means. If asked, AM 70's general alternatives for other categories use 1 SBU (USD 482 in 2026) of monthly income as the benchmark, but that is NOT stated for Mercosur. Extra record added (not in original brief)."
+    },
+    {
+      "id": "ee-digital-nomad",
+      "country": "Estonia",
+      "iso2": "EE",
+      "nato": true,
+      "bloc": [
+        "EU",
+        "Schengen"
+      ],
+      "visa": {
+        "name": "Digital Nomad Visa",
+        "officialName": "Digitaalse nomaadi viisa (long-stay D visa for teleworking)",
+        "category": "digital_nomad"
+      },
+      "argentinaNotes": "Argentine passport holders are visa-exempt for Schengen short stays. ETIAS is not in operation yet (European Commission, checked 2026-12-10). The D visa is applied for in person at an Estonian representation in the country of residence, or in Estonia at a Police and Border Guard Board service point. Argentina is a non-NATO country, so 'additional application form 1' applies (NATO citizens are exempt).",
+      "requirement": {
+        "type": "monthly_income",
+        "amount": null,
+        "currency": "EUR",
+        "period": "month",
+        "basis": "Official figures conflict. The Ministry of Foreign Affairs D-visa table lists sufficient financial means for 'Teleworking (digital nomad visa)' as 132 EUR per day (3,960 EUR per month). The e-Residency DNV page states an income threshold of 4,500 EUR net per month, while the e-Residency FAQ describes 4,500 EUR as gross. Police and Border Guard Board: proof of legal income for the six months before applying.",
+        "seasoningDays": null,
+        "statementMonths": 6,
+        "evidenceAccepted": [
+          "documents proving legal income during the six months before application (size, regularity and sources)",
+          "employment contract with a foreign-registered employer, or own foreign-registered company, or freelance contracts mainly with foreign clients",
+          "proof the work is location-independent (telework)"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Teleworking (digital nomad visa) | 132 euros per day (3,960 euros per month)"
+      },
+      "sources": [
+        {
+          "title": "Application for a long-stay (D) visa",
+          "url": "https://vm.ee/en/consular-visa-and-travel-information/visa-information/application-long-stay-d-visa",
+          "publisher": "Estonian Ministry of Foreign Affairs (Välisministeerium)"
+        },
+        {
+          "title": "Long-term visa",
+          "url": "https://www.politsei.ee/en/instructions/visa-and-extending-period-of-stay/long-term-visa",
+          "publisher": "Police and Border Guard Board (PPA)"
+        },
+        {
+          "title": "Digital Nomad Visa vs e-Residency",
+          "url": "https://www.e-resident.gov.ee/nomadvisa/",
+          "publisher": "e-Residency (Republic of Estonia)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "low",
+      "unverified": true,
+      "notes": "Amount left null because the official sources conflict: 3,960 EUR/month means figure (vm.ee) versus a 4,500 EUR/month income threshold (e-Residency, which also contradicts itself on net vs gross). The vm.ee general D-visa list also asks for income evidence for the 3 preceding months, while the PPA asks for 6 months for this visa. Ask the Estonian representation which threshold applies."
+    },
+    {
+      "id": "fr-student",
+      "country": "France",
+      "iso2": "FR",
+      "nato": true,
+      "bloc": [
+        "EU",
+        "Schengen"
+      ],
+      "visa": {
+        "name": "Long-stay student visa",
+        "officialName": "Visa de long séjour valant titre de séjour (VLS-TS) « étudiant »",
+        "category": "student"
+      },
+      "argentinaNotes": "Argentine passport holders are visa-exempt for Schengen short stays. ETIAS is not in operation yet (European Commission, checked 2026-12-10). Studies over 3 months need a VLS-TS étudiant.",
+      "requirement": {
+        "type": "savings",
+        "amount": 891.8,
+        "currency": "EUR",
+        "period": "month",
+        "basis": "Resources of at least 891.8 EUR per month (Service-Public, checked 01 Dec 2026). Not required for students who passed an entrance competition at an institution with a state agreement.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [
+          "bank certificate showing a sufficient credit balance",
+          "French government / EU programme scholarship proof",
+          "home-country scholarship certificate stating amount and duration",
+          "last 3 payslips (if working)",
+          "third-party support: ID plus bank proof of scheduled regular transfers"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Vous devez pouvoir justifier de ressources au moins égales à 891,8 € par mois."
+      },
+      "sources": [
+        {
+          "title": "Étudiant étranger en France : visa de long séjour ou titre de séjour (Vérifié le 01 décembre 2026)",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2231",
+          "publisher": "Service-Public.fr – Direction de l'information légale et administrative (Premier ministre)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "medium",
+      "unverified": false,
+      "notes": "There is a discrepancy. A search snippet of a France-Visas notice said applications filed from 1 August 2026 needed at least 877.50 EUR. Service-Public (checked 1 Dec 2026) shows 891.8 EUR/month. France-Visas was down for maintenance on 2026-12-10 and could not be checked. The older 615 EUR/month figure is outdated."
+    },
+    {
+      "id": "fr-visitor",
+      "country": "France",
+      "iso2": "FR",
+      "nato": true,
+      "bloc": [
+        "EU",
+        "Schengen"
+      ],
+      "visa": {
+        "name": "Long-stay visitor visa / residence permit",
+        "officialName": "Visa de long séjour valant titre de séjour (VLS-TS) « visiteur » / carte de séjour temporaire « visiteur »",
+        "category": "visitor"
+      },
+      "argentinaNotes": "Argentine passport holders are visa-exempt for Schengen short stays. ETIAS is not in operation yet (European Commission, checked 2026-12-10). The visitor status forbids any work in France, including as auto-entrepreneur or profession libérale, so it does not suit active freelancing.",
+      "requirement": {
+        "type": "annual_income",
+        "amount": 18023.34,
+        "currency": "EUR",
+        "period": "year",
+        "basis": "Minimum resources for a single person: 18,023.34 EUR net per year (Service-Public, checked 01 Dec 2026). Can be own resources (annuities, pensions, property income) or a family member's. Housing conditions and guarantees from solvent persons are also considered.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [
+          "bank certificates (attestations bancaires)",
+          "guarantees from solvent persons (cautions)",
+          "pension title (retirees)",
+          "financial-support attestation from a guarantor plus guarantor's resources"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Le montant minimal des ressources exigé pour une personne seule est de 18 023,34 € nets annuel."
+      },
+      "sources": [
+        {
+          "title": "Carte de séjour temporaire \"visiteur\" d'un étranger en France (Vérifié le 01 décembre 2026)",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F302",
+          "publisher": "Service-Public.fr – Direction de l'information légale et administrative (Premier ministre)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "medium",
+      "unverified": false,
+      "notes": "This figure appears on the Service-Public page for the visitor residence card. France-Visas, the visa authority, returned a maintenance/503 page on 2026-12-10, so the consulate-stage figure could not be checked directly."
+    },
+    {
+      "id": "de-freelance",
+      "country": "Germany",
+      "iso2": "DE",
+      "nato": true,
+      "bloc": [
+        "EU",
+        "Schengen"
+      ],
+      "visa": {
+        "name": "Residence permit for freelance / self-employment",
+        "officialName": "Aufenthaltserlaubnis zur selbständigen / freiberuflichen Tätigkeit (§ 21 AufenthG, Freiberufler)",
+        "category": "freelance"
+      },
+      "argentinaNotes": "Argentine passport holders are visa-exempt for Schengen short stays. ETIAS is not in operation yet (European Commission, checked 2026-12-10). Long-stay freelancing needs a national visa (German mission in Buenos Aires; its page was not retrieved).",
+      "requirement": {
+        "type": "case_by_case",
+        "amount": null,
+        "currency": "EUR",
+        "period": null,
+        "basis": "No fixed published amount. Applicants must show enough money to cover living and freelancing costs. The general § 21 conditions include funding secured by own capital or a bank loan. Applicants over 45 must also prove adequate retirement provision. The German Embassy Tallinn (Dec 2024) cited 55% of the annual assessment limit, which was 4,152.50 EUR gross per month in 2024; that is a stale figure and no 2026 figure was confirmed.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [
+          "latest bank statements showing enough available funds",
+          "blocked bank account",
+          "fee contracts and/or letters of intent from clients",
+          "profit/loss forecast",
+          "portfolio of previous freelance work"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "means of subsistence - evidence showing you have enough money to cover your living and freelancing costs."
+      },
+      "sources": [
+        {
+          "title": "Self- and freelance employment (merkblatt, December 2024)",
+          "url": "https://tallinn.diplo.de/resource/blob/2219938/836671a349d1085d02abfaa8a31858e7/merkblatt-self-employment-freelancer-data.pdf",
+          "publisher": "Deutsche Botschaft Tallinn (Auswärtiges Amt)"
+        },
+        {
+          "title": "Self-Employment and Freelancers",
+          "url": "https://india.diplo.de/in-en/service/2539362-2539362",
+          "publisher": "German missions in India (Auswärtiges Amt)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "medium",
+      "unverified": false,
+      "notes": "Amount is null because the requirement is assessed case by case, not because a figure is missing. Medium confidence because the sources are German missions other than Buenos Aires, and the Tallinn sheet dates from Dec 2024. The make-it-in-germany.com pages were bot-blocked and could not be read."
+    },
+    {
+      "id": "de-student-blocked-account",
+      "country": "Germany",
+      "iso2": "DE",
+      "nato": true,
+      "bloc": [
+        "EU",
+        "Schengen"
+      ],
+      "visa": {
+        "name": "Student visa – blocked account (Sperrkonto) proof of funds",
+        "officialName": "Visum zu Studienzwecken (§ 16b AufenthG) – Finanzierungsnachweis per Sperrkonto",
+        "category": "student"
+      },
+      "argentinaNotes": "Argentine passport holders are visa-exempt for Schengen short stays (90 days in any 180). ETIAS is not in operation yet (European Commission, checked 2026-12-10). Long-stay study needs a national visa from the German mission with jurisdiction (Buenos Aires). The Buenos Aires mission's own page was not retrieved, so the figure comes from other German missions in Latin America.",
+      "requirement": {
+        "type": "blocked_account",
+        "amount": 11904,
+        "currency": "EUR",
+        "period": "year",
+        "basis": "992 EUR per month x 12 months (regular 12-month validity) = 11,904 EUR (Embassy Bogotá, article dated 10.07.2026, updated May 2026). The amount is based on German BAföG maximum support rates. For shorter stays, deposit 992 EUR x months (e.g. 6 months = 5,952 EUR per the Rome mission). Applicants for a study place or language course: 1,091 EUR/month (Embassy Quito).",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [
+          "official blocked-account opening confirmation from the bank stating total deposit and monthly available amount",
+          "alternatives per Federal Foreign Office: formal obligation letter (Verpflichtungserklärung, §§ 66-68 AufenthG), parents' income/financial documents, annually renewable bank guarantee, scholarship (top up via blocked account if below 992 EUR)"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "cada interesado debe disponer de una suma no inferior a 992 € por mes, lo cual equivale a una suma de 11.904 €"
+      },
+      "sources": [
+        {
+          "title": "Estudios universitarios / Programa de nivelación (Studienkolleg) – 10.07.2026",
+          "url": "https://bogota.diplo.de/co-es/service/visa-einreise/2777516-2777516",
+          "publisher": "Embajada de Alemania en Bogotá (Auswärtiges Amt)"
+        },
+        {
+          "title": "Apertura de una cuenta bancaria bloqueada en Alemania (Sperrkonto)",
+          "url": "https://quito.diplo.de/ec-es/service/visa-einreise/-/2435844",
+          "publisher": "Embajada de Alemania en Quito (Auswärtiges Amt)"
+        },
+        {
+          "title": "Opening and closing a blocked bank account",
+          "url": "https://italien.diplo.de/it-de/service/2696574-2696574",
+          "publisher": "German missions in Italy (Auswärtiges Amt)"
+        },
+        {
+          "title": "Opening and closing a blocked bank account (Sperrkonto)",
+          "url": "https://www.auswaertiges-amt.de/en/visa-service/visabestimmungen-node/sperrkonto-seite",
+          "publisher": "Auswärtiges Amt (Federal Foreign Office)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "The Federal Foreign Office main page does not state the amount. It refers applicants to the competent mission. 992 EUR/month (11,904 EUR/year) is consistent across the Bogotá (2026), Quito and Italy missions. The amount follows BAföG rates and may change. Recheck before 2027 applications."
+    },
+    {
+      "id": "gr-digital-nomad",
+      "country": "Greece",
+      "iso2": "GR",
+      "nato": true,
+      "bloc": [
+        "EU",
+        "Schengen"
+      ],
+      "visa": {
+        "name": "Digital Nomad national visa / residence permit",
+        "officialName": "Εθνική θεώρηση (D) / Άδεια διαμονής ψηφιακών νομάδων",
+        "category": "digital_nomad"
+      },
+      "argentinaNotes": "Argentine passport holders are visa-exempt for Schengen short stays. ETIAS is not in operation yet (European Commission, checked 2026-12-10). Secondary sources say that since February 2026 the in-country application route was removed and applicants must get the national D visa from a consulate first. This could not be verified on an official page.",
+      "requirement": {
+        "type": "monthly_income",
+        "amount": 3500,
+        "currency": "EUR",
+        "period": "month",
+        "basis": "Sufficient resources for the length of stay, or a salary of at least 3,500 EUR per month after taxes as an employee or self-employed person working remotely for employers outside Greece. +20% for an accompanying spouse or cohabitant and +15% per child.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [],
+        "cryptoPosition": "not_mentioned",
+        "quote": "a salary of at least €3,500 per month after taxes as a dependent employee or a self-employed person working remotely"
+      },
+      "sources": [
+        {
+          "title": "Digital Nomad Visa (refers applicants to workfromgreece.gr)",
+          "url": "https://www.mfa.gr/en/services/working-in-greece-as-a-digital-nomad/",
+          "publisher": "Hellenic Republic – Ministry of Foreign Affairs"
+        },
+        {
+          "title": "Work from Greece – Do I need a visa to work as a digital nomad in Greece? (page modified 2026-11-27)",
+          "url": "https://workfromgreece.gr/",
+          "publisher": "Work from Greece (Greek government portal linked from the Ministry of Foreign Affairs)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "medium",
+      "unverified": false,
+      "notes": "The figure comes from workfromgreece.gr, the portal the Ministry of Foreign Affairs' Digital Nomad Visa page sends applicants to. migration.gov.gr and the consular checklist were not retrieved, so the document list (evidence_accepted) is left empty."
+    },
+    {
+      "id": "hu-white-card",
+      "country": "Hungary",
+      "iso2": "HU",
+      "nato": true,
+      "bloc": [
+        "EU",
+        "Schengen"
+      ],
+      "visa": {
+        "name": "White Card residence permit for digital nomads",
+        "officialName": "Fehér Kártya (White Card) tartózkodási engedély",
+        "category": "digital_nomad"
+      },
+      "argentinaNotes": "Argentine passport holders are visa-exempt for Schengen short stays. ETIAS is not in operation yet (European Commission, checked 2026-12-10). The White Card requires remote work for an employer outside Hungary, or a share in a foreign company with verified profits. No gainful activity in Hungary is allowed. Family members cannot get family reunification permits through a White Card holder.",
+      "requirement": {
+        "type": "monthly_income",
+        "amount": 3000,
+        "currency": "EUR",
+        "period": "month",
+        "basis": "Monthly legal income of at least 3,000 EUR net for at least 6 months before entry, kept at that level throughout the stay (OIF factsheet). Permit valid up to 1 year, extendable once for another year.",
+        "seasoningDays": null,
+        "statementMonths": 6,
+        "evidenceAccepted": [],
+        "cryptoPosition": "not_mentioned",
+        "quote": "monthly legal income is equal to or exceeds EUR 3,000 net for at least 6 months prior to entry"
+      },
+      "sources": [
+        {
+          "title": "White Card residency for digital nomads (factsheet)",
+          "url": "https://oif.gov.hu/factsheets/white-card-residency-for-digital-nomads",
+          "publisher": "Országos Idegenrendészeti Főigazgatóság (OIF, National Directorate-General for Aliens Policing)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "medium",
+      "unverified": false,
+      "notes": "The figure and quote come from the official OIF factsheet text as indexed by the search engine. On 2026-12-10 that URL returned HTTP 404 (page not found), so the live page could not be re-read. An older OIF version listed 2,000 EUR. Some secondary sources say the 6 months are counted before the application rather than before entry. The document list was not verified."
+    },
+    {
+      "id": "ie-student",
+      "country": "Ireland",
+      "iso2": "IE",
+      "nato": false,
+      "bloc": [
+        "EU",
+        "Anglosphere"
+      ],
+      "visa": {
+        "name": "Student permission (non-EEA)",
+        "officialName": "Student permission (Stamp 2) for non-EEA nationals - study visa where required",
+        "category": "student"
+      },
+      "argentinaNotes": "Argentina is not a visa-required nationality for Ireland (the Embassy in Buenos Aires says Argentines generally don't need a visa for stays of 90 days or less). As a non-visa-required national, an Argentine student shows proof of finances at the first immigration registration (IRP) after arrival, not in a visa application.",
+      "requirement": {
+        "type": "savings",
+        "amount": 10000,
+        "currency": "EUR",
+        "period": "year",
+        "basis": "Direct access to EUR 10,000 for courses giving a residence of more than 8 months, plus ready access to the same amount for each later year. For 8 months or less: EUR 833 per month or EUR 6,665 in total. Course fees are extra.",
+        "seasoningDays": null,
+        "statementMonths": 6,
+        "evidenceAccepted": [
+          "up-to-date bank statement on headed paper showing 6 months of transactions (name, address, account number and type visible)",
+          "internet printouts only if every page is notarised by the bank, with a bank authenticity letter",
+          "letter from the bank confirming access if a deposit/savings account is used",
+          "sponsor bank statements (6 months) with sponsor details",
+          "government funding details",
+          "EUR 10,000 education bond (degree programmes, approved providers)"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "showing at the time of arrival in the state you had direct access to: €10,000 for courses resulting in residence of greater than 8 months"
+      },
+      "sources": [
+        {
+          "title": "Information on Student Finances",
+          "url": "https://www.irishimmigration.ie/coming-to-study-in-ireland/what-are-my-study-options/a-fee-paying-private-primary-or-secondary-school/information-on-student-finances/",
+          "publisher": "Immigration Service Delivery (Department of Justice)"
+        },
+        {
+          "title": "Reminder on Student Finance requirements from 30 June 2025",
+          "url": "https://www.irishimmigration.ie/reminder-on-student-finance-requirements-from-30-june-2025/",
+          "publisher": "Immigration Service Delivery (Department of Justice)"
+        },
+        {
+          "title": "Required documents (first-time registration)",
+          "url": "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/",
+          "publisher": "Immigration Service Delivery (Department of Justice)"
+        },
+        {
+          "title": "Visas (Embassy of Ireland, Argentina)",
+          "url": "https://www.ireland.ie/en/argentina/buenosaires/services/visas/",
+          "publisher": "Embassy of Ireland, Argentina (Department of Foreign Affairs)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "Amount in force since 30 June 2025 for non-visa-required nationals (raised to match the visa-required amount). ISD says documentary evidence for non-visa-required nationals is 'as listed for visa required nationals' (6-month statement). Credit cards are not accepted, and large or irregular lodgements must be fully explained, which matters for incoming stablecoin off-ramp transfers."
+    },
+    {
+      "id": "ie-working-holiday",
+      "country": "Ireland",
+      "iso2": "IE",
+      "nato": false,
+      "bloc": [
+        "EU",
+        "Anglosphere"
+      ],
+      "visa": {
+        "name": "Working Holiday Authorisation (Argentina)",
+        "officialName": "Working Holiday Authorisation (Ireland-Argentina Working Holiday Programme)",
+        "category": "working_holiday"
+      },
+      "argentinaNotes": "Ireland-Argentina agreement: 200 places per year for Argentine citizens aged 18 to 35 inclusive, for a stay of up to 1 year. 2026 round: from 1 June 2026, 9:00 (Argentina time), the first 200 emails to the VFS address got appointments. Applicants need medical and accident insurance (including hospitalisation and repatriation), no criminal record, no previous participation, and must pay the consular fee. ISD lists Argentina as an eligible WHA country. The holder must register with immigration after arrival.",
+      "requirement": {
+        "type": "savings",
+        "amount": 3000,
+        "currency": "EUR",
+        "period": "total",
+        "basis": "EUR 3,000 if you do not hold a return ticket; EUR 1,500 if you already hold a return ticket to your home country. Covers the initial period of the stay.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [
+          "proof of funds (type not specified)",
+          "return ticket"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "tener un pasaje de vuelta a su país de origen o suficientes fondos para comprarlo (€1.500 con pasaje, €3.000 sin él)"
+      },
+      "sources": [
+        {
+          "title": "Working holiday programme (Embassy of Ireland, Argentina)",
+          "url": "https://www.ireland.ie/en/argentina/buenosaires/services/visas/working-holiday-programme/",
+          "publisher": "Embassy of Ireland, Argentina (Department of Foreign Affairs)"
+        },
+        {
+          "title": "Working holidays in Ireland",
+          "url": "https://www.irishimmigration.ie/coming-to-work-in-ireland/what-are-my-options-for-working-in-ireland/coming-to-work-for-more-than-90-days/working-holidays-in-ireland/",
+          "publisher": "Immigration Service Delivery (Department of Justice)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "medium",
+      "unverified": false,
+      "notes": "The figures are for the 2026 programme (the embassy page is in Spanish). The 2027 round had not been announced on 2026-12-10, so the terms could change; that is why confidence is medium. Immigration officials may ask for proof of funds at the point of entry. An ISD 2026 generic WHA application form found in search lists a different bank-balance figure (EUR 4,000); it was not verified as applying to Argentina, so the Argentina-specific embassy figures are used."
+    },
+    {
+      "id": "it-digital-nomad",
+      "country": "Italy",
+      "iso2": "IT",
+      "nato": true,
+      "bloc": [
+        "EU",
+        "Schengen"
+      ],
+      "visa": {
+        "name": "Digital nomad / remote worker visa",
+        "officialName": "Visto per lavoro – nomadi digitali e lavoratori da remoto (art. 27-quater D.Lgs. 286/1998)",
+        "category": "digital_nomad"
+      },
+      "argentinaNotes": "Argentine passport holders are visa-exempt for Schengen short stays. ETIAS is not in operation yet (European Commission, checked 2026-12-10). The national D visa is filed at the Italian consulate with jurisdiction over your residence. No Buenos Aires consulate page on this visa was found. The visa is only for highly qualified workers (degree, or at least 3 years of professional training or experience) and requires at least 6 months of prior experience in the field.",
+      "requirement": {
+        "type": "annual_income",
+        "amount": null,
+        "currency": "EUR",
+        "period": "year",
+        "basis": "Annual income from lawful sources of at least 3 x the minimum level for exemption from healthcare cost-sharing ('spesa sanitaria'). Official consular pages give different euro figures: New York consulate 24,789 EUR ('at the time of this writing in 2024'); Tbilisi embassy (May 2026 sheet) 25,500 EUR; Tunis embassy (May 2026) and Moscow consulate (July 2026) 'circa 27 mila euro' (about 27,000 EUR).",
+        "seasoningDays": null,
+        "statementMonths": 3,
+        "evidenceAccepted": [
+          "paystubs",
+          "tax return",
+          "three most recent bank statements",
+          "income must come from the work to be performed from Italy; passive income (pensions, rents, stocks) is not counted"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "reddito mino annuo derivante da fonti lecite non inferiore al triplo del livello minimo previsto per l’esenzione dalla partecipazione alla spesa sanitaria"
+      },
+      "sources": [
+        {
+          "title": "Scheda informativa visto lavoro nomadi digitali (2026/05)",
+          "url": "https://ambtunisi.esteri.it/wp-content/uploads/2026/05/scheda_informativa_visto_lavoro_nomadi_digitali.pdf",
+          "publisher": "Ambasciata d'Italia a Tunisi (MAECI)"
+        },
+        {
+          "title": "Nomadi digitali (2026/07)",
+          "url": "https://consmosca.esteri.it/wp-content/uploads/2026/07/Nomadi-digitali.pdf",
+          "publisher": "Consolato Generale d'Italia a Mosca (MAECI)"
+        },
+        {
+          "title": "Nomadi digitali / lavoratori da remoto (2026/05)",
+          "url": "https://ambtbilisi.esteri.it/wp-content/uploads/2026/05/NOMADI-DIGITALI-LAVORATORI-DA-REMOTO_ITA-final.pdf",
+          "publisher": "Ambasciata d'Italia a Tbilisi (MAECI)"
+        },
+        {
+          "title": "Digital Nomad / Remote Worker Visa",
+          "url": "https://consnewyork.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/visas-to-enter-italy/digital-nomad-remote-worker-visa/",
+          "publisher": "Consolato Generale d'Italia a New York (MAECI)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "low",
+      "unverified": true,
+      "notes": "Amount set to null on purpose. The legal rule (3 x the healthcare-exemption level) is consistent across official sources, but the euro figures they publish differ: 24,789 / 25,500 / about 27,000. No single authoritative 2026 figure could be confirmed. If a figure is needed, ask the competent consulate. Other requirements: health insurance valid in Italy, proof of accommodation, clean criminal record, and highly qualified status under art. 27-quater."
+    },
+    {
+      "id": "jp-digital-nomad",
+      "country": "Japan",
+      "iso2": "JP",
+      "nato": false,
+      "bloc": [
+        "Asia"
+      ],
+      "visa": {
+        "name": "Digital Nomad (Designated Activities)",
+        "officialName": "Designated Activities (Digital Nomad) - 特定活動（デジタルノマド）",
+        "category": "digital_nomad"
+      },
+      "argentinaNotes": "NOT AVAILABLE TO ARGENTINES AS MAIN APPLICANT. Applicants must be nationals of countries on the ISA chart that are both covered by visa-exemption arrangements and subject to Japan's tax conventions. Argentina is missing from the 'Designated Activities (for Digital Nomad)' column. It appears only in the 'spouse or child of Digital Nomad' column, which covers family members of an eligible nomad.",
+      "requirement": {
+        "type": "annual_income",
+        "amount": 10000000,
+        "currency": "JPY",
+        "period": "year",
+        "basis": "The applicant's own annual income must be at least JPY 10 million at the time of application. Private medical insurance with at least JPY 10 million cover is also required. Stay is 6 months, no extension, with a 6-month wait before reapplying.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [
+          "tax certificate or income certificate issued in the country where the applicant worked",
+          "documents proving current work status (employment contract, certificate of employment, etc.)"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Annual income of an applicant must be at least 10 million yen at the time of application."
+      },
+      "sources": [
+        {
+          "title": "Status of Residence of 'Designated Activities' (for Digital Nomad / Spouse or child of Digital Nomad)",
+          "url": "https://www.moj.go.jp/isa/applications/status/designatedactivities53_00001.html",
+          "publisher": "Immigration Services Agency of Japan (Ministry of Justice)"
+        },
+        {
+          "title": "Target countries/regions chart (Digital Nomad)",
+          "url": "https://www.moj.go.jp/isa/content/001416932.pdf",
+          "publisher": "Immigration Services Agency of Japan (Ministry of Justice)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "The threshold is reliable. For Argentine passport holders the record should be shown as 'not eligible' rather than as a funds gap. MOFA's visa page (mofa.go.jp) returned HTTP 403 to automated fetches; the ISA page and the eligibility chart PDF it links to were used. The income is checked through tax or income certificates; crypto income is not mentioned."
+    },
+    {
+      "id": "jp-working-holiday",
+      "country": "Japan",
+      "iso2": "JP",
+      "nato": false,
+      "bloc": [
+        "Asia"
+      ],
+      "visa": {
+        "name": "Working Holiday visa (Argentina)",
+        "officialName": "Working Holiday visa (Japan-Argentina Working Holiday Programme)",
+        "category": "working_holiday"
+      },
+      "argentinaNotes": "A Japan-Argentina working holiday programme exists, handled by the Embassy of Japan in Argentina. Search-engine extracts of the embassy page (titled 'Working Holiday Visa 2026 ¡Cupos Completos!') indicate the 2026 quota is full, the age range is 18 to 30 inclusive, and applicants must live in Argentina. None of this could be confirmed by loading the page directly.",
+      "requirement": {
+        "type": "savings",
+        "amount": null,
+        "currency": "USD",
+        "period": "total",
+        "basis": "Not verified. See notes for the unverified figures reported from the embassy page.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [],
+        "cryptoPosition": "not_mentioned",
+        "quote": ""
+      },
+      "sources": [
+        {
+          "title": "Working Holiday Visa 2026 (Embassy of Japan in Argentina) - could not be loaded (HTTP 403)",
+          "url": "https://www.ar.emb-japan.go.jp/itpr_ja/NuevoAvisoWorkingHoliday03112020.html",
+          "publisher": "Embassy of Japan in Argentina"
+        },
+        {
+          "title": "Working Holiday Visa - Preguntas Frecuentes - could not be loaded (HTTP 403)",
+          "url": "https://www.ar.emb-japan.go.jp/itpr_ja/WHpreguntasfrecuentes.html",
+          "publisher": "Embassy of Japan in Argentina"
+        },
+        {
+          "title": "The Working Holiday Programmes in Japan - could not be loaded (HTTP 403)",
+          "url": "https://www.mofa.go.jp/j_info/visit/w_holiday/index.html",
+          "publisher": "Ministry of Foreign Affairs of Japan"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "low",
+      "unverified": true,
+      "notes": "UNVERIFIED. The embassy and MOFA sites returned HTTP 403 to every automated fetch, so no figure could be confirmed against the live page. Search-engine extracts of the embassy page state a required bank balance of USD 4,000 (or ARS equivalent at the Banco Nación official rate), OR USD 3,000 plus a bought one-way ticket, OR USD 2,000 plus bought round-trip tickets. The account must be in the applicant's name (holder or co-holder), with a statement for the last 3 months. The extracts also mention single entry, 3 months to enter and a 1-year stay. Possible quota of 200 places opening the first business day of January and 200 more in July (conflicting extracts). A person must check these on the embassy page before amount is set."
+    },
+    {
+      "id": "mt-nomad-residence",
+      "country": "Malta",
+      "iso2": "MT",
+      "nato": false,
+      "bloc": [
+        "EU",
+        "Schengen"
+      ],
+      "visa": {
+        "name": "Nomad Residence Permit",
+        "officialName": "Nomad Residence Permit",
+        "category": "digital_nomad"
+      },
+      "argentinaNotes": "Argentine passport holders are visa-exempt for Schengen short stays. ETIAS is not in operation yet (European Commission, checked 2026-12-10). Standard visa rules apply on top of eligibility. Freelancers qualify if they serve clients whose permanent establishments are abroad, under contracts. Serving a foreign company's Maltese subsidiary does not qualify.",
+      "requirement": {
+        "type": "annual_income",
+        "amount": 42000,
+        "currency": "EUR",
+        "period": "year",
+        "basis": "Minimum gross yearly income of 42,000 EUR for applications from 1 April 2024. Earlier applicants and their renewals keep 32,400 EUR. The initial permit lasts 1 year and can be renewed up to 3 times. The grant is always discretionary.",
+        "seasoningDays": null,
+        "statementMonths": 3,
+        "evidenceAccepted": [
+          "last three months' official bank statements (PDF downloaded from the bank portal or app; no other format; details unmasked) showing all transactions in the main applicant's name",
+          "income must be credited directly to the main applicant's bank accounts",
+          "employment contract / business ownership / freelance or consulting contracts with foreign clients"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "an applicant must have a minimum gross yearly income of €42,000"
+      },
+      "sources": [
+        {
+          "title": "Nomad eligibility",
+          "url": "https://nomad.residencymalta.gov.mt/nomad-eligibility/",
+          "publisher": "Residency Malta Agency"
+        },
+        {
+          "title": "New FAQs – Nomad Residence Permit (Version 14.2, last updated December 7, 2026)",
+          "url": "https://nomad.residencymalta.gov.mt/new-faqs/",
+          "publisher": "Residency Malta Agency"
+        },
+        {
+          "title": "Nomad Residence Permit Application Checklist",
+          "url": "https://nomad.residencymalta.gov.mt/checklist/",
+          "publisher": "Residency Malta Agency"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "Income must land directly in bank accounts shown on official statements. Stablecoin income would need to be paid out to fiat bank accounts in the applicant's name to appear as credited income. Crypto is not mentioned."
+    },
+    {
+      "id": "mx-temporary-resident-income",
+      "country": "Mexico",
+      "iso2": "MX",
+      "nato": false,
+      "bloc": [
+        "LatAm"
+      ],
+      "visa": {
+        "name": "Temporary resident visa - economic solvency, monthly income route",
+        "officialName": "Visa de residencia temporal (por solvencia económica: empleo o pensión / ingresos)",
+        "category": "temporary_resident"
+      },
+      "argentinaNotes": "Argentines must obtain this visa at a Mexican consulate abroad (e.g. the Embassy consular section in Buenos Aires) before entering, then exchange it for a residence card at INM within 30 days of arrival. Thresholds are set in days of UMA by SRE guidelines, but each consulate publishes its own peso/USD conversion; the Buenos Aires embassy page could not be read (bot protection), so confirm the amount with the consulate where you apply. Mexico is not part of the Mercosur residence agreement.",
+      "requirement": {
+        "type": "monthly_income",
+        "amount": 79770.8,
+        "currency": "MXN",
+        "period": "month",
+        "basis": "Official rule: monthly net (tax-free) income from employment or pension of at least 680 days of UMA during each of the last 6 months. Peso figure MXN 79,770.80/month published by the Consulado de México en Tecún Umán (table for November 2026) = 680 x UMA 2026 (MXN 117.31/day, in force since 1 Feb 2026 per INEGI). Other consulates publish different conversions for the same route (Washington 2026: MXN 83,640/month; Orlando 2026: USD 4,500/month; Houston v.2025.10.27: 680 UMA days, approx. USD 4,342.08).",
+        "seasoningDays": null,
+        "statementMonths": 6,
+        "evidenceAccepted": [
+          "Employer letter on letterhead stating position, net monthly salary and seniority",
+          "Bank statements for the last 6 completed months showing the salary/pension deposits (stamped/certified by the bank)",
+          "Pay slips (some consulates)",
+          "Pension award letter plus statements (pension route)"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Residencia temporal por empleo | 680 días en UMA, durante últimos 6 meses | $ 79,770.80"
+      },
+      "sources": [
+        {
+          "title": "Visas - Consulado de México en Tecún Umán (tabla de montos, noviembre 2026)",
+          "url": "https://consulmex.sre.gob.mx/tecunuman/index.php/es/servicios-consulares/visas",
+          "publisher": "Secretaría de Relaciones Exteriores (SRE) - Consulado de México en Tecún Umán"
+        },
+        {
+          "title": "Residencia temporal (por ahorros o ingresos) - requisitos (actualizado 09.08.2025)",
+          "url": "https://consulmex.sre.gob.mx/tecunuman/images/stories/PDF/RTporIngresos_ahorros09082025.pdf",
+          "publisher": "SRE - Consulado de México en Tecún Umán"
+        },
+        {
+          "title": "Residente Temporal (2026)",
+          "url": "https://consulmex.sre.gob.mx/washington/images/2026/visas/esp/Residente_Temporal.pdf",
+          "publisher": "SRE - Sección Consular, Embajada de México en Washington"
+        },
+        {
+          "title": "Residencia Temporal (2026)",
+          "url": "https://consulmex.sre.gob.mx/orlando/images/pdfs/2026/Residencia_Temporal.pdf",
+          "publisher": "SRE - Consulado General de México en Orlando"
+        },
+        {
+          "title": "Visa Residente Temporal - Por Solvencia Económica (v.2025.10.27)",
+          "url": "https://consulmex.sre.gob.mx/houston/images/Visas/2025/residente-temporal-solvencia-economica-2025.pdf",
+          "publisher": "SRE - Consulado General de México en Houston"
+        },
+        {
+          "title": "Unidad de Medida y Actualización (UMA) 2026 - comunicado de prensa",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf",
+          "publisher": "INEGI"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "medium",
+      "unverified": false,
+      "notes": "Rule (680 UMA days, 6 months) is consistent across Tecún Umán (Nov 2026) and Houston (2025). Peso amount is official but consulate-specific; Washington and Orlando publish higher fixed conversions. Medium because the consulate that serves Argentine applicants (Buenos Aires) could not be verified. Dependents add 220 UMA days/month each (Houston, Orlando). Visa holders may not take Mexican employment under this route ('sin permiso para realizar actividades remuneradas' per Houston)."
+    },
+    {
+      "id": "mx-temporary-resident-savings",
+      "country": "Mexico",
+      "iso2": "MX",
+      "nato": false,
+      "bloc": [
+        "LatAm"
+      ],
+      "visa": {
+        "name": "Temporary resident visa - economic solvency, savings/investments route",
+        "officialName": "Visa de residencia temporal (por solvencia económica: inversiones o cuentas bancarias)",
+        "category": "temporary_resident"
+      },
+      "argentinaNotes": "Same consular process as the income route: apply at a Mexican consulate abroad (Buenos Aires for residents of Argentina), then obtain the residence card at INM within 30 days. The Buenos Aires embassy amount could not be verified (bot protection); amounts differ by consulate.",
+      "requirement": {
+        "type": "savings",
+        "amount": 1344372.6,
+        "currency": "MXN",
+        "period": "total",
+        "basis": "Official rule: investments or bank accounts with a monthly (average/minimum) balance equivalent to 11,460 days of UMA during the last 12 months. Peso figure MXN 1,344,372.60 published by the Consulado de México en Tecún Umán (table for November 2026) = 11,460 x UMA 2026 (MXN 117.31). The balance must be held in every month of the 12-month window, not just at application. Other consulates: Washington 2026 MXN 1,394,000; Orlando 2026 USD 74,500 average monthly balance; Houston v.2025.10.27 states 11,400 UMA days (approx. USD 73,188.95) - inconsistent with the 11,460 used elsewhere.",
+        "seasoningDays": null,
+        "statementMonths": 12,
+        "evidenceAccepted": [
+          "Bank or investment account statements for each of the last 12 completed months, in the applicant's name, signed/stamped by the institution",
+          "Bank letter listing month-end balances for the last 12 months plus statement copies (Houston)",
+          "Electronic statements with digital certificate (Orlando); plain online printouts are not accepted (Washington)"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Residencia temporal por solvencia económica | 11460 días en UMA durante los últimos 12 meses | $ 1,344,372.60"
+      },
+      "sources": [
+        {
+          "title": "Visas - Consulado de México en Tecún Umán (tabla de montos, noviembre 2026)",
+          "url": "https://consulmex.sre.gob.mx/tecunuman/index.php/es/servicios-consulares/visas",
+          "publisher": "SRE - Consulado de México en Tecún Umán"
+        },
+        {
+          "title": "Residencia temporal (por ahorros o ingresos) - requisitos (actualizado 09.08.2025)",
+          "url": "https://consulmex.sre.gob.mx/tecunuman/images/stories/PDF/RTporIngresos_ahorros09082025.pdf",
+          "publisher": "SRE - Consulado de México en Tecún Umán"
+        },
+        {
+          "title": "Residente Temporal (2026)",
+          "url": "https://consulmex.sre.gob.mx/washington/images/2026/visas/esp/Residente_Temporal.pdf",
+          "publisher": "SRE - Sección Consular, Embajada de México en Washington"
+        },
+        {
+          "title": "Residencia Temporal (2026)",
+          "url": "https://consulmex.sre.gob.mx/orlando/images/pdfs/2026/Residencia_Temporal.pdf",
+          "publisher": "SRE - Consulado General de México en Orlando"
+        },
+        {
+          "title": "Unidad de Medida y Actualización (UMA) 2026 - comunicado de prensa",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf",
+          "publisher": "INEGI"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "medium",
+      "unverified": false,
+      "notes": "UMA-days rule (11,460 days / 12 months) from SRE consulate pages; peso amount is the Tecún Umán November 2026 conversion. Expect a different figure at the Buenos Aires consulate. Stablecoin/crypto holdings are not addressed; consulates ask for bank or investment-account statements certified by the institution, so funds would need to sit in a bank/brokerage account for the full 12 months."
+    },
+    {
+      "id": "mx-visitor-visa-exempt",
+      "country": "Mexico",
+      "iso2": "MX",
+      "nato": false,
+      "bloc": [
+        "LatAm"
+      ],
+      "visa": {
+        "name": "Visitor without permission to work (visa-exempt tourist entry)",
+        "officialName": "Visitante sin permiso para realizar actividades remuneradas (ingreso sin visa)",
+        "category": "visitor"
+      },
+      "argentinaNotes": "Argentine passport holders do not need a visa for stays under 180 days without Mexican-source remuneration; they enter with a valid passport and the FMM form. The Embassy of Mexico in Argentina's own checklist lists what to show at the immigration filter, including evidence of sufficient funds (a suggested USD 50/day). Remote work for foreign clients during a tourist stay is not specifically addressed.",
+      "requirement": {
+        "type": "per_day",
+        "amount": 50,
+        "currency": "USD",
+        "period": "day",
+        "basis": "Embassy of Mexico in Argentina (consular section) entry checklist: 'sufficient economic solvency according to the length of the trip', with a SUGGESTED minimum of USD 50 per day (international credit cards, traveller's cheques, etc.). It is guidance for the border inspection, not a fixed statutory threshold; the immigration officer decides.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [
+          "International credit cards",
+          "Traveller's cheques",
+          "Cash / other proof of funds",
+          "Return ticket",
+          "Hotel reservation and itinerary or invitation letter"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Solvencia económica suficiente acorde con la durabilidad del viaje (se sugiere mínimo 50 dólares por día, tarjetas de crédito internacional, cheques de viajero, etc.)"
+      },
+      "sources": [
+        {
+          "title": "Requisitos de ingreso a presentar en el filtro de revisión migratorio - Visitante sin permiso para realizar actividades remuneradas",
+          "url": "https://embamex.sre.gob.mx/argentina/images/pdf/turismo.pdf",
+          "publisher": "SRE - Sección Consular de la Embajada de México en Argentina"
+        },
+        {
+          "title": "Visas - Información General (Embajada de México en Argentina)",
+          "url": "https://embamex.sre.gob.mx/argentina/index.php/la-visa-info-gral",
+          "publisher": "SRE - Embajada de México en Argentina"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "medium",
+      "unverified": false,
+      "notes": "USD 50/day is explicitly a suggestion ('se sugiere'), not a hard rule. The checklist PDF is addressed to nationals of visa-exempt countries and is published by the embassy in Argentina; the embassy's HTML page stating that Argentines need no visa could not be loaded (bot protection), so visa-exempt status was confirmed via search snippets of that page and the PDF context rather than a full read."
+    },
+    {
+      "id": "nl-self-employed",
+      "country": "Netherlands",
+      "iso2": "NL",
+      "nato": true,
+      "bloc": [
+        "EU",
+        "Schengen"
+      ],
+      "visa": {
+        "name": "Residence permit as a self-employed person",
+        "officialName": "Verblijfsvergunning arbeid als zelfstandige (residence permit self-employed person)",
+        "category": "freelance"
+      },
+      "argentinaNotes": "Argentine passport holders are visa-exempt for Schengen short stays. ETIAS is not in operation yet (European Commission, checked 2026-12-10). Argentina is not on the IND list of MVV-exempt nationalities, so a provisional residence permit (MVV) is generally needed for stays over 90 days.",
+      "requirement": {
+        "type": "monthly_income",
+        "amount": 1766.77,
+        "currency": "EUR",
+        "period": "month",
+        "basis": "Required gross profit per month (including holiday allowance) of 1,766.77 EUR, valid 1 July 2026 to 31 December 2026. It must be evident from the business plan. Other conditions: RVO points test (at least 30 points in each of personal experience, business plan and added value to NL, or 45 + 45), Chamber of Commerce (KVK) registration, and for freelancers one or more commissions in the Netherlands.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [
+          "business plan showing expected income",
+          "KVK registration",
+          "required professional permits",
+          "commissions/contracts in the Netherlands (freelancers)"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "This required amount is valid from 1 July 2026 up to and including 31 December 2026. Gross profit per month (with holiday allowance) €1.766,77"
+      },
+      "sources": [
+        {
+          "title": "Required amounts income requirements",
+          "url": "https://ind.nl/en/required-amounts-income-requirements",
+          "publisher": "Immigratie- en Naturalisatiedienst (IND)"
+        },
+        {
+          "title": "Residence permit self-employed person (last update 13 October 2026)",
+          "url": "https://ind.nl/en/residence-permits/work/residence-permit-self-employed-person",
+          "publisher": "Immigratie- en Naturalisatiedienst (IND)"
+        },
+        {
+          "title": "Provisional residence permit (MVV)",
+          "url": "https://ind.nl/en/provisional-residence-permit-mvv",
+          "publisher": "Immigratie- en Naturalisatiedienst (IND)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "The amount is official, but it expires 2026-12-31 and the IND updates it every half year. The figure is projected business profit, not savings. Passing the RVO points test is the main hurdle."
+    },
+    {
+      "id": "nl-student",
+      "country": "Netherlands",
+      "iso2": "NL",
+      "nato": true,
+      "bloc": [
+        "EU",
+        "Schengen"
+      ],
+      "visa": {
+        "name": "Student residence permit (university or higher professional education)",
+        "officialName": "Verblijfsvergunning studie (university / hbo)",
+        "category": "student"
+      },
+      "argentinaNotes": "Argentine passport holders are visa-exempt for Schengen short stays. ETIAS is not in operation yet (European Commission, checked 2026-12-10). An MVV is generally needed because Argentina is not on the IND's MVV-exempt list. The educational institution (a recognised sponsor) files the application.",
+      "requirement": {
+        "type": "savings",
+        "amount": 1130.77,
+        "currency": "EUR",
+        "period": "month",
+        "basis": "IND study amount for higher professional education (hbo) or university: 1,130.77 EUR per month, valid 1 January 2026 to 31 December 2026. Secondary/mbo: 928.58 EUR/month.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Higher professional education (hbo) or university €1.130,77"
+      },
+      "sources": [
+        {
+          "title": "Required amounts income requirements – Study amounts 2026",
+          "url": "https://ind.nl/en/required-amounts-income-requirements",
+          "publisher": "Immigratie- en Naturalisatiedienst (IND)"
+        },
+        {
+          "title": "Student residence permit for university or higher professional education (last update 21 September 2026)",
+          "url": "https://ind.nl/en/residence-permits/study/student-residence-permit-for-university-or-higher-professional-education",
+          "publisher": "Immigratie- en Naturalisatiedienst (IND)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "The 2027 amount is not yet captured. evidence_accepted is left empty because the accepted proof is not detailed on the pages reviewed; the institution handles the application."
+    },
+    {
+      "id": "nz-working-holiday",
+      "country": "New Zealand",
+      "iso2": "NZ",
+      "nato": false,
+      "bloc": [
+        "Anglosphere"
+      ],
+      "visa": {
+        "name": "Argentina Working Holiday Visa",
+        "officialName": "Argentina Working Holiday Visa",
+        "category": "working_holiday"
+      },
+      "argentinaNotes": "For citizens of Argentina only, aged 18 to 35. 1,000 visas available each year. Stay of up to 12 months; cost from NZD 770. Applicants must not have had a NZ working holiday visa before, and need full medical insurance and plans to leave NZ.",
+      "requirement": {
+        "type": "savings",
+        "amount": 4200,
+        "currency": "NZD",
+        "period": "total",
+        "basis": "At least NZD 4,200 for living expenses in New Zealand, plus an outward ticket or enough money to buy one (in addition to the NZD 4,200).",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [
+          "bank statements",
+          "credit card statements",
+          "bank drafts",
+          "traveller's cheques"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "You must have at least NZD $4,200 to cover your living expenses while in New Zealand."
+      },
+      "sources": [
+        {
+          "title": "Argentina Working Holiday Visa",
+          "url": "https://www.immigration.govt.nz/visas/argentina-working-holiday-visa/",
+          "publisher": "Immigration New Zealand"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "Evidence of funds may be requested after you apply and at the border. Credit card statements are listed as acceptable evidence, which is unusual."
+    },
+    {
+      "id": "pa-remote-worker-short-stay",
+      "country": "Panama",
+      "iso2": "PA",
+      "nato": false,
+      "bloc": [
+        "LatAm"
+      ],
+      "visa": {
+        "name": "Short Stay Visa for Remote Workers",
+        "officialName": "Visa de Corta Estancia como Trabajador Remoto",
+        "category": "remote_work"
+      },
+      "argentinaNotes": "Open to foreigners employed by a foreign company or working as self-employed teleworkers whose work has effects abroad. Self-employed applicants must show their own company registered abroad plus a notarised affidavit describing client relationships and payments. Panama is not part of the Mercosur residence agreement.",
+      "requirement": {
+        "type": "annual_income",
+        "amount": 36000,
+        "currency": "PAB",
+        "period": "year",
+        "basis": "Foreign-source income with an annual amount not lower than B/.36,000.00 (or equivalent in foreign currency); the employer letter must state monthly income of at least B/.3,000.00. Decreto Ejecutivo No. 198 de 7 de mayo de 2021. The Balboa (B/.) trades at par with the US dollar. Visa lasts 9 months, extendable once.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [
+          "Bank certification showing income comes from abroad and is linked to the declared work",
+          "Foreign or local bank statement with issuing-bank authentication stamps showing the transfers",
+          "Employer letter stating monthly income (employees)",
+          "Notarised affidavit describing clients, earnings, origin and periodicity of payments (self-employed)"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Reciba ingresos provenientes de fuente extranjera y con un monto anual no menor de treinta y seis mil balboas con 00/100 (B/.36,000.00)"
+      },
+      "sources": [
+        {
+          "title": "Requisitos para solicitar Visa de Corta Estancia como Trabajador Remoto (PM18, uploaded 2026-04)",
+          "url": "https://www.migracion.gob.pa/wp-content/uploads/2026/04/PM18.pdf",
+          "publisher": "Servicio Nacional de Migración de Panamá"
+        },
+        {
+          "title": "Permisos Migratorios (index page, modified 2026-11-18)",
+          "url": "https://www.migracion.gob.pa/home/procesosmigratorios/permisosmigratorios/",
+          "publisher": "Servicio Nacional de Migración de Panamá"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "The older SNM URL (wp-content/uploads/18.REQUISITOS-PARA-SOLICITAR-VISA-DE-CORTA-ESTANCIA-COMO-TRABAJADOR-REMOTO.pdf) now returns 404; the same text is in the current PM18.pdf linked from the Permisos Migratorios page. No statement period is specified. Proof is tied to bank evidence of foreign-source transfers; crypto is not addressed. Fee B/.250 plus B/.50 card."
+    },
+    {
+      "id": "pt-digital-nomad",
+      "country": "Portugal",
+      "iso2": "PT",
+      "nato": true,
+      "bloc": [
+        "EU",
+        "Schengen"
+      ],
+      "visa": {
+        "name": "Residence visa for remote professional activity (digital nomad, D8)",
+        "officialName": "Visto de residência para exercício de atividade profissional prestada de forma remota (nómadas digitais)",
+        "category": "digital_nomad"
+      },
+      "argentinaNotes": "Argentine passport holders are visa-exempt for Schengen short stays. ETIAS is not in operation yet (European Commission, checked 2026-12-10). Argentina is not a CPLP country, so the CPLP document exemptions do not apply. Apply at the Portuguese consular post with jurisdiction over your residence. The MNE notes the post 'may request additional documents, at their discretion.'",
+      "requirement": {
+        "type": "monthly_income",
+        "amount": 3680,
+        "currency": "EUR",
+        "period": "month",
+        "basis": "Average monthly income over the last 3 months of at least 4 x the minimum monthly wage (RMMG). The MNE visa portal gives the 2026 RMMG as 920 EUR (Decreto-Lei 139/2025). Our arithmetic: 4 x 920 = 3,680 EUR/month. Only funds from an employment contract, company (society) contract or service-provision contract count towards means of subsistence.",
+        "seasoningDays": null,
+        "statementMonths": 3,
+        "evidenceAccepted": [
+          "employment contract or employer declaration confirming the labour link (employees)",
+          "company (society) contract, service-provision contract, or document attesting services provided to one or more entities (independent workers)",
+          "proof of average monthly income for the last three months",
+          "document attesting tax residence"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Proof of average monthly income for the last three months with a minimum value equivalent to four monthly minimum guaranty remuneration."
+      },
+      "sources": [
+        {
+          "title": "Residency - Necessary Documentation - National Visas (For the exercise of a professional activity done remotely: digital nomads)",
+          "url": "https://vistos.mne.gov.pt/en/national-visas/necessary-documentation/residency",
+          "publisher": "Ministério dos Negócios Estrangeiros – Portal Vistos"
+        },
+        {
+          "title": "Means of subsistence - Necessary Documentation - National Visas",
+          "url": "https://vistos.mne.gov.pt/en/national-visas/necessary-documentation/means-of-subsistence",
+          "publisher": "Ministério dos Negócios Estrangeiros – Portal Vistos"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "Both inputs (the rule of 4 x RMMG and the 2026 RMMG of 920 EUR) come from the official MNE visa portal. The 3,680 EUR figure is simple multiplication. The means-of-subsistence page describes the RMMG as 'net of any social security deductions', so whether the income test is gross or net is not fully clear. Freelance income in stablecoins would have to be shown as contract-based income with clear proof. Crypto is not mentioned. A separate temporary-stay version of the remote-work visa exists but was not researched."
+    },
+    {
+      "id": "pt-passive-income",
+      "country": "Portugal",
+      "iso2": "PT",
+      "nato": true,
+      "bloc": [
+        "EU",
+        "Schengen"
+      ],
+      "visa": {
+        "name": "Residence visa for retirees / people living from passive income (D7)",
+        "officialName": "Visto de residência para reformados, religiosos ou pessoas que vivam de rendimentos (D7)",
+        "category": "non_lucrative"
+      },
+      "argentinaNotes": "Argentine passport holders are visa-exempt for Schengen short stays. ETIAS is not in operation yet (European Commission, checked 2026-12-10). Not a CPLP country. Income must be passive (from movable or immovable property, intellectual or financial assets), so active freelance income does not fit this category.",
+      "requirement": {
+        "type": "monthly_income",
+        "amount": 920,
+        "currency": "EUR",
+        "period": "month",
+        "basis": "The general means-of-subsistence rule for national visas is based on the 2026 RMMG of 920 EUR: first adult 100%, second and further adults 50%, children and dependants 30%. The D7 documentation list only asks for a 'document certifying revenue from movable and immovable property; intellectual or financial assets' and states no D7-specific amount.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [
+          "document certifying revenue from movable and immovable property, or intellectual or financial assets (passive income)",
+          "document certifying retirement amount (retirees)"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "The criteria to determine means of subsistence is based on the minimum monthly salary - currently in 2026 - amounting to 920€"
+      },
+      "sources": [
+        {
+          "title": "Means of subsistence - Necessary Documentation - National Visas",
+          "url": "https://vistos.mne.gov.pt/en/national-visas/necessary-documentation/means-of-subsistence",
+          "publisher": "Ministério dos Negócios Estrangeiros – Portal Vistos"
+        },
+        {
+          "title": "Residency - Necessary Documentation - National Visas (Fixed residency for retirement purposes, religious purposes or people living from passive income)",
+          "url": "https://vistos.mne.gov.pt/en/national-visas/necessary-documentation/residency",
+          "publisher": "Ministério dos Negócios Estrangeiros – Portal Vistos"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "medium",
+      "unverified": false,
+      "notes": "The 920 EUR/month figure is the official general rule (100% RMMG), but the D7 page itself states no amount. Many consulates reportedly ask for 12 months of RMMG in savings, but no official page found confirms this, so no annual figure is recorded."
+    },
+    {
+      "id": "es-digital-nomad",
+      "country": "Spain",
+      "iso2": "ES",
+      "nato": true,
+      "bloc": [
+        "EU",
+        "Schengen"
+      ],
+      "visa": {
+        "name": "International teleworking (digital nomad) residence visa",
+        "officialName": "Visado de residencia para teletrabajo de carácter internacional (nómadas digitales)",
+        "category": "digital_nomad"
+      },
+      "argentinaNotes": "Argentine passport holders need no visa for stays under 90 days in Spain, but do need a visa for any stay over 90 days, whatever the purpose (Consulado General de España en Buenos Aires FAQ, V.18-02-2026). ETIAS is not in operation yet. The European Commission says no applications are being collected and the start date will be announced months in advance (checked 2026-12-10). Residents of the Buenos Aires consular district apply through the consulate's appointment provider (BLS). The Buenos Aires sheet also requires a work relationship with the foreign company or clients of at least 3 months, and the foreign company must have been active for at least 1 year.",
+      "requirement": {
+        "type": "monthly_income",
+        "amount": 2442,
+        "currency": "EUR",
+        "period": "month",
+        "basis": "200% of the monthly Salario Mínimo Interprofesional (SMI), from work income. SMI 2026 = 1,221 EUR/month (Real Decreto 126/2026, art. 1; SEPE table). The amount is our arithmetic from two official figures (2 x 1,221 = 2,442 EUR/month). No official page found stating 2,442. Family: +75% SMI for the first family member and +25% SMI for each additional member. From 2027-01-01 the SMI becomes 1,286 EUR/month (Real Decreto 1013/2026), so the threshold will change.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [
+          "employment contract with a foreign employer",
+          "firm job offer",
+          "commercial / service contract (for professional or freelance activity)",
+          "bank account statements (must prove ownership, lawfulness and availability of the funds)"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Titulares de los visados y autorizaciones de residencia: cantidad que represente mensualmente el 200% del salario mínimo interprofesional (SMI)."
+      },
+      "sources": [
+        {
+          "title": "Preguntas frecuentes. Autorizaciones de Residencia y Trabajo de Teletrabajadores Internacionales (Q19)",
+          "url": "https://bibliovirtual.inclusion.gob.es/documents/d/unidadgrandesempresas/nomadas-digitales-faqs-espanol",
+          "publisher": "Ministerio de Inclusión, Seguridad Social y Migraciones – Unidad de Grandes Empresas"
+        },
+        {
+          "title": "Real Decreto 126/2026, por el que se fija el salario mínimo interprofesional para 2026 (texto consolidado)",
+          "url": "https://www.boe.es/eli/es/rd/2026/02/18/126/con",
+          "publisher": "Boletín Oficial del Estado"
+        },
+        {
+          "title": "Cuantías anuales (SMI / IPREM)",
+          "url": "https://www.sepe.es/HomeSepe/en/prestaciones-desempleo/Cuantias-anuales.html",
+          "publisher": "Servicio Público de Empleo Estatal (SEPE)"
+        },
+        {
+          "title": "Real Decreto 1013/2026, SMI para 2027",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24189",
+          "publisher": "Boletín Oficial del Estado"
+        },
+        {
+          "title": "Telework visa",
+          "url": "https://exteriores.gob.es/Consulados/nuevayork/en/ServiciosConsulares/Paginas/Consular/Visado-de-teletrabajo.aspx",
+          "publisher": "Consulado General de España en Nueva York (MAEUEC)"
+        },
+        {
+          "title": "Hoja informativa visado de residencia por teletrabajo de carácter internacional (V.12-04-2022)",
+          "url": "https://www.exteriores.gob.es/Consulados/buenosaires/es/Comunicacion/Noticias/PublishingImages/Paginas/Articulos/20230418_NOT010418-610/Hoja%20informativa%20visado%20de%20residencia%20por%20teletrabajo%20de%20car%c3%a1cter%20internacional.pdf",
+          "publisher": "Consulado General de España en Buenos Aires"
+        },
+        {
+          "title": "Preguntas frecuentes visados (V. 18-02-2026)",
+          "url": "https://exteriores.gob.es/DocumentosAuxiliaresSC/Argentina/BUENOS%20AIRES%20%28C%29/FAQ_Visados_18_02_2026.pdf",
+          "publisher": "Consulado General de España en Buenos Aires"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "medium",
+      "unverified": false,
+      "notes": "Medium, not high, because the EUR amount is our own arithmetic. The rule (200% SMI) and the 2026 SMI (1,221 EUR/month) are both official. The Buenos Aires consulate sheet still shows the stale amount 2,160 EUR, which was computed on the old SMI (1,080). It confirms the method (200% x monthly SMI) but not the 2026 figure. Funds must be legal, owned and available, and income must come from work. Stablecoin income would need traceable conversion to fiat and a documented lawful origin, but the official pages say nothing about crypto. Recheck the amount after 2027-01-01."
+    },
+    {
+      "id": "es-non-lucrative",
+      "country": "Spain",
+      "iso2": "ES",
+      "nato": true,
+      "bloc": [
+        "EU",
+        "Schengen"
+      ],
+      "visa": {
+        "name": "Non-lucrative (non-working) residence visa",
+        "officialName": "Visado de residencia no lucrativa / Autorización inicial de residencia temporal no lucrativa",
+        "category": "non_lucrative"
+      },
+      "argentinaNotes": "No visa is needed for stays under 90 days, but one is required for any stay over 90 days (Buenos Aires consulate FAQ, V.18-02-2026). ETIAS is not in operation yet (European Commission, checked 2026-12-10). This permit allows no work or professional activity of any kind, so remote freelancing is not allowed under it. The Oslo embassy page says: 'This visa does not constitute a work permit.'",
+      "requirement": {
+        "type": "savings",
+        "amount": 28800,
+        "currency": "EUR",
+        "period": "year",
+        "basis": "400% of IPREM per month for the applicant, for the initial 1-year authorization. IPREM 2026 = 600 EUR/month (SEPE; IPREM still set by the extended Ley 31/2022 budget law). Our arithmetic: 4 x 600 = 2,400 EUR/month, x 12 = 28,800 EUR for the first year. Each dependent family member adds 100% IPREM (600 EUR/month). Can be shown as available funds or as a regular source of income.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [
+          "any means of proof",
+          "property titles",
+          "certified cheques",
+          "credit cards with a bank certificate stating the available credit",
+          "bank documents showing funds or regular income"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Para su sostenimiento, mensualmente, el 400 % del IPREM."
+      },
+      "sources": [
+        {
+          "title": "Hoja 6 - Autorización inicial de residencia temporal no lucrativa (última actualización: mayo de 2025)",
+          "url": "https://www.inclusion.gob.es/web/migraciones/w/autorizacion-inicial-de-residencia-temporal-no-lucrativa",
+          "publisher": "Ministerio de Inclusión, Seguridad Social y Migraciones"
+        },
+        {
+          "title": "Non-working residence visa",
+          "url": "https://www.exteriores.gob.es/Embajadas/oslo/en/ServiciosConsulares/Paginas/Consular/Visado-de-residencia-no-lucrativa.aspx",
+          "publisher": "Embajada de España en Oslo (MAEUEC)"
+        },
+        {
+          "title": "Cuantías anuales (SMI / IPREM)",
+          "url": "https://www.sepe.es/HomeSepe/en/prestaciones-desempleo/Cuantias-anuales.html",
+          "publisher": "Servicio Público de Empleo Estatal (SEPE)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "medium",
+      "unverified": false,
+      "notes": "Rule (400% IPREM monthly) and IPREM 2026 (600 EUR/month) are official. The 2,400/month and 28,800/year amounts are our arithmetic. Consulates may ask for funds covering the full requested period, so check with the Buenos Aires consulate. The Buenos Aires consulate's own sheet for this visa was not found. Not suitable for someone who keeps freelancing."
+    },
+    {
+      "id": "es-schengen-visitor",
+      "country": "Spain",
+      "iso2": "ES",
+      "nato": true,
+      "bloc": [
+        "EU",
+        "Schengen"
+      ],
+      "visa": {
+        "name": "Schengen short stay (visa-exempt visitor) – means of subsistence",
+        "officialName": "Estancia de corta duración (exención de visado) – medios económicos, Orden PRE/1282/2007",
+        "category": "visitor"
+      },
+      "argentinaNotes": "Argentine passport holders are visa-exempt for stays under 90 days (Buenos Aires consulate FAQ, V.18-02-2026; Schengen rule of 90 days in any 180). ETIAS is not in operation yet. The EU will announce its start date several months before launch (European Commission, checked 2026-12-10). The EU Entry/Exit System (EES) records entries and exits. For visa-exempt travellers it also takes four fingerprints and a facial image (Buenos Aires consulate FAQ). Border guards may ask for the means of subsistence shown here.",
+      "requirement": {
+        "type": "per_day",
+        "amount": 122.1,
+        "currency": "EUR",
+        "period": "day",
+        "basis": "10% of the gross SMI per person per day, multiplied by days of stay and by the number of people travelling at the applicant's expense. The minimum is 1,098.90 EUR per person (90% of gross SMI), whatever the length of stay. Figures notified by Spain and published in the EU Official Journal C/2026/2444 (27.4.2026), based on the 2026 SMI.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [
+          "cash",
+          "certified cheques",
+          "traveller's cheques",
+          "payment letters",
+          "credit cards accompanied by a bank account statement or an up-to-date bank book",
+          "NOT accepted: letters from banks or internet bank statements"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "deberá alcanzar una cantidad que represente en euros el 10 % del salario mínimo interprofesional bruto (122,10 EUR)"
+      },
+      "sources": [
+        {
+          "title": "Actualización de los importes de referencia para el cruce de las fronteras exteriores (C/2026/2444) – España",
+          "url": "https://www.boe.es/doue/2026/2444/Z00001-00002.pdf",
+          "publisher": "Diario Oficial de la Unión Europea (via BOE)"
+        },
+        {
+          "title": "European Travel Information and Authorisation System (ETIAS)",
+          "url": "https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/european-travel-information-authorisation-system_en",
+          "publisher": "European Commission – Migration and Home Affairs"
+        },
+        {
+          "title": "Preguntas frecuentes visados (V. 18-02-2026)",
+          "url": "https://exteriores.gob.es/DocumentosAuxiliaresSC/Argentina/BUENOS%20AIRES%20%28C%29/FAQ_Visados_18_02_2026.pdf",
+          "publisher": "Consulado General de España en Buenos Aires"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "Minimum total per person: 1,098.90 EUR. The figures are tied to the 2026 SMI. The SMI rises to 1,286 EUR/month on 2027-01-01 (RD 1013/2026), and a new EU Official Journal notice is expected but not yet published. Visa-exempt status does not by itself authorise work in Spain."
+    },
+    {
+      "id": "es-student",
+      "country": "Spain",
+      "iso2": "ES",
+      "nato": true,
+      "bloc": [
+        "EU",
+        "Schengen"
+      ],
+      "visa": {
+        "name": "Long-stay student authorization / student visa",
+        "officialName": "Autorización de estancia de larga duración para la realización de estudios superiores (visado de estudios)",
+        "category": "student"
+      },
+      "argentinaNotes": "A national visa is required for any stay over 90 days (Buenos Aires consulate FAQ, V.18-02-2026). ETIAS is not in operation yet (European Commission, checked 2026-12-10).",
+      "requirement": {
+        "type": "savings",
+        "amount": 600,
+        "currency": "EUR",
+        "period": "month",
+        "basis": "100% of IPREM per month of stay. IPREM 2026 = 600 EUR/month (SEPE). Not required if accommodation is proven to be prepaid for the whole stay. Family: 75% IPREM for the first family member and 50% IPREM for each additional member. Total = 600 EUR x months of stay.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [
+          "any means of proof",
+          "own funds",
+          "funds from family members",
+          "grants, aid and scholarships"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Para su sostenimiento, mensualmente, el 100 % del IPREM, salvo que se acredite debidamente tener abonado de antemano el alojamiento"
+      },
+      "sources": [
+        {
+          "title": "Hoja 1 - Autorización de estancia de larga duración para la realización de estudios superiores... (última actualización: noviembre de 2025)",
+          "url": "https://www.inclusion.gob.es/web/migraciones/w/estancia-por-estudios",
+          "publisher": "Ministerio de Inclusión, Seguridad Social y Migraciones"
+        },
+        {
+          "title": "Cuantías anuales (SMI / IPREM)",
+          "url": "https://www.sepe.es/HomeSepe/en/prestaciones-desempleo/Cuantias-anuales.html",
+          "publisher": "Servicio Público de Empleo Estatal (SEPE)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "The 600 EUR/month amount is simply 100% of the official 2026 IPREM. No change to the IPREM for 2027 was found as of 2026-12-10."
+    },
+    {
+      "id": "ch-student",
+      "country": "Switzerland",
+      "iso2": "CH",
+      "nato": false,
+      "bloc": [
+        "Schengen"
+      ],
+      "visa": {
+        "name": "Student residence permit (non-EU/EFTA)",
+        "officialName": "Residence permit for education/training (student permit) - Aufenthaltsbewilligung zur Aus- und Weiterbildung / permis de séjour pour études",
+        "category": "student"
+      },
+      "argentinaNotes": "Switzerland (Schengen, non-EU) has no Argentina-specific student rule. SEM says a category D (national) visa is required for stays of more than 90 days for education. Whether Argentine nationals are exempt from the D visa was not verified. Cantonal migration offices set and check the financial means.",
+      "requirement": {
+        "type": "case_by_case",
+        "amount": null,
+        "currency": "CHF",
+        "period": "year",
+        "basis": "No single federal figure. Each canton sets its own amount. Canton of Zurich: CHF 21,000 for 12 months, confirmed by a bank licensed in Switzerland. Canton of Geneva: CHF 20,000 per year (or CHF 2,500 per month of income or sponsor coverage).",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [
+          "confirmation from a bank licensed in Switzerland (Zurich)",
+          "statement of account in your name at a recognised Swiss bank (Geneva)",
+          "certificate of financial support from a guarantor (Geneva Form O) with the guarantor's bank or salary evidence",
+          "guarantee from a solvent person resident in Switzerland"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Als ausreichende finanzielle Mittel für den Lebensunterhalt gelten Fr. 21’000 für zwölf Monate."
+      },
+      "sources": [
+        {
+          "title": "Aufenthalt ohne Erwerbstätigkeit für Drittstaatsangehörige (Aus- und Weiterbildung)",
+          "url": "https://www.zh.ch/de/migration-integration/aufenthalt/aufenthalt-ohne-erwerbstaetigkeit-fuer-drittstaatsangehoerige.html",
+          "publisher": "Kanton Zürich - Migrationsamt"
+        },
+        {
+          "title": "Student permit for nationals of a non-EU country",
+          "url": "https://www.ge.ch/en/ask-student-permit/student-permit-nationals-non-eu-country",
+          "publisher": "République et canton de Genève - OCPM"
+        },
+        {
+          "title": "Ask for a student permit (printable guide incl. FAQ on financial means)",
+          "url": "https://www.ge.ch/en/taxonomy/term/4141/impression",
+          "publisher": "République et canton de Genève - OCPM"
+        },
+        {
+          "title": "FAQ - Entry",
+          "url": "https://www.sem.admin.ch/en/faq-entry",
+          "publisher": "State Secretariat for Migration (SEM)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "medium",
+      "unverified": false,
+      "notes": "There is no national amount, so amount is null and the product should look up the canton. Verified cantonal figures: Zurich CHF 21,000 per 12 months; Geneva CHF 20,000 per year or CHF 2,500 per month (Geneva student page last updated 2 December 2026). Geneva only accepts a guarantor living outside Switzerland if they are a first-degree relative. SEM's entry FAQ figures (CHF 100/day for self-funded visitors; CHF 30/day for students with a valid student permit) are Schengen entry checks, not the permit requirement. Both cantons require the funds at a Swiss or recognised Swiss bank, so foreign or crypto holdings would likely have to be moved in first."
+    },
+    {
+      "id": "ae-remote-work",
+      "country": "United Arab Emirates",
+      "iso2": "AE",
+      "nato": false,
+      "bloc": [
+        "Middle East"
+      ],
+      "visa": {
+        "name": "Remote work (virtual work) visa",
+        "officialName": "Virtual work residence permit (Virtual work visa / remote work visa)",
+        "category": "remote_work"
+      },
+      "argentinaNotes": "No nationality restriction appears on the u.ae, ICP or GDRFA pages for the virtual work permit. ICP: the passport must be valid for at least 6 months, and the applicant does not need to be inside the UAE for the visa to be issued. Argentina's short-visit entry status (visa on arrival) was NOT verified: u.ae points to a dynamic Visit Dubai checker that could not be read.",
+      "requirement": {
+        "type": "monthly_income",
+        "amount": 3500,
+        "currency": "USD",
+        "period": "month",
+        "basis": "Proof of at least USD 3,500 per month (or the equivalent in another currency) from remote work for an organisation outside the UAE. The permit is valid 1 year and renewable (GDRFA).",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [
+          "salary certificate (USD 3,500 or equivalent)",
+          "proof of remote work outside the UAE",
+          "copy of health insurance",
+          "medical fitness test result"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "The applicant must provide documentation proving that they make at least $3,500 (US) per month or the equivalent amount in other currencies."
+      },
+      "sources": [
+        {
+          "title": "Residence visa for working outside the UAE (Virtual work visa)",
+          "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/Residence-visa/residence-visa-for-working-outside-the-uae",
+          "publisher": "The Official Platform of the UAE Government (u.ae)"
+        },
+        {
+          "title": "Issuance of the virtual work residence permit",
+          "url": "https://www.gdrfad.gov.ae/en/services/f52024e3-b812-11ed-5210-4cd98f768936",
+          "publisher": "General Directorate of Residency and Foreigners Affairs - Dubai (GDRFA)"
+        },
+        {
+          "title": "Issuance of Visa Virtual Work Residence (Virtual Work Employee)",
+          "url": "https://icp.gov.ae/en/services-details/?serviceid=68e73fd45ae59b00117389f4",
+          "publisher": "Federal Authority for Identity, Citizenship, Customs and Port Security (ICP)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "u.ae page updated 07 Aug 2026; GDRFA and ICP give the same USD 3,500/month figure. ICP fees: AED 100 application + AED 100 issuance + AED 100 smart services. All three pages ask for a 'salary certificate' and proof of work for a foreign organisation; how a self-employed freelancer (e.g., paid in stablecoins) proves this is not specified. No bank-statement period is stated."
+    },
+    {
+      "id": "gb-student",
+      "country": "United Kingdom",
+      "iso2": "GB",
+      "nato": true,
+      "bloc": [
+        "Anglosphere"
+      ],
+      "visa": {
+        "name": "Student visa",
+        "officialName": "Student visa (Student route)",
+        "category": "student"
+      },
+      "argentinaNotes": "Argentina is NOT on the 'differential evidence requirement' list, so Argentine applicants must prove the maintenance funds. Argentina is on the UK ETA list for visits, but study courses on the Student route need a Student visa.",
+      "requirement": {
+        "type": "savings",
+        "amount": 1203,
+        "currency": "GBP",
+        "period": "month",
+        "basis": "GBP 1,203 per month for up to 9 months for courses outside London (max GBP 10,827). For London (City of London + 32 boroughs): GBP 1,570 per month (max GBP 14,130). Outstanding course fees on the CAS come on top. Part months round up.",
+        "seasoningDays": 28,
+        "statementMonths": null,
+        "evidenceAccepted": [
+          "bank statements (paper or electronic downloads)",
+          "building society passbooks",
+          "certificates of deposit",
+          "letters from your bank or building society",
+          "student loan letter (government / government-sponsored / regulated scheme)",
+          "official financial sponsorship (on CAS or sponsor letter)",
+          "parent's money with a parental consent letter",
+          "partner's money (if partner is in the UK or applying at the same time)"
+        ],
+        "cryptoPosition": "excluded",
+        "quote": "£1,570 per month (for up to 9 months) for courses in London; £1,203 per month (for up to 9 months) for courses outside London"
+      },
+      "sources": [
+        {
+          "title": "Student visa: Money you need",
+          "url": "https://www.gov.uk/student-visa/money",
+          "publisher": "UK Visas and Immigration (GOV.UK)"
+        },
+        {
+          "title": "Immigration Rules Appendix Student (ST 12.3)",
+          "url": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-student",
+          "publisher": "Home Office (GOV.UK)"
+        },
+        {
+          "title": "Immigration Rules Appendix Finance",
+          "url": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-finance",
+          "publisher": "Home Office (GOV.UK)"
+        },
+        {
+          "title": "Financial evidence for Student and Child Student visa applicants",
+          "url": "https://www.gov.uk/guidance/financial-evidence-for-student-and-child-student-route-applicants",
+          "publisher": "UK Visas and Immigration (GOV.UK)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "28-day rule: the funds must be held for at least 28 consecutive days, and the end of that period must fall within 31 days of the application date (Appendix Finance FIN 7.1: the most recent evidence must be dated within 31 days before applying). Foreign-currency funds are converted at the OANDA spot rate on the application date. UKVI guidance explicitly excludes cryptocurrency, overdrafts, stocks and shares, pensions, unregulated banks and banks without electronic records. VERSION CONFLICT: the UKVI 'Financial evidence' guidance (last updated 31 Dec 2025) still shows GBP 1,529 London / GBP 1,171 outside London. This record uses the current Immigration Rules (Appendix Student ST 12.3, published 2026-11-30), which match the gov.uk/student-visa/money page: GBP 1,570 / GBP 1,203."
+    },
+    {
+      "id": "gb-visitor",
+      "country": "United Kingdom",
+      "iso2": "GB",
+      "nato": true,
+      "bloc": [
+        "Anglosphere"
+      ],
+      "visa": {
+        "name": "Standard Visitor / ETA",
+        "officialName": "Standard Visitor (visit with an electronic travel authorisation - ETA)",
+        "category": "visitor"
+      },
+      "argentinaNotes": "Argentina is on the GOV.UK list of nationalities that can apply for an ETA now (page last updated 9 April 2026) and is not on the visa national list. Argentines therefore need an ETA (GBP 20), not a visa, for visits of up to 6 months, and must still meet the Standard Visitor requirements at the border.",
+      "requirement": {
+        "type": "case_by_case",
+        "amount": null,
+        "currency": "GBP",
+        "period": null,
+        "basis": "No fixed amount. The visitor must be able to support themselves and any dependants during the trip and pay for the return or onward journey (own funds or third-party funding).",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [],
+        "cryptoPosition": "not_mentioned",
+        "quote": "you're able to support yourself and your dependants during your trip (or have funding from someone else to support you)"
+      },
+      "sources": [
+        {
+          "title": "Visit the UK as a Standard Visitor",
+          "url": "https://www.gov.uk/standard-visitor",
+          "publisher": "UK Visas and Immigration (GOV.UK)"
+        },
+        {
+          "title": "Get an electronic travel authorisation (ETA) to visit the UK",
+          "url": "https://www.gov.uk/eta",
+          "publisher": "UK Visas and Immigration (GOV.UK)"
+        },
+        {
+          "title": "Check if you can get an electronic travel authorisation (ETA)",
+          "url": "https://www.gov.uk/guidance/check-when-you-can-get-an-electronic-travel-authorisation-eta",
+          "publisher": "UK Visas and Immigration (GOV.UK)"
+        },
+        {
+          "title": "Immigration Rules Appendix Visitor: Visa national list",
+          "url": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-visitor-visa-national-list",
+          "publisher": "Home Office (GOV.UK)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "There is no fixed amount by design. ETA cost (GBP 20) and the up-to-6-month visit length come from gov.uk/eta. Border officers may ask questions about eligibility and funds."
+    },
+    {
+      "id": "us-b2",
+      "country": "United States",
+      "iso2": "US",
+      "nato": true,
+      "bloc": [
+        "Anglosphere"
+      ],
+      "visa": {
+        "name": "Visitor visa (B-2, tourism)",
+        "officialName": "B-2 temporary visitor for pleasure (B-1/B-2 visitor visa)",
+        "category": "visitor"
+      },
+      "argentinaNotes": "Argentina is not a current Visa Waiver Program country (DHS lists it as a former VWP country, terminated Feb. 21, 2002), so Argentines cannot use ESTA and must obtain a B-1/B-2 visa. Remote work for foreign clients is not a listed B-2 purpose; this record covers tourism visits only.",
+      "requirement": {
+        "type": "case_by_case",
+        "amount": null,
+        "currency": "USD",
+        "period": null,
+        "basis": "No published minimum. The consular officer must be satisfied that adequate financial arrangements exist for the visit and departure.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Adequate financial arrangements have been made to enable the alien to carry out the purpose of the visit to and departure from the United States."
+      },
+      "sources": [
+        {
+          "title": "22 CFR 41.31 - Temporary visitors for business or pleasure",
+          "url": "https://www.ecfr.gov/current/title-22/section-41.31",
+          "publisher": "eCFR (Office of the Federal Register, U.S. National Archives)"
+        },
+        {
+          "title": "U.S. Visa Waiver Program",
+          "url": "https://www.dhs.gov/visa-waiver-program",
+          "publisher": "U.S. Department of Homeland Security"
+        },
+        {
+          "title": "Visas - U.S. Embassy in Argentina",
+          "url": "https://ar.usembassy.gov/visas/",
+          "publisher": "U.S. Embassy in Argentina"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "There is no fixed amount by design, so amount is null. The travel.state.gov visitor page returned HTTP 403 to automated fetches, so the rule is cited from the regulation (22 CFR 41.31(a)(3)). The officer may also require a bond under 41.31(a)(1) if departure is not assured."
+    },
+    {
+      "id": "us-f1",
+      "country": "United States",
+      "iso2": "US",
+      "nato": true,
+      "bloc": [
+        "Anglosphere"
+      ],
+      "visa": {
+        "name": "Student visa (F-1)",
+        "officialName": "F-1 nonimmigrant student visa (academic student, INA 101(a)(15)(F)(i))",
+        "category": "student"
+      },
+      "argentinaNotes": "Argentina is NOT in the Visa Waiver Program: DHS lists it under 'Former Program Countries' (VWP travel began July 8, 1996; terminated Feb. 21, 2002), so ESTA is not available. DHS page last updated 10/28/2026. Argentines need an F-1 visa from the U.S. Embassy in Buenos Aires (the VWP never covers study anyway).",
+      "requirement": {
+        "type": "case_by_case",
+        "amount": null,
+        "currency": "USD",
+        "period": "year",
+        "basis": "No fixed federal amount. The student must document funds equal to the amount the school states on Form I-20 (tuition, fees and living expenses, which the school sets), covering one year or the program length if shorter.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [
+          "family bank statements",
+          "documentation from a sponsor",
+          "financial aid letters",
+          "scholarship letters",
+          "letter from an employer showing annual salary"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "The student has documentary evidence of financial support in the amount indicated on the Form I-20 or successor form"
+      },
+      "sources": [
+        {
+          "title": "8 CFR 214.2(f)(1)(i)(B) - Admission of F-1 student",
+          "url": "https://www.ecfr.gov/current/title-8/section-214.2",
+          "publisher": "eCFR (Office of the Federal Register, U.S. National Archives)"
+        },
+        {
+          "title": "22 CFR 41.61(b)(1)(ii) - Students: sufficient funds",
+          "url": "https://www.ecfr.gov/current/title-22/section-41.61",
+          "publisher": "eCFR (Office of the Federal Register, U.S. National Archives)"
+        },
+        {
+          "title": "Financial Ability (Study in the States)",
+          "url": "https://studyinthestates.dhs.gov/students/prepare/financial-ability",
+          "publisher": "U.S. Department of Homeland Security - SEVP"
+        },
+        {
+          "title": "Reminder: Proof of Financial Support Needed to Issue Form I-20",
+          "url": "https://studyinthestates.dhs.gov/2016/12/reminder-proof-financial-support-needed-issue-form-i-20",
+          "publisher": "U.S. Department of Homeland Security - SEVP"
+        },
+        {
+          "title": "U.S. Visa Waiver Program",
+          "url": "https://www.dhs.gov/visa-waiver-program",
+          "publisher": "U.S. Department of Homeland Security"
+        },
+        {
+          "title": "Visas - U.S. Embassy in Argentina",
+          "url": "https://ar.usembassy.gov/visas/",
+          "publisher": "U.S. Embassy in Argentina"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "The rule is high confidence; the amount is school-specific (read it from your Form I-20), so amount is null. DHS SEVP guidance says the funds should cover up to one year or the program length, whichever is shorter. travel.state.gov returned HTTP 403 to automated fetches, so the State Department rule is cited from 22 CFR 41.61 instead. Regulation text checked in the current eCFR (2026)."
+    },
+    {
+      "id": "uy-digital-nomad-provisional",
+      "country": "Uruguay",
+      "iso2": "UY",
+      "nato": false,
+      "bloc": [
+        "LatAm",
+        "Mercosur"
+      ],
+      "visa": {
+        "name": "Provisional identity sheet for digital nomads",
+        "officialName": "Hoja de identidad provisoria - nómada digital",
+        "category": "digital_nomad"
+      },
+      "argentinaNotes": "Usable by Argentines after entering Uruguay; but most Argentines would prefer the Mercosur residence routes (uy-mercosur-residence), which also allow staying long term.",
+      "requirement": {
+        "type": "none",
+        "amount": null,
+        "currency": null,
+        "period": null,
+        "basis": "The official requirements for the first-time 'Hoja de identidad provisoria nómada digital' are only an identity document and a sworn declaration (declaración jurada); renewal adds Uruguayan ID, sworn declaration, criminal record certificate and vaccination certificate. No income or savings threshold is published.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Hoja de identidad provisoria nómada digital: Documento de Identidad: Del gestionante, con el cual el gestionante ingresó o ingresará al país."
+      },
+      "sources": [
+        {
+          "title": "Hoja de identidad provisoria (última actualización 12/03/2026)",
+          "url": "https://www.gub.uy/tramites/hoja-identidad-provisoria",
+          "publisher": "Ministerio del Interior - Dirección Nacional de Migración (gub.uy)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "medium",
+      "unverified": false,
+      "notes": "The sworn-declaration form (PDF linked on the page) was not reviewed; it could ask the applicant to declare their remote activity/means, but no amount appears on the official page. Validity of the nomad permit (reported as 180 days renewable, per secondary sources) was not confirmed on an official page. Fee 55.71 UI; cannot be paid from abroad."
+    },
+    {
+      "id": "uy-mercosur-residence",
+      "country": "Uruguay",
+      "iso2": "UY",
+      "nato": false,
+      "bloc": [
+        "LatAm",
+        "Mercosur"
+      ],
+      "visa": {
+        "name": "Mercosur permanent residence (and Mercosur temporary residence)",
+        "officialName": "Residencia Legal Permanente Mercosur (también Residencia Temporaria Mercosur)",
+        "category": "temporary_resident"
+      },
+      "argentinaNotes": "Argentina is expressly listed. Argentines can apply directly for PERMANENT residence ('Permanente Mercosur') or for a 2-year temporary Mercosur residence renewable once. Requirements are identity document, photo, national-level criminal record certificate(s) for countries of residence in the last 5 years and a Uruguayan vaccination certificate; no proof of income or savings is listed. Fee 557.30 UI.",
+      "requirement": {
+        "type": "none",
+        "amount": null,
+        "currency": null,
+        "period": null,
+        "basis": "The official requirements list for 'Permanente Mercosur' (Ministerio del Interior - DNM) contains no means-of-living or income requirement. The page states public entities may not demand requirements beyond those listed (Decreto 353/23).",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Permanente Mercosur Dirigida a personas extranjeras de nacionalidad de los países parte y asociados del Mercosur."
+      },
+      "sources": [
+        {
+          "title": "Residencia Legal - Permanente Mercosur (última actualización 20/10/2026)",
+          "url": "https://www.gub.uy/tramites/residencia-legal-definitiva-mercosur",
+          "publisher": "Ministerio del Interior - Dirección Nacional de Migración (gub.uy)"
+        },
+        {
+          "title": "Residencia Legal - Temporaria Mercosur",
+          "url": "https://www.gub.uy/tramites/residencia-legal-temporaria-mercosur",
+          "publisher": "Ministerio del Interior - Dirección Nacional de Migración (gub.uy)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "category set to temporary_resident because the schema has no permanent-residence value; the permanent Mercosur route is the stronger option for Argentines. 'Temporaria Mercosur': up to 2 years, renewable once, request renewal within 90 days before expiry."
+    },
+    {
+      "id": "de-opportunity-card",
+      "country": "Germany",
+      "iso2": "DE",
+      "nato": true,
+      "bloc": [
+        "EU",
+        "Schengen"
+      ],
+      "visa": {
+        "name": "Opportunity Card (job search)",
+        "officialName": "Chancenkarte",
+        "category": "job_search"
+      },
+      "argentinaNotes": "Argentine passport holders are visa-exempt for Schengen short stays; a long stay needs this national visa. No Argentina-specific rule was found. The card lasts up to one year and allows part-time work of up to 20 hours a week while looking for qualified work.",
+      "requirement": {
+        "type": "blocked_account",
+        "amount": 1091,
+        "currency": "EUR",
+        "period": "month",
+        "basis": "A blocked account with at least EUR 1,091 per month (2026), or bank statements in your name for at least three months showing a continuous balance of EUR 13,092, or a formal declaration of commitment (Verpflichtungserklaerung), or a combination.",
+        "seasoningDays": null,
+        "statementMonths": 3,
+        "evidenceAccepted": [
+          "blocked account (EUR 1,091 per month)",
+          "bank statements for at least three months with a continuous balance of EUR 13,092",
+          "formal declaration of commitment (Verpflichtungserklaerung)"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "blocked account holding minimum EUR 1,091/ month (2026 requirement, subject to change)"
+      },
+      "eligibility": [
+        "A degree or vocational training of at least two years: fully recognised in Germany, or recognised in the country where it was awarded and at least 6 points in the points system.",
+        "German at level A1 or English at level B2.",
+        "Private health insurance valid in the Schengen area, with at least EUR 30,000 of cover."
+      ],
+      "sources": [
+        {
+          "title": "Chancenkarte - Opportunity Card (updated 13.04.2026)",
+          "url": "https://wellington.diplo.de/nz-en/service/2659152-2659152",
+          "publisher": "Federal Foreign Office of Germany (Embassy in Wellington)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "medium",
+      "unverified": false,
+      "notes": "Read on a German embassy page; make-it-in-germany.com blocks automated reading behind a captcha. The points criteria themselves are on the official self-check, not on this page."
+    },
+    {
+      "id": "de-working-holiday",
+      "country": "Germany",
+      "iso2": "DE",
+      "nato": true,
+      "bloc": [
+        "EU",
+        "Schengen"
+      ],
+      "visa": {
+        "name": "Working Holiday (Argentina)",
+        "officialName": "Working Holiday Visum",
+        "category": "working_holiday"
+      },
+      "argentinaNotes": "Germany has a Working Holiday programme with Argentina. Applicants aged 18 to 30 can stay up to twelve months and take holiday jobs to help finance the stay. The amount of money to show is set by the German mission and was not found on an official page.",
+      "requirement": {
+        "type": "savings",
+        "amount": null,
+        "currency": "EUR",
+        "period": "total",
+        "basis": "Enough money for the start of the stay; the amount is set by the German mission and could not be read on an official page.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Germany has Working Holiday Programmes with Argentina"
+      },
+      "eligibility": [
+        "Age 18 to 30.",
+        "Stay of up to twelve months; holiday jobs are allowed to help finance it."
+      ],
+      "sources": [
+        {
+          "title": "What exactly is the Working Holiday programme?",
+          "url": "https://www.auswaertiges-amt.de/en/visa-service/buergerservice/faq/06-workingholiday/606672",
+          "publisher": "Federal Foreign Office of Germany"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "low",
+      "unverified": true,
+      "notes": "Amount is null because no official page with the figure for Argentine applicants could be read."
+    },
+    {
+      "id": "fr-working-holiday",
+      "country": "France",
+      "iso2": "FR",
+      "nato": true,
+      "bloc": [
+        "EU",
+        "Schengen"
+      ],
+      "visa": {
+        "name": "Working Holiday (Argentina)",
+        "officialName": "Visa vacances-travail",
+        "category": "working_holiday"
+      },
+      "argentinaNotes": "Argentina lists France among the countries it has a working holiday agreement with. The French conditions for Argentine applicants (amount, age, quota) could not be read on an official French page.",
+      "requirement": {
+        "type": "savings",
+        "amount": null,
+        "currency": "EUR",
+        "period": "total",
+        "basis": "Set by the agreement and the French consulate; not confirmed on an official page.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [],
+        "cryptoPosition": "not_mentioned",
+        "quote": "Alemania, Armenia, Australia, Austria, Corea del Sur, ... Francia, ..."
+      },
+      "sources": [
+        {
+          "title": "Programas de Vacaciones y Trabajo (extranjeros)",
+          "url": "https://cancilleria.gob.ar/es/servicios/programas-de-vacaciones-y-trabajo/extranjeros",
+          "publisher": "Ministerio de Relaciones Exteriores de la República Argentina"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "low",
+      "unverified": true,
+      "notes": "France-Visas returned 403 to automated reading. The source only confirms that the agreement exists."
+    },
+    {
+      "id": "gb-high-potential",
+      "country": "United Kingdom",
+      "iso2": "GB",
+      "nato": true,
+      "bloc": [
+        "Anglosphere"
+      ],
+      "visa": {
+        "name": "High Potential Individual visa",
+        "officialName": "High Potential Individual (HPI) visa",
+        "category": "graduate"
+      },
+      "argentinaNotes": "Open to any nationality with a degree from a listed university. No job offer is needed. It lasts 2 years (3 with a PhD) and cannot be extended.",
+      "requirement": {
+        "type": "savings",
+        "amount": 1270,
+        "currency": "GBP",
+        "period": "total",
+        "basis": "At least GBP 1,270 in your bank account, held for at least 28 days in a row; day 28 must be within 31 days of applying.",
+        "seasoningDays": 28,
+        "statementMonths": null,
+        "evidenceAccepted": [
+          "bank account in your name"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "You must have at least £1,270 in your bank account to show you can support yourself in the UK."
+      },
+      "eligibility": [
+        "A bachelor's, postgraduate or doctoral degree from a university on the official list, awarded in the last 5 years.",
+        "English at level B2."
+      ],
+      "sources": [
+        {
+          "title": "High Potential Individual (HPI) visa: How much it costs",
+          "url": "https://www.gov.uk/high-potential-individual-visa/how-much-it-costs",
+          "publisher": "GOV.UK"
+        },
+        {
+          "title": "High Potential Individual (HPI) visa: Eligibility",
+          "url": "https://www.gov.uk/high-potential-individual-visa/eligibility",
+          "publisher": "GOV.UK"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": ""
+    },
+    {
+      "id": "kr-working-holiday",
+      "country": "South Korea",
+      "iso2": "KR",
+      "nato": false,
+      "bloc": [
+        "Asia"
+      ],
+      "visa": {
+        "name": "Working Holiday (H-1)",
+        "officialName": "Visa Vacaciones y Trabajo (H-1)",
+        "category": "working_holiday"
+      },
+      "argentinaNotes": "200 places a year for Argentine citizens aged 18 to 34. Stay up to 12 months. The visa is free. Health and accident insurance of at least USD 30,000 is required.",
+      "requirement": {
+        "type": "savings",
+        "amount": 3000,
+        "currency": "USD",
+        "period": "total",
+        "basis": "At least USD 3,000, shown on bank statements for the last three full months; plus a return ticket or the money to buy one.",
+        "seasoningDays": null,
+        "statementMonths": 3,
+        "evidenceAccepted": [
+          "bank statements for the last three full months"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "mínimo de USD 3.000 dólares estadounidenses"
+      },
+      "eligibility": [
+        "Age 18 to 34.",
+        "Quota of 200 visas a year.",
+        "Health and accident insurance of at least USD 30,000 for the 12 months."
+      ],
+      "sources": [
+        {
+          "title": "Visa Vacaciones y Trabajo (H-1) (2025-12-15)",
+          "url": "https://www.mofa.go.kr/ar-es/brd/m_6300/view.do?page=1&seq=754261",
+          "publisher": "Embajada de la República de Corea en Argentina"
+        },
+        {
+          "title": "Working Holiday Info Center",
+          "url": "https://whic.mofa.go.kr/contents.do?contentsNo=38",
+          "publisher": "Ministry of Foreign Affairs of Korea"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": "The general Korean page states KRW 3,000,000; the embassy page for Argentina states USD 3,000 and is the one used."
+    },
+    {
+      "id": "my-de-rantau",
+      "country": "Malaysia",
+      "iso2": "MY",
+      "nato": false,
+      "bloc": [
+        "Asia"
+      ],
+      "visa": {
+        "name": "DE Rantau Nomad Pass",
+        "officialName": "DE Rantau Nomad Pass",
+        "category": "digital_nomad"
+      },
+      "argentinaNotes": "Open to digital freelancers, independent contractors and remote workers. An initial stay of 3 to 12 months, with up to three 12-month renewals (48 months in total).",
+      "requirement": {
+        "type": "annual_income",
+        "amount": 36000,
+        "currency": "USD",
+        "period": "year",
+        "basis": "Tech talent: at least USD 36,000 a year; other professions: at least USD 60,000 a year. Freelancers show client contracts, invoices and bank statements for the last three months with consistent income.",
+        "seasoningDays": null,
+        "statementMonths": 3,
+        "evidenceAccepted": [
+          "signed client contracts or freelance agreements",
+          "invoices issued in the last three months",
+          "bank statements for the last three months with matching income"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "The minimum annual income is USD36,000 per year."
+      },
+      "eligibility": [
+        "Over 18 years old.",
+        "Tech talent: USD 36,000 a year; non-tech professions: USD 60,000 a year."
+      ],
+      "sources": [
+        {
+          "title": "DE Rantau Pass FAQ Version 11.0 (Nov 1, 2026)",
+          "url": "https://www.mdec.my/api/media/file/DE-Rantau_Pass_FAQ_Version-11_%2029102026.pdf",
+          "publisher": "Malaysia Digital Economy Corporation (MDEC)"
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "high",
+      "unverified": false,
+      "notes": ""
+    },
+    {
+      "id": "th-dtv",
+      "country": "Thailand",
+      "iso2": "TH",
+      "nato": false,
+      "bloc": [
+        "Asia"
+      ],
+      "visa": {
+        "name": "Destination Thailand Visa (DTV)",
+        "officialName": "Destination Thailand Visa (DTV)",
+        "category": "digital_nomad"
+      },
+      "argentinaNotes": "Covers digital nomads, remote workers and freelancers ('Workcation'). Valid 5 years, multiple entries, up to 180 days per entry. Requirements vary by embassy; check the one where you apply.",
+      "requirement": {
+        "type": "savings",
+        "amount": 500000,
+        "currency": "THB",
+        "period": "total",
+        "basis": "A recent bank statement with an ending balance of at least THB 500,000 (Helsinki); the Washington embassy asks for statements for the last three months with that balance each month.",
+        "seasoningDays": null,
+        "statementMonths": null,
+        "evidenceAccepted": [
+          "recent savings or checking bank statement"
+        ],
+        "cryptoPosition": "not_mentioned",
+        "quote": "ending balance of no less than 500,000 THB"
+      },
+      "eligibility": [
+        "Proof of remote work or freelance status (contract, certificate or professional portfolio)."
+      ],
+      "sources": [
+        {
+          "title": "Destination Thailand Visa (DTV)",
+          "url": "https://helsinki.thaiembassy.org/en/publicservice/destination-thailand-visa-dtv",
+          "publisher": "Royal Thai Embassy, Helsinki"
+        },
+        {
+          "title": "Destination Thailand Visa (DTV)",
+          "url": "https://washingtondc.thaiembassy.org/en/page/dtv-visa",
+          "publisher": "Royal Thai Embassy, Washington D.C."
+        }
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "medium",
+      "unverified": false,
+      "notes": "No page from a Thai mission in Argentina was read; the two embassies differ on how many months of statements they ask for."
+    }
+  ]
+}
