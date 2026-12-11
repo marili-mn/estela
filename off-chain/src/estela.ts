@@ -268,6 +268,24 @@ export class EstelaContract {
     });
   }
 
+  /**
+   * Send ADA to one wallet in a few separate outputs, in one transaction: a new account needs
+   * an ADA-only output it can offer as collateral, apart from the one it spends.
+   */
+  async sendAdaSplit(input: { to: string; amounts: readonly bigint[] }): Promise<BuiltTx> {
+    const problem = recipientProblem(input.to, this.networkId);
+    if (problem !== null) throw new DomainError(`The recipient cannot receive a transfer (${problem})`);
+    if (input.amounts.length === 0 || input.amounts.length > 5) throw new DomainError("Send between 1 and 5 outputs");
+    if (input.amounts.some((a) => a < MIN_ADA_SEND)) {
+      throw new DomainError("Send at least 1 ADA: smaller outputs are refused by the ledger");
+    }
+    const address = cleanAddress(input.to);
+    return this.builder.build(
+      input.amounts.map((lovelace) => output({ address, value: { lovelace }, label: "transfer" })),
+      { payer: this.wallet },
+    );
+  }
+
   // ---- Deposits and Fuel ----
 
   /**

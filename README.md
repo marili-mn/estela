@@ -137,8 +137,10 @@ git archive --format=zip -o estela-src.zip HEAD   # tracked files only: no .env,
 
 ## Security
 
-Security runs through every stage, from design to CI. The details are in
-[**SECURITY.md**](SECURITY.md) and the [**threat model**](spec/threat-model.md).
+Security runs through every stage, from design to CI and operations. The details are in
+[**SECURITY.md**](SECURITY.md), the [**threat model**](spec/threat-model.md) and
+[**security operations**](spec/security-operations.md) (access matrix, vulnerability management,
+incident response runbook, MITRE ATT&CK mapping).
 
 - **Threat model first.** STRIDE per component, mapped to the OWASP Top 10:2025 and the OWASP Smart
   Contract Top 10. Every on-chain threat has a test that must fail.
@@ -154,7 +156,7 @@ Security runs through every stage, from design to CI. The details are in
 estela/
 ├── on-chain/      Aiken validators: vault, pass, faucet (+ tests and mutation check)
 ├── off-chain/     MeshJS library and CLI: transactions, Settings, income, sign-in check
-├── frontend/      Next.js app: mobile first, EN/ES/PT, light and dark
+├── frontend/      Next.js app: mobile first, also tablet and desktop; EN/ES/PT, light and dark
 ├── data/          Visa routes with official sources (schema-validated)
 ├── deployments/   Public deployment records (preprod)
 ├── devnet/        Yaci DevKit: local chain for end-to-end tests

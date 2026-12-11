@@ -124,6 +124,12 @@ const TTL_MS = 15_000;
     const total = (unit: string) => received.filter((a) => a.unit === unit).reduce((s, a) => s + BigInt(a.quantity), 0n);
     expect(total(estela.scripts.tusdUnit)).toBe(700n);
     expect(total("lovelace") >= 4_000_000n).toBe(true);
+    // Starter funds for a new account: separate ADA-only outputs in one transaction.
+    await expect(estela.sendAdaSplit({ to: estela.scripts.vault.address, amounts: [2_000_000n] })).rejects.toThrow(/script/);
+    await expect(estela.sendAdaSplit({ to: friend, amounts: [] })).rejects.toThrow(/between 1 and 5/);
+    await waitForTx(provider, await submit(await estela.sendAdaSplit({ to: friend, amounts: [3_000_000n, 2_000_000n] })), friend);
+    const adaOnly = (await provider.fetchAddressUTxOs(friend)).filter((u) => u.output.amount.length === 1);
+    expect(adaOnly.map((u) => BigInt(u.output.amount[0]!.quantity)).sort()).toEqual(expect.arrayContaining([2_000_000n, 3_000_000n]));
 
     // Fuel: a payment of 2000 tUSD units, 25% of it saved into a long-lived deposit.
     const fuel = await estela.fuelPayment({

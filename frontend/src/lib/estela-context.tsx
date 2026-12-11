@@ -122,6 +122,10 @@ type Context = {
   restoreAccount: (words: string[], password: string) => Promise<void>;
   /** Remove the Estela account from this device (sign out first). */
   forgetAccount: () => void;
+  /** Starter test ADA for an account that has none: on its way, refused, or nothing to do. */
+  starter: "sending" | "failed" | null;
+  /** Ask again for starter test ADA. */
+  requestStarter: () => Promise<void>;
   disconnect: () => void;
   refresh: () => Promise<void>;
   tx: TxState;
@@ -142,6 +146,8 @@ export function useEstela(): Context {
 }
 
 const NETWORK_ID = { preview: 0, preprod: 0, mainnet: 1 } as const;
+/** Below this much test ADA an account cannot pay fees or offer collateral. */
+export const STARTER_NEEDED = 5_000_000n;
 
 /** Only the wallet's id is remembered, never an address, key or balance. */
 const REMEMBERED_WALLET = "estela:wallet";
@@ -477,6 +483,32 @@ export function EstelaProvider({ children }: { children: ReactNode }) {
     if (saved !== null && wallets.some((w) => w.id === saved)) void connect(saved, true);
   }, [config, wallets, session, connect]);
 
+  // A new account has no test ADA, so it cannot pay a fee: ask the server for starter funds
+  // once per session and address. The server decides, from the chain, whether to send any.
+  const [starter, setStarter] = useState<"sending" | "failed" | null>(null);
+  const starterAsked = useRef<string | null>(null);
+  const requestStarter = useCallback(async () => {
+    const current = sessionRef.current;
+    if (current === null) return;
+    starterAsked.current = current.address;
+    setStarter("sending");
+    try {
+      const response = await fetch("/api/demo/starter", { method: "POST", cache: "no-store" });
+      const body = (await response.json().catch(() => ({}))) as { status?: string };
+      setStarter(body.status === "sent" ? "sending" : body.status === "enough" ? null : "failed");
+    } catch {
+      setStarter("failed");
+    }
+  }, []);
+  useEffect(() => {
+    if (session === null || chain === null) return;
+    if (chain.lovelace >= STARTER_NEEDED) {
+      if (starter !== null) setStarter(null);
+      return;
+    }
+    if (starterAsked.current !== session.address) void requestStarter();
+  }, [session, chain, starter, requestStarter]);
+
   // Keep the screen in step with the chain.
   useEffect(() => {
     if (session === null) return;
@@ -542,6 +574,8 @@ export function EstelaProvider({ children }: { children: ReactNode }) {
       unlock,
       restoreAccount,
       forgetAccount,
+      starter,
+      requestStarter,
       disconnect,
       refresh,
       tx,
@@ -551,7 +585,7 @@ export function EstelaProvider({ children }: { children: ReactNode }) {
       tripId,
       setTripId,
     }),
-    [config, configError, wallets, session, chain, chainError, income, connectError, connecting, signingIn, connect, localAccount, createAccount, unlock, restoreAccount, forgetAccount, disconnect, refresh, tx, startTx, confirmTx, closeTx, tripId, setTripId],
+    [config, configError, wallets, session, chain, chainError, income, connectError, connecting, signingIn, connect, localAccount, createAccount, unlock, restoreAccount, forgetAccount, starter, requestStarter, disconnect, refresh, tx, startTx, confirmTx, closeTx, tripId, setTripId],
   );
 
   return <EstelaCtx.Provider value={value}>{children}</EstelaCtx.Provider>;

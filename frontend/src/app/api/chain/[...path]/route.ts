@@ -17,7 +17,7 @@ const ipLimiter = new RateLimiter(1_800, 60_000);
 const UPSTREAM_TIMEOUT_MS = 20_000;
 
 /** An address that never received anything is a 404 for the provider: for us it is empty. */
-const EMPTY_LIST_ON_404 = /^addresses\/[^/]+\/utxos(\/[0-9a-f]+)?$/;
+const EMPTY_LIST_ON_404 = /^addresses\/[^/]+\/(utxos(\/[0-9a-f]+)?|transactions)$/;
 
 function refuse(status: number, message: string): NextResponse {
   return NextResponse.json({ error: message }, { status, headers: { "Cache-Control": "no-store" } });

@@ -26,7 +26,7 @@ const TESTNET_FAUCET = "https://docs.cardano.org/cardano-testnets/tools/faucet";
  * where savings stay locked and build their history. Both are on chain; Estela holds neither.
  */
 export function AccountsScreen() {
-  const { config, chain, session, startTx, tripId } = useEstela();
+  const { config, chain, session, startTx, tripId, starter, requestStarter } = useEstela();
   const { t, f } = useI18n();
   const now = useChainNow(chain);
   const [requesting, setRequesting] = useState(false);
@@ -52,19 +52,24 @@ export function AccountsScreen() {
             <span className="big mono">{f.money(chain.tusd)}</span>
           </div>
           <p className="muted small-text">{t("acc.ada", { amount: f.ada(chain.lovelace) })}</p>
-          {chain.lovelace < LOW_ADA && (
-            <div className="notice" style={{ marginTop: 10 }}>
-              <p style={{ margin: "0 0 8px" }}>{t("acc.needAda")}</p>
-              <div className="actions pair" style={{ marginTop: 0 }}>
-                <button className="btn ghost small" onClick={() => setTransfer("receive")}>
-                  {t("recv.copy")}
-                </button>
-                <a className="btn ghost small link-btn" href={TESTNET_FAUCET} target="_blank" rel="noopener noreferrer">
-                  {t("acc.faucet")}
-                </a>
+          {chain.lovelace < LOW_ADA &&
+            (starter === "sending" ? (
+              <p className="notice" style={{ marginTop: 10 }} role="status">
+                {t("acc.starterSending")}
+              </p>
+            ) : (
+              <div className="notice" style={{ marginTop: 10 }}>
+                <p style={{ margin: "0 0 8px" }}>{t("acc.needAda")}</p>
+                <div className="actions pair" style={{ marginTop: 0 }}>
+                  <button className="btn ghost small" onClick={() => void requestStarter()}>
+                    {t("acc.starterRetry")}
+                  </button>
+                  <a className="btn ghost small link-btn" href={TESTNET_FAUCET} target="_blank" rel="noopener noreferrer">
+                    {t("acc.faucet")}
+                  </a>
+                </div>
               </div>
-            </div>
-          )}
+            ))}
           <div className="actions pair">
             <button className="btn" onClick={() => setTransfer("send")}>
               {t("acc.send")}
@@ -79,6 +84,8 @@ export function AccountsScreen() {
             </button>
             <button
               className="btn ghost"
+              disabled={chain.lovelace < LOW_ADA}
+              title={chain.lovelace < LOW_ADA ? t("acc.needAdaShort") : undefined}
               onClick={() =>
                 void startTx({
                   title: t("plan.faucet.title"),
