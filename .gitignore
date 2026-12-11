@@ -38,3 +38,7 @@ Thumbs.db
 .next/
 next-env.d.ts
 *.tsbuildinfo
+
+# AWS Amplify build output
+.amplify/
+frontend/.amplify/

@@ -5,6 +5,7 @@ import { useState } from "react";
 
 import { useEstela } from "@/lib/estela-context";
 import { explorerAddress, explorerPolicy, shortKey } from "@/lib/format";
+import { LOCAL_WALLET_ID } from "@/lib/local-wallet";
 import { useI18n } from "@/lib/i18n";
 import { type ThemeChoice, useTheme } from "@/lib/theme";
 
@@ -47,7 +48,7 @@ function CopyRow({ label, value, href }: { label: string; value: string; href?: 
 
 /** Preferences first, the account next, and every chain detail folded under Advanced. */
 export function SettingsScreen() {
-  const { config, session, chain, disconnect } = useEstela();
+  const { config, session, chain, disconnect, forgetAccount } = useEstela();
   const { t, f } = useI18n();
   const { theme, setTheme } = useTheme();
   if (config === null || session === null) return null;
@@ -90,6 +91,16 @@ export function SettingsScreen() {
           <button className="btn ghost block" onClick={disconnect} style={{ marginTop: 12 }}>
             {t("set.signOut")}
           </button>
+          {session.walletId === LOCAL_WALLET_ID && (
+            <button
+              className="btn text block danger-text"
+              onClick={() => {
+                if (window.confirm(t("set.forgetConfirm"))) forgetAccount();
+              }}
+            >
+              {t("set.forget")}
+            </button>
+          )}
         </div>
 
         <details className="card more">

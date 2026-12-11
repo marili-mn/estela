@@ -30,7 +30,9 @@ chain. Security is built into every stage (DevSecOps), not added at the end.
 |---|---|
 | `SESSION_SECRET` (32+ random characters) | Required in production; the server refuses to start a session without it |
 | `TRUSTED_PROXY_HOPS` | The number of proxies in front of the app (`1` behind a CDN, `0` when reached directly), so rate limits see the real client |
-| `DEMETER_API_KEY` | Server-side only, in `off-chain/.env.local` (gitignored). Never in a `NEXT_PUBLIC_` variable |
+| `DEMETER_API_KEY` or `BLOCKFROST_PROJECT_ID` | Server-side only, in `off-chain/.env.local` (gitignored). Never in a `NEXT_PUBLIC_` variable. Both are format-checked, and a blockfrost.io id for another network is refused |
+| `DEMO_FUNDER_MNEMONIC` | Test network only. A dedicated wallet that sends starter test ADA to new accounts; it is not the Settings admin key and is refused on mainnet |
+| In-app accounts | The recovery words stay in the person's browser, sealed with PBKDF2-SHA256 (600,000 iterations) and AES-256-GCM. The server never receives them or the password |
 | Containers | Run as your own uid (`ESTELA_UID`/`ESTELA_GID`, default 1000), never as root |
 
 Only `.env.example` templates are committed. Real `.env` and `.env.local` files are ignored by git

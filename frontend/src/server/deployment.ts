@@ -1,7 +1,10 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
+import { type Destination, type FxRates, parseDestinations, parseFxRates, type SettingsDeployment } from "estela-off-chain";
 
-import { type Destination, parseDestinations, type SettingsDeployment } from "estela-off-chain";
+// Repository data, imported so the bundler puts it inside the build: a hosted server has no
+// files outside the app, so nothing here is read from disk at run time.
+import destinationsFile from "../../../data/destinations.json";
+import fxFile from "../../../data/fx-rates.json";
+import preprodFile from "../../../deployments/preprod.json";
 
 import { networkName } from "./chain";
 
@@ -14,30 +17,35 @@ export type Deployment = {
   routeIds: string[];
 };
 
-const root = () => path.join(process.cwd(), "..");
+const DEPLOYMENTS: Partial<Record<Deployment["network"], unknown>> = { preprod: preprodFile };
 
 export async function loadDeployment(): Promise<Deployment> {
   const network = networkName();
-  const file = path.join(root(), "deployments", `${network}.json`);
-  let raw: string;
-  try {
-    raw = await readFile(file, "utf8");
-  } catch {
+  const data = DEPLOYMENTS[network] as Deployment | undefined;
+  if (data === undefined) {
     throw new Error(`Estela is not deployed on ${network} yet (missing deployments/${network}.json)`);
   }
-  const data = JSON.parse(raw) as Deployment;
   if (data.network !== network || !Array.isArray(data.routeIds) || !data.settings?.authKeyHash) {
     throw new Error(`deployments/${network}.json is not valid`);
   }
   return data;
 }
 
+// Validated once, on first use: a broken data file must fail loudly, never show a wrong rule.
+let destinations: Destination[] | null = null;
+let fx: FxRates | null = null;
+
 /**
  * Destination records validated against the schema: only `ids` when given, otherwise all of
  * them (every destination can be planned; only the deployment's routes can issue a Pass).
  */
 export async function loadDestinations(ids?: readonly string[]): Promise<Destination[]> {
-  const raw = await readFile(path.join(root(), "data", "destinations.json"), "utf8");
-  const all = parseDestinations(JSON.parse(raw));
-  return ids === undefined ? all : all.filter((d) => ids.includes(d.id));
+  destinations ??= parseDestinations(destinationsFile);
+  return ids === undefined ? destinations : destinations.filter((d) => ids.includes(d.id));
+}
+
+/** Reference exchange rates with their official sources (only for showing amounts in USD). */
+export async function loadFxRates(): Promise<FxRates> {
+  fx ??= parseFxRates(fxFile);
+  return fx;
 }

@@ -13,6 +13,8 @@ Paid in crypto? Estela turns it into the proof of funds and income that your ban
 ![next](https://img.shields.io/badge/app-Next.js%2016-111827)
 ![security](https://img.shields.io/badge/security-STRIDE%20%C2%B7%20OWASP-16a34a)
 
+**Live demo (preprod): [estela.amplify.app](https://estela.amplify.app)** · create an account with a password, or use Lace
+
 <sub>Built for the Cardano DevX Hackathon 2026 · Solo builder: Nahuel Marcilli ([@marili-mn](https://github.com/marili-mn))</sub>
 
 </div>
@@ -35,6 +37,8 @@ prove they are ready.
 | ⛽ **Fuel** | Every payment you receive can send a share straight into savings for your destination, in the same transaction. |
 | 🔒 **A vault where savings age** | Each deposit is locked until a date you choose and builds its own holding period, the "seasoning" that banks and consulates look for. Only you can withdraw, and only after the lock ends. |
 | 🎫 **Estela Pass** | A CIP-68 certificate that the chain mints **only** when your seasoned savings meet the destination's rule. Anyone can verify it from a link or a QR code. |
+| 🔑 **An account without a seed-phrase wallet** | Create an Estela account with just a password: the app makes your wallet on your device, encrypted with that password, and shows 24 recovery words once. A Cardano wallet extension such as Lace works too. |
+| 💸 **Send and receive** | Receive from any Cardano wallet or exchange with your address or a QR code; send tUSD or ADA to another wallet after a review that shows the full address. |
 | 📈 **Income proof** | A public page that reads, from the chain, every payment you received from other addresses, month by month: evidence to bring to a bank as source of funds. |
 
 Estela never holds your money or your keys, and it is not immigration advice: it shows public
@@ -64,17 +68,22 @@ All validators are live on **preprod**. The route rules live in a contracts-libr
 | tUSD faucet (demo asset policy) | `7bb291faf6a207de90df3b1eee07873d22e0000c11ab747d8b50e70c` |
 | Settings (policy and address) | `1399f265daf9950607030ea45e0ae60d30b97bcfe171f143eb4f1f1f`<br/>`addr_test1wqfenun9mtue2ps8qv82ghs2ucxnpwtmelshru2rad8378cesvf4c` |
 | Settings seed UTxO | `ae5bdae58036b34b141beb1ac0d2a60a4e7bd6f0a4aa27032e7dc665591e4a84#0` |
-| Routes with an on-chain rule | `au-work-holiday-462`, `gb-student`, `pt-digital-nomad` |
+| Routes with an on-chain rule | `au-work-holiday-462`, `gb-student`, `pt-digital-nomad`, `de-opportunity-card`, `kr-working-holiday` |
 
 The same values are in [`deployments/preprod.json`](deployments/preprod.json); the addresses are
 derived from it by `deriveScripts` in the off-chain library.
+
+Each on-chain rule is the route's official requirement converted to US dollars at the reference
+rate in [`data/fx-rates.json`](data/fx-rates.json) (European Central Bank, 11 Dec 2026), rounded up
+to the next hundred, in tUSD. For the demo, the holding periods are minutes instead of days.
 
 ## Quick start
 
 Everything runs in an isolated Docker project (`estela`), as your own user, never as root.
 
 ```bash
-# 1. Keys (gitignored): a Demeter preprod key and a throwaway test mnemonic
+# 1. Keys (gitignored): a preprod provider key (Demeter or blockfrost.io) and a throwaway
+#    test mnemonic
 cp off-chain/.env.example off-chain/.env.local
 
 # 2. Build and test everything: validators, off-chain, frontend, devnet end-to-end
@@ -115,10 +124,23 @@ just -f off-chain/Justfile unpause
 
 </details>
 
+## Deploy
+
+The live demo runs on the new AWS Amplify, on the free Basic plan. [`amplify.jsonc`](amplify.jsonc)
+holds the build; the provider key and `SESSION_SECRET` are Amplify secrets, never files.
+
+```bash
+just build    # compiles the validators: the cloud build reuses this tested blueprint
+git archive --format=zip -o estela-src.zip HEAD   # tracked files only: no .env, no keys
+# add blueprint/plutus.json to the zip, then upload it in the Amplify console
+```
+
 ## Security
 
-Security runs through every stage, from design to CI. The details are in
-[**SECURITY.md**](SECURITY.md) and the [**threat model**](spec/threat-model.md).
+Security runs through every stage, from design to CI and operations. The details are in
+[**SECURITY.md**](SECURITY.md), the [**threat model**](spec/threat-model.md) and
+[**security operations**](spec/security-operations.md) (access matrix, vulnerability management,
+incident response runbook, MITRE ATT&CK mapping).
 
 - **Threat model first.** STRIDE per component, mapped to the OWASP Top 10:2025 and the OWASP Smart
   Contract Top 10. Every on-chain threat has a test that must fail.
@@ -134,7 +156,7 @@ Security runs through every stage, from design to CI. The details are in
 estela/
 ├── on-chain/      Aiken validators: vault, pass, faucet (+ tests and mutation check)
 ├── off-chain/     MeshJS library and CLI: transactions, Settings, income, sign-in check
-├── frontend/      Next.js app: mobile first, EN/ES/PT, light and dark
+├── frontend/      Next.js app: mobile first, also tablet and desktop; EN/ES/PT, light and dark
 ├── data/          Visa routes with official sources (schema-validated)
 ├── deployments/   Public deployment records (preprod)
 ├── devnet/        Yaci DevKit: local chain for end-to-end tests
@@ -151,8 +173,9 @@ The project was generated by [`cardano-init`](https://github.com/input-output-hk
 
 - **`blueprint/plutus.json`** is written by the on-chain build and read by the off-chain library.
 - **`.env`** carries the connection details. A local devnet writes `INDEXER_URL` during its `dev`;
-  when it is blank, the off-chain code and the app use Demeter's Blockfrost-compatible API
-  (`DEMETER_API_KEY`). Only `.env.example` templates are committed.
+  when it is blank, the off-chain code and the app use a hosted Blockfrost API: Demeter
+  (`DEMETER_API_KEY`) or blockfrost.io (`BLOCKFROST_PROJECT_ID`). Only `.env.example` templates
+  are committed.
 
 `build`, `test` and `clean` are the only aggregated targets. Long-running modes live per component:
 `just -f <dir>/Justfile --list` shows them.
@@ -167,7 +190,16 @@ and unaudited: versions are pinned and bumped together.
 
 - **Nahuel Marcilli** ([@marili-mn](https://github.com/marili-mn)): product, smart contracts, app and security.
 
-## Credits
+## Credits and pre-existing work
 
-Flag images: [flag-icons](https://github.com/lipis/flag-icons) (MIT), license in
-[`frontend/public/flags/LICENSE`](frontend/public/flags/LICENSE).
+Everything in this repository was written during the hackathon, except the parts below.
+
+| Part | Where it comes from |
+|---|---|
+| Project scaffold (first commit) | Generated by [`cardano-init`](https://github.com/input-output-hk/cardano-init) with `--contracts-library`: layout, Justfiles, devnet wiring and `AGENTS.md`. Its gift-card example was replaced by Estela's validators |
+| Settings validator | [contracts-library](https://github.com/input-output-hk/contracts-library), used precompiled through `@contracts-library/meshjs` and read on-chain with `input-output-hk/contracts-library-aiken` |
+| Developer tool files | `CLAUDE.md` (written by the cardano-dev-skills `cardano-context` command) and `frontend/AGENTS.md` (written by `next dev`) |
+| Libraries | On-chain: [Aiken stdlib](https://github.com/aiken-lang/stdlib). Off-chain: [MeshJS](https://meshjs.dev), [zod](https://zod.dev), dotenv. App: [Next.js](https://nextjs.org), React, [qrcode](https://github.com/soldair/node-qrcode). Tests: vitest, fast-check. Versions are pinned in the lockfiles |
+| Flag images | [flag-icons](https://github.com/lipis/flag-icons) (MIT), license in [`frontend/public/flags/LICENSE`](frontend/public/flags/LICENSE) |
+| Fonts | Space Grotesk and JetBrains Mono (SIL Open Font License), through [Fontsource](https://fontsource.org) |
+| Visa rules | Compiled from official government pages; every route in [`data/destinations.json`](data/destinations.json) links its source |

@@ -274,6 +274,37 @@ html {
   color: var(--accent);
 }
 
+/* Phones and tablets: the dock floats over the content, so it needs a clean base and its own
+   depth, or it blends into the cards scrolling behind it. (Desktop uses the side rail.) */
+@media (max-width: 1023.98px) {
+  .with-nav .nav {
+    background: var(--surface);
+    border-color: color-mix(in srgb, var(--line) 70%, var(--muted));
+    box-shadow:
+      0 12px 32px rgb(0 0 0 / 0.35),
+      0 0 0 1px rgb(0 0 0 / 0.08);
+  }
+
+  /* A strip of page background behind and below the dock: nothing shows around it. */
+  .with-nav::after {
+    content: "";
+    position: fixed;
+    z-index: 9;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(var(--dock-h) + 30px + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, var(--bg) 60%, transparent);
+    pointer-events: none;
+  }
+
+  /* While typing, the on-screen keyboard lifts a fixed dock over the field: step aside. */
+  .with-nav:has(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"]):focus, textarea:focus, select:focus) .nav,
+  .with-nav:has(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"]):focus, textarea:focus, select:focus)::after {
+    display: none;
+  }
+}
+
 .screen {
   display: grid;
   gap: 14px;
@@ -461,6 +492,15 @@ html {
   .actions.two {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+/* Short labels (Send / Receive) fit side by side even on the narrowest phones. */
+.actions.pair {
+  grid-template-columns: 1fr 1fr;
+}
+
+.actions + .actions {
+  margin-top: 8px;
 }
 
 .field {
@@ -1146,6 +1186,62 @@ input[type="range"] {
   padding-left: 18px;
   color: var(--muted);
   font-size: 0.98rem;
+  /* A full address in a transaction plan must wrap, never widen the sheet. */
+  overflow-wrap: anywhere;
+}
+
+.recovery-words {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 10px;
+  margin: 0;
+  padding: 12px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.recovery-words li {
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.check input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+}
+
+.danger-text {
+  color: var(--danger, #e5484d);
+}
+
+.divider-label {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.address-full {
+  margin: 0;
+  font-size: 0.8rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.address-input {
+  resize: vertical;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
 }
 
 .facts li::before {
@@ -1918,6 +2014,80 @@ details.more[open] > summary::after {
 }
 
 /* ---- Printing the income proof (or saving it as PDF) ---- */
+/* ---------- feel: motion and touch ---------- */
+
+/* A screen eases in when its tab opens, its cards a beat apart, instead of appearing at once. */
+.screen {
+  animation: screen-in 0.24s ease-out;
+}
+
+.screen > .grid > *,
+.screen > .card {
+  animation: card-in 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.screen > .grid > :nth-child(2) {
+  animation-delay: 0.04s;
+}
+
+.screen > .grid > :nth-child(3) {
+  animation-delay: 0.08s;
+}
+
+.screen > .grid > :nth-child(n + 4) {
+  animation-delay: 0.12s;
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Touch: no grey flash, no double-tap delay, and a press you can feel. */
+button,
+a,
+summary,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.btn,
+.pill,
+.picker-item,
+.link-row,
+.nav button {
+  transition:
+    transform 0.12s ease,
+    filter 0.15s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.btn:active:not(:disabled),
+.pill:active,
+.picker-item:active,
+.link-row:active {
+  transform: scale(0.97);
+}
+
+.nav button:active {
+  transform: scale(0.92);
+}
+
+.nav button[aria-current="page"] svg {
+  animation: pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
 @media print {
   :root {
     color-scheme: light;

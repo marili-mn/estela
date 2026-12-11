@@ -2172,6 +2172,7 @@
         "amount": 1203,
         "currency": "GBP",
         "period": "month",
+        "fundedMonths": 9,
         "basis": "GBP 1,203 per month for up to 9 months for courses outside London (max GBP 10,827). For London (City of London + 32 boroughs): GBP 1,570 per month (max GBP 14,130). Outstanding course fees on the CAS come on top. Part months round up.",
         "seasoningDays": 28,
         "statementMonths": null,

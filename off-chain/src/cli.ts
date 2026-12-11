@@ -5,6 +5,7 @@ import { type BuiltTx, deserializeAddress } from "@meshsdk/core";
 import { demoRoutes } from "./demo.js";
 import { formatUnits, parseUnits } from "./domain/money.js";
 import { readiness } from "./domain/readiness.js";
+import type { Route } from "./domain/types.js";
 import { EstelaContract, TUSD_DECIMALS } from "./estela.js";
 import {
   createWalletFromEnv,
@@ -19,9 +20,21 @@ import {
 import { chainTime, launchSettings, ProtocolSettings } from "./settings.js";
 
 // Developer CLI. Run through `just` in this folder (see the Justfile). It connects to a
-// local devnet when INDEXER_URL is set in ../.env, otherwise to Demeter (DEMETER_API_KEY).
+// local devnet when INDEXER_URL is set in ../.env, otherwise to a hosted Blockfrost API
+// (DEMETER_API_KEY or BLOCKFROST_PROJECT_ID).
 
 const fmt = (amount: bigint) => `${formatUnits(amount, TUSD_DECIMALS)} tUSD`;
+
+/**
+ * Public chain data only (a seed UTxO, a key hash, the route ids). It is committed so the
+ * frontend and anyone reviewing can find this deployment.
+ */
+function writePublicDeployment(network: string, settings: unknown, routeIds: string[]): string {
+  const publicFile = `../deployments/${network}.json`;
+  mkdirSync("../deployments", { recursive: true });
+  writeFileSync(publicFile, `${JSON.stringify({ network, settings, routeIds }, null, 2)}\n`);
+  return publicFile;
+}
 
 function fail(message: string): never {
   console.error(message);
@@ -99,15 +112,41 @@ const commands: Record<string, (args: string[]) => Promise<void>> = {
     });
     await submit(provider, built, address);
     saveDeployment(deployment);
-    // Public chain data only (a seed UTxO, a key hash, the route ids). It is committed so the
-    // frontend and anyone reviewing can find this deployment.
-    const publicFile = `../deployments/${env.network}.json`;
-    mkdirSync("../deployments", { recursive: true });
-    writeFileSync(
-      publicFile,
-      `${JSON.stringify({ network: env.network, settings: deployment, routeIds: routes.map((r) => r.id) }, null, 2)}\n`,
-    );
+    const publicFile = writePublicDeployment(env.network, deployment, routes.map((r) => r.id));
     console.log(`Saved settings.json and ${publicFile} (${env.network}).`);
+  },
+
+  // Bring the live Settings routes in line with demoRoutes(): a route whose rule changed is
+  // updated, a missing one is added, and a live route that is not a demo route is kept as it
+  // is. Proposes the change, waits for the apply delay, then applies it.
+  async "routes-sync"() {
+    const { env, settings, provider, address, deployment } = await settingsAndContract();
+    const state = await settings.read();
+    const wanted = new Map(demoRoutes().map((r) => [r.id, r]));
+    const same = (a: Route, b: Route) =>
+      a.minAmount === b.minAmount &&
+      a.seasoningMs === b.seasoningMs &&
+      a.assetPolicy === b.assetPolicy &&
+      a.assetName === b.assetName;
+    const changed = state.config.routes.filter((r) => wanted.has(r.id) && !same(r, wanted.get(r.id)!));
+    const live = new Set(state.config.routes.map((r) => r.id));
+    const added = [...wanted.values()].filter((r) => !live.has(r.id));
+    if (changed.length === 0 && added.length === 0) {
+      console.log("Settings already matches the demo routes.");
+      return;
+    }
+    const routes = [...state.config.routes.map((r) => wanted.get(r.id) ?? r), ...added];
+    for (const r of changed) {
+      console.log(`Updating ${r.id}: ${fmt(r.minAmount)} → ${fmt(wanted.get(r.id)!.minAmount)}`);
+    }
+    if (added.length > 0) console.log(`Adding ${added.map((r) => r.id).join(", ")} ...`);
+    const proposal = await settings.propose({ ...state.config, routes });
+    await submit(provider, proposal.built, address);
+    await waitUntil(provider, proposal.applyAfter);
+    await submit(provider, await settings.apply(), address);
+    const now = (await settings.read()).config.routes.map((r) => r.id);
+    const publicFile = writePublicDeployment(env.network, deployment, now);
+    console.log(`Routes now: ${now.join(", ")}. Updated ${publicFile}.`);
   },
 
   async pause() {

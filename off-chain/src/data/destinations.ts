@@ -30,6 +30,8 @@ export const requirementSchema = z
     amount: z.number().positive().nullable(),
     currency: z.string().regex(/^[A-Z]{3}$/).nullable(),
     period: z.enum(["total", "month", "year", "day"]).nullable(),
+    /** How many months a monthly savings amount must cover, when the source caps it (default 12). */
+    fundedMonths: z.number().int().min(1).max(24).optional(),
     basis: z.string(),
     seasoningDays: z.number().int().positive().nullable(),
     statementMonths: z.number().int().positive().nullable(),

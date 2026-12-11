@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-11",
+  "note": "Reference rates to show visa requirements in US dollars. Not a quote: banks and consulates convert at their own rate on the day.",
+  "sources": [
+    {
+      "title": "Euro foreign exchange reference rates",
+      "publisher": "European Central Bank",
+      "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+      "covers": ["USD", "AUD", "CAD", "CHF", "GBP", "JPY", "MXN", "NZD", "THB"]
+    },
+    {
+      "title": "Tasa de Cambio Representativa del Mercado (TRM)",
+      "publisher": "Banco de la República de Colombia, published on datos.gov.co",
+      "url": "https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-Historic/32sa-8pi3",
+      "covers": ["COP"]
+    },
+    {
+      "title": "Permisos migratorios (requirements in balboas, which circulate at par with the US dollar)",
+      "publisher": "Servicio Nacional de Migración de Panamá",
+      "url": "https://www.migracion.gob.pa/home/procesosmigratorios/permisosmigratorios/",
+      "covers": ["PAB"]
+    }
+  ],
+  "perEur": {
+    "USD": 1.082,
+    "AUD": 1.6561,
+    "CAD": 1.5524,
+    "CHF": 0.9297,
+    "GBP": 0.83505,
+    "JPY": 174.42,
+    "MXN": 21.5423,
+    "NZD": 2.0065,
+    "THB": 36.745
+  },
+  "perUsd": {
+    "COP": 3530.93,
+    "PAB": 1
+  }
+}

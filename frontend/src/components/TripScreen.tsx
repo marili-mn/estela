@@ -1,6 +1,16 @@
 "use client";
 
-import { averageMonthly, type Destination, monthlyIncome, readiness, type Route } from "estela-off-chain";
+import {
+  averageMonthly,
+  type Destination,
+  fxAgeDays,
+  type FxRates,
+  MAX_FX_AGE_DAYS,
+  monthlyIncome,
+  readiness,
+  type Route,
+  toUsd,
+} from "estela-off-chain";
 import { useState } from "react";
 
 import { useEstela } from "@/lib/estela-context";
@@ -18,8 +28,8 @@ import { SaveSheet } from "./SaveSheet";
 
 type Tr = (key: string, vars?: Vars) => string;
 
-/** The official requirement in one headline and at most two short lines. */
-function requirement(dest: Destination, tr: Tr, official: (a: number, c: string) => string) {
+/** The official requirement in one headline and at most two short lines, plus its value in US dollars. */
+function requirement(dest: Destination, tr: Tr, official: (a: number, c: string) => string, fx: FxRates, date: string) {
   const r = dest.requirement;
   const details: string[] = [];
   if (r.seasoningDays !== null) details.push(tr("req.held", { days: r.seasoningDays }));
@@ -27,11 +37,14 @@ function requirement(dest: Destination, tr: Tr, official: (a: number, c: string)
   if (r.cryptoPosition === "excluded") details.push(tr("req.noCrypto"));
   else if (r.cryptoPosition === "not_mentioned") details.push(tr("req.cryptoUnknown"));
   if (dest.unverified) details.push(tr("req.unverified"));
-  if (r.type === "none") return { headline: tr("req.none"), details };
-  if (r.type === "case_by_case") return { headline: tr("req.caseByCase"), details };
-  if (r.amount === null || r.currency === null) return { headline: tr("req.tbc"), details };
+  if (r.type === "none") return { headline: tr("req.none"), details, approx: null };
+  if (r.type === "case_by_case") return { headline: tr("req.caseByCase"), details, approx: null };
+  if (r.amount === null || r.currency === null) return { headline: tr("req.tbc"), details, approx: null };
+  const period = `req.${r.period ?? "total"}`;
   const money = official(r.amount, r.currency);
-  return { headline: tr(`req.${r.period ?? "total"}`, { money }), details: details.slice(0, 2) };
+  const usd = r.currency === "USD" ? null : toUsd(r.amount, r.currency, fx);
+  const approx = usd === null ? null : tr("req.approx", { amount: tr(period, { money: official(Math.round(usd), "USD") }), date });
+  return { headline: tr(period, { money }), details: details.slice(0, 2), approx };
 }
 
 export function TripScreen({ go }: { go: (tab: Tab) => void }) {
@@ -49,8 +62,12 @@ export function TripScreen({ go }: { go: (tab: Tab) => void }) {
 
   const tourist = config.destinations.find((d) => d.iso2 === dest.iso2 && d.visa.category === "visitor");
   const route: Route | undefined = chain.config.routes.find((r) => r.id === dest.id);
-  const title = `${dest.country} · ${dest.visa.name}`;
-  const need = requirement(dest, tr, f.official);
+  const countryName = f.country(dest.iso2, dest.country);
+  const title = `${countryName} · ${dest.visa.name}`;
+  const fxDays = fxAgeDays(config.fx, Number(chain.chainNow));
+  // Only an old rate adds a line: a fresh one needs no warning.
+  const fxStale = fxDays > MAX_FX_AGE_DAYS ? t("fx.stale", { days: fxDays }) : "";
+  const need = requirement(dest, tr, f.official, config.fx, f.date(config.fx.date));
   const savedHere = chain.deposits.filter((d) => d.routeId === dest.id && d.lockEnd > now).reduce((s, d) => s + d.amount, 0n);
   const r = route === undefined ? null : readiness(chain.deposits, route, session.keyHash, now);
   const cleared = r?.stage === "cleared";
@@ -84,10 +101,10 @@ export function TripScreen({ go }: { go: (tab: Tab) => void }) {
         style={{ ["--flag" as string]: /^[A-Z]{2}$/.test(dest.iso2) ? `url(/flags/${dest.iso2.toLowerCase()}.svg)` : "none" }}
       >
         <div className="trip-head">
-          <Flag iso2={dest.iso2} size={42} label={dest.country} />
+          <Flag iso2={dest.iso2} size={42} label={countryName} />
           <div>
             <span className="label">{t("trip.your")}</span>
-            <h1>{dest.country}</h1>
+            <h1>{countryName}</h1>
             <p className="muted">{dest.visa.name}</p>
           </div>
         </div>
@@ -137,6 +154,12 @@ export function TripScreen({ go }: { go: (tab: Tab) => void }) {
         <div className="card">
           <span className="label">{t("trip.visaAsks")}</span>
           <h2 className="req-headline">{need.headline}</h2>
+          {need.approx !== null && (
+            <p className="hint" style={{ marginTop: 0 }}>
+              {need.approx}
+              {fxStale}
+            </p>
+          )}
           {need.details.map((line) => (
             <p key={line} className="muted" style={{ marginBottom: 6 }}>
               {line}
@@ -154,6 +177,7 @@ export function TripScreen({ go }: { go: (tab: Tab) => void }) {
                   </li>
                 ))}
               </ul>
+              <p className="hint">{t("trip.asPublished")}</p>
             </>
           )}
           {dest.sources[0] !== undefined && (
@@ -177,7 +201,7 @@ export function TripScreen({ go }: { go: (tab: Tab) => void }) {
           )}
         </div>
 
-        <GoalCard dest={dest} savedUsd={savedHere} incomeAvgUsd={incomeAvg} />
+        <GoalCard dest={dest} savedUsd={savedHere} incomeAvgUsd={incomeAvg} fx={config.fx} fxStale={fxStale} />
 
         {(dest.requirement.type === "monthly_income" || dest.requirement.type === "annual_income") && dest.requirement.amount !== null && (
           <div className="card">
@@ -192,7 +216,7 @@ export function TripScreen({ go }: { go: (tab: Tab) => void }) {
                     avg: f.money(incomeAvg ?? 0n),
                   })}
                 </p>
-                {dest.requirement.currency !== "USD" && <p className="hint">{t("inc.currencyNote")}</p>}
+                {dest.requirement.currency !== "USD" && <p className="hint">{need.approx ?? t("inc.currencyNote")}</p>}
                 <a className="link-row" href={`/income/${session.address}`} target="_blank" rel="noopener noreferrer">
                   <span>{t("inc.share")}</span>
                   <ExternalIcon size={16} />
@@ -210,9 +234,9 @@ export function TripScreen({ go }: { go: (tab: Tab) => void }) {
             <p className="muted">{t("tour.none")}</p>
           ) : (
             <>
-              <p className="muted">{t("tour.lead", { country: dest.country })}</p>
+              <p className="muted">{t("tour.lead", { country: countryName })}</p>
               <p className="sheet-lead" style={{ margin: "4px 0" }}>
-                {tourist.visa.name}: {requirement(tourist, tr, f.official).headline}
+                {tourist.visa.name}: {requirement(tourist, tr, f.official, config.fx, f.date(config.fx.date)).headline}
               </p>
               {tourist.sources[0] !== undefined && (
                 <a className="link-row" href={tourist.sources[0].url} target="_blank" rel="noopener noreferrer">

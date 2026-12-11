@@ -42,9 +42,10 @@ import {
   vaultCreateRedeemer,
   vaultSpendRedeemer,
 } from "./codec.js";
-import { splitFuel } from "./domain/money.js";
+import { DomainError, splitFuel } from "./domain/money.js";
 import { passEligibility } from "./domain/pass.js";
 import type { Deposit, EstelaConfig, Route } from "./domain/types.js";
+import { cleanAddress, MIN_ADA_SEND, recipientProblem } from "./recipient.js";
 import { decodeSettingsDatum } from "./settings.js";
 
 // Transaction builders for Estela: the tUSD faucet, deposits (also used by Fuel),
@@ -195,12 +196,34 @@ export async function passIsActive(
   }
 }
 
+/**
+ * The route rule the chain checked when a Pass was issued: the Settings datum that the issuing
+ * transaction read as a reference input. Rules can change later, so this is the one that counts
+ * for that Pass. Null when the transaction or the rule cannot be found.
+ */
+export async function readRuleAtIssue(
+  provider: EstelaProvider,
+  settings: SettingsRef,
+  txHash: string,
+  routeId: string,
+): Promise<Route | null> {
+  if (!/^[0-9a-f]{64}$/.test(txHash)) return null;
+  const tx = (await provider.get(`txs/${txHash}/utxos`)) as {
+    inputs?: { reference?: boolean; inline_datum?: string | null; amount?: { unit: string }[] }[];
+  };
+  const unit = settings.policyId + settings.tokenName;
+  const input = tx.inputs?.find((i) => i.reference === true && i.amount?.some((a) => a.unit === unit));
+  if (!input?.inline_datum) return null;
+  return decodeSettingsDatum(input.inline_datum).state.config.routes.find((r) => r.id === routeId) ?? null;
+}
+
 export class EstelaContract {
   private readonly provider: EstelaProvider;
   private readonly wallet: TxWallet;
   private readonly settings: SettingsRef;
   private readonly builder: TxBuilder;
   private readonly ttlMs: number;
+  private readonly networkId: 0 | 1;
   readonly scripts: EstelaScripts;
 
   constructor(input: EstelaContractInput) {
@@ -209,11 +232,8 @@ export class EstelaContract {
     this.settings = input.settings;
     this.ttlMs = input.txTtlMs ?? TX_TTL_MS;
     this.builder = new TxBuilder({ network: input.network, provider: input.provider });
-    this.scripts = deriveScripts(
-      input.settings,
-      networkConfig(input.network).networkId === 1 ? 1 : 0,
-      input.faucetCap,
-    );
+    this.networkId = networkConfig(input.network).networkId === 1 ? 1 : 0;
+    this.scripts = deriveScripts(input.settings, this.networkId, input.faucetCap);
   }
 
   /** The payment key hash and address of the connected wallet. */
@@ -242,6 +262,47 @@ export class EstelaContract {
           assets: { [TUSD_NAME_HEX]: amount },
         }),
       ],
+      { payer: this.wallet },
+    );
+  }
+
+  // ---- Everyday account ----
+
+  /**
+   * Send tUSD or ADA from the wallet to another wallet. The recipient must be a wallet
+   * address on this network: a smart contract address is refused, because money sent there
+   * without its datum can be locked for good. A transfer on chain cannot be undone.
+   */
+  async send(input: { to: string; asset: "tusd" | "ada"; amount: bigint }): Promise<BuiltTx> {
+    const problem = recipientProblem(input.to, this.networkId);
+    if (problem !== null) throw new DomainError(`The recipient cannot receive a transfer (${problem})`);
+    if (input.amount <= 0n) throw new DomainError("The amount must be positive");
+    if (input.asset === "ada" && input.amount < MIN_ADA_SEND) {
+      throw new DomainError("Send at least 1 ADA: smaller outputs are refused by the ledger");
+    }
+    const value =
+      input.asset === "ada"
+        ? { lovelace: input.amount }
+        : { lovelace: TOKEN_OUTPUT_LOVELACE, [this.scripts.tusdUnit]: input.amount };
+    return this.builder.build([output({ address: cleanAddress(input.to), value, label: "transfer" })], {
+      payer: this.wallet,
+    });
+  }
+
+  /**
+   * Send ADA to one wallet in a few separate outputs, in one transaction: a new account needs
+   * an ADA-only output it can offer as collateral, apart from the one it spends.
+   */
+  async sendAdaSplit(input: { to: string; amounts: readonly bigint[] }): Promise<BuiltTx> {
+    const problem = recipientProblem(input.to, this.networkId);
+    if (problem !== null) throw new DomainError(`The recipient cannot receive a transfer (${problem})`);
+    if (input.amounts.length === 0 || input.amounts.length > 5) throw new DomainError("Send between 1 and 5 outputs");
+    if (input.amounts.some((a) => a < MIN_ADA_SEND)) {
+      throw new DomainError("Send at least 1 ADA: smaller outputs are refused by the ledger");
+    }
+    const address = cleanAddress(input.to);
+    return this.builder.build(
+      input.amounts.map((lovelace) => output({ address, value: { lovelace }, label: "transfer" })),
       { payer: this.wallet },
     );
   }

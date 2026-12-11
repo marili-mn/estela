@@ -1,0 +1,22 @@
+// AWS Amplify (new console) build for the web app, on the free Basic plan.
+//
+// The repository root is the app root, so the build sees the off-chain library next to the
+// frontend. The compiled validators (blueprint/plutus.json) come from `just build` and travel
+// with the uploaded source: the cloud build does not compile Aiken, so it serves exactly the
+// blueprint that was tested here and that matches the validators deployed on preprod.
+//
+// Runtime settings live in the Amplify console, never in this file: DEMETER_API_KEY or
+// BLOCKFROST_PROJECT_ID and SESSION_SECRET as secrets; CARDANO_NETWORK=preprod and
+// TRUSTED_PROXY_HOPS=1 as variables.
+{
+  "name": "estela",
+  "deploy": {
+    "install": "npm ci --prefix off-chain --no-fund --no-audit && npm ci --prefix frontend --no-fund --no-audit",
+    "build": "test -s blueprint/plutus.json && npm run build --prefix off-chain && cd frontend && npx --yes @aws-amplifygen3/adapter-nextjs@1.0.2",
+    "output_directory": "frontend/.amplify"
+  },
+  "env": {
+    "production": {},
+    "preview": {}
+  }
+}

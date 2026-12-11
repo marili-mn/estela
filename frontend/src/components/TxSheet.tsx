@@ -2,6 +2,7 @@
 
 import { useEstela } from "@/lib/estela-context";
 import { explorerTx } from "@/lib/format";
+import { LOCAL_WALLET_ID } from "@/lib/local-wallet";
 import { useI18n } from "@/lib/i18n";
 
 import { CheckIcon, ExternalIcon, LockIcon } from "./Icons";
@@ -11,7 +12,7 @@ const STEPS = ["building", "signing", "submitting", "confirming"] as const;
 
 /** One place that walks every transaction through review, approval and confirmation. */
 export function TxSheet() {
-  const { tx, confirmTx, closeTx, config } = useEstela();
+  const { tx, confirmTx, closeTx, config, session } = useEstela();
   const { t, tr } = useI18n();
   if (tx.phase === "idle") return null;
 
@@ -38,7 +39,7 @@ export function TxSheet() {
             <dd>{t("tx.none")}</dd>
           </dl>
           <p className="hint secure">
-            <LockIcon size={15} /> {t("tx.secure")}
+            <LockIcon size={15} /> {session?.walletId === LOCAL_WALLET_ID ? t("tx.secureLocal") : t("tx.secure")}
           </p>
           <div className="actions">
             <button className="btn block" onClick={() => void confirmTx()}>

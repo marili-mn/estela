@@ -23,15 +23,17 @@ export function DestinationPicker({
   onPick: (id: string) => void;
   onClose: () => void;
 }) {
-  const { t } = useI18n();
+  const { t, f } = useI18n();
   const [query, setQuery] = useState("");
 
   const groups = useMemo(() => {
     const q = query.trim().toLowerCase();
     const byCountry = new Map<string, Destination[]>();
     for (const d of destinations) {
-      if (q && !`${d.country} ${d.visa.name} ${d.visa.officialName} ${d.visa.category}`.toLowerCase().includes(q)) continue;
-      byCountry.set(d.country, [...(byCountry.get(d.country) ?? []), d]);
+      // Search matches the country in the interface language and in English.
+      const name = f.country(d.iso2, d.country);
+      if (q && !`${name} ${d.country} ${d.visa.name} ${d.visa.officialName} ${d.visa.category}`.toLowerCase().includes(q)) continue;
+      byCountry.set(name, [...(byCountry.get(name) ?? []), d]);
     }
     // Countries with a Pass-ready route first, then alphabetical.
     return [...byCountry.entries()].sort(([a, da], [b, db]) => {
@@ -39,7 +41,7 @@ export function DestinationPicker({
       const rb = db.some((d) => passReady.includes(d.id)) ? 0 : 1;
       return ra - rb || a.localeCompare(b);
     });
-  }, [destinations, passReady, query]);
+  }, [destinations, passReady, query, f]);
 
   return (
     <Sheet title={t("picker.title")} onClose={onClose}>
