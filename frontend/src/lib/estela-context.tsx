@@ -9,6 +9,7 @@ import {
   type Destination,
   type EstelaConfig,
   EstelaContract,
+  type FxRates,
   incomeHistory,
   type Payment,
   LABEL_USER,
@@ -39,6 +40,8 @@ export type PublicConfig = {
   destinations: Destination[];
   /** The destinations whose rule lives on chain, so a Pass can be issued for them. */
   routeIds: string[];
+  /** Reference exchange rates, only to show requirements in US dollars. */
+  fx: FxRates;
 };
 
 export type Session = {

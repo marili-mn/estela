@@ -10,6 +10,7 @@ export * from "./auth.js";
 export * from "./blueprint.js";
 export * from "./codec.js";
 export * from "./data/destinations.js";
+export * from "./data/fx.js";
 export * from "./domain/index.js";
 export * from "./estela.js";
 export * from "./income.js";

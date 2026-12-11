@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-import { type Destination, parseDestinations, type SettingsDeployment } from "estela-off-chain";
+import { type Destination, type FxRates, parseDestinations, parseFxRates, type SettingsDeployment } from "estela-off-chain";
 
 import { networkName } from "./chain";
 
@@ -40,4 +40,10 @@ export async function loadDestinations(ids?: readonly string[]): Promise<Destina
   const raw = await readFile(path.join(root(), "data", "destinations.json"), "utf8");
   const all = parseDestinations(JSON.parse(raw));
   return ids === undefined ? all : all.filter((d) => ids.includes(d.id));
+}
+
+/** Reference exchange rates with their official sources (only for showing amounts in USD). */
+export async function loadFxRates(): Promise<FxRates> {
+  const raw = await readFile(path.join(root(), "data", "fx-rates.json"), "utf8");
+  return parseFxRates(JSON.parse(raw));
 }
