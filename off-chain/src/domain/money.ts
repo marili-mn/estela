@@ -26,10 +26,15 @@ export function splitFuel(
   return { toVault, toHolder: amount - toVault };
 }
 
+/** Longest amount text accepted: amounts can come from a payment link, so they are untrusted. */
+const MAX_AMOUNT_CHARS = 40;
+
 /** Parse a decimal string ("12.5") into base units. Rejects more decimals than allowed. */
 export function parseUnits(text: string, decimals: number): bigint {
-  const match = /^(\d+)(?:\.(\d+))?$/.exec(text.trim());
-  if (!match) throw new DomainError(`"${text}" is not a valid amount`);
+  const trimmed = text.trim();
+  if (trimmed.length > MAX_AMOUNT_CHARS) throw new DomainError("The amount is too long");
+  const match = /^(\d+)(?:\.(\d+))?$/.exec(trimmed);
+  if (!match) throw new DomainError(`"${trimmed}" is not a valid amount`);
   const whole = match[1] ?? "0";
   const fraction = match[2] ?? "";
   if (fraction.length > decimals) {
@@ -43,6 +48,10 @@ export function formatUnits(amount: bigint, decimals: number): string {
   const negative = amount < 0n;
   const digits = (negative ? -amount : amount).toString().padStart(decimals + 1, "0");
   const whole = digits.slice(0, digits.length - decimals);
-  const fraction = digits.slice(digits.length - decimals).replace(/0+$/, "");
+  // Trailing zeros trimmed with a plain loop: linear, whatever the input.
+  const padded = digits.slice(digits.length - decimals);
+  let end = padded.length;
+  while (end > 0 && padded[end - 1] === "0") end--;
+  const fraction = padded.slice(0, end);
   return `${negative ? "-" : ""}${whole}${fraction ? `.${fraction}` : ""}`;
 }

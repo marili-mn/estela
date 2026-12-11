@@ -16,6 +16,14 @@ export type PassEligibility = {
 };
 
 /**
+ * Most deposits one Pass transaction references. Each counted deposit is a reference input the
+ * validator decodes, so a person paid in many small Fuel shares could otherwise build a
+ * transaction over the size or execution limits and never get a Pass. The largest deposits are
+ * taken first, so the Pass still shows the most that fits.
+ */
+export const MAX_PASS_DEPOSITS = 30;
+
+/**
  * Deposits that count for a Pass issued by `owner` for `route` in a transaction whose
  * validity range is [lower, upper] (POSIX ms). A deposit counts only if it has been
  * locked long enough and is still locked while the Pass is being issued.
@@ -43,7 +51,9 @@ export function passEligibility(
   lower: bigint,
   upper: bigint,
 ): PassEligibility {
-  const counted = countedDeposits(deposits, route, owner, lower, upper);
+  const counted = countedDeposits(deposits, route, owner, lower, upper)
+    .sort((a, b) => (a.amount > b.amount ? -1 : a.amount < b.amount ? 1 : 0))
+    .slice(0, MAX_PASS_DEPOSITS);
   const amount = counted.reduce((sum, d) => sum + d.amount, 0n);
   const oldestStart = counted.reduce<bigint | null>(
     (oldest, d) => (oldest === null || d.lockStart < oldest ? d.lockStart : oldest),

@@ -2,7 +2,7 @@ import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 
 import { BPS_DENOMINATOR, DomainError, formatUnits, parseUnits, splitFuel } from "./money.js";
-import { countedDeposits, eligibleAt, passEligibility } from "./pass.js";
+import { countedDeposits, eligibleAt, MAX_PASS_DEPOSITS, passEligibility } from "./pass.js";
 import { readiness } from "./readiness.js";
 import type { Deposit, Route } from "./types.js";
 
@@ -73,10 +73,23 @@ describe("amount formatting", () => {
     expect(() => parseUnits("-1", 6)).toThrow(DomainError);
     expect(() => parseUnits("1.1234567", 6)).toThrow(DomainError);
     expect(() => parseUnits("abc", 6)).toThrow(DomainError);
+    expect(() => parseUnits("1".repeat(41), 6)).toThrow(DomainError);
   });
 });
 
 describe("Pass eligibility (mirrors the on-chain policy)", () => {
+  it("references at most MAX_PASS_DEPOSITS deposits, the largest first", () => {
+    // Many small Fuel shares plus one large deposit: the transaction must stay within limits.
+    const small = Array.from({ length: MAX_PASS_DEPOSITS + 20 }, (_, i) =>
+      deposit({ amount: 10n, ref: { txHash: i.toString(16).padStart(64, "0"), outputIndex: 0 } }),
+    );
+    const big = deposit({ amount: 900n, ref: { txHash: "ff".repeat(32), outputIndex: 0 } });
+    const result = passEligibility([...small, big], route, owner, 1200n, 1300n);
+    expect(result.counted).toHaveLength(MAX_PASS_DEPOSITS);
+    expect(result.counted[0]).toBe(big);
+    expect(result.amount).toBe(900n + 10n * BigInt(MAX_PASS_DEPOSITS - 1));
+  });
+
   it("counts a seasoned, still-locked deposit", () => {
     const result = passEligibility([deposit()], route, owner, 1200n, 1300n);
     expect(result).toMatchObject({ eligible: true, amount: 1500n, oldestStart: 1000n, missing: 0n });
