@@ -16,7 +16,7 @@
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.2.0",
     "@fontsource-variable/space-grotesk": "^5.2.0",
-    "dotenv": "^16.4.0",
+    "dotenv": "^18.0.10",
     "estela-off-chain": "file:../off-chain",
     "next": "16.5.1",
     "qrcode": "1.5.4",
