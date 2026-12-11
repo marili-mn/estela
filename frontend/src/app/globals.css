@@ -274,6 +274,37 @@ html {
   color: var(--accent);
 }
 
+/* Phones and tablets: the dock floats over the content, so it needs a clean base and its own
+   depth, or it blends into the cards scrolling behind it. (Desktop uses the side rail.) */
+@media (max-width: 1023.98px) {
+  .with-nav .nav {
+    background: var(--surface);
+    border-color: color-mix(in srgb, var(--line) 70%, var(--muted));
+    box-shadow:
+      0 12px 32px rgb(0 0 0 / 0.35),
+      0 0 0 1px rgb(0 0 0 / 0.08);
+  }
+
+  /* A strip of page background behind and below the dock: nothing shows around it. */
+  .with-nav::after {
+    content: "";
+    position: fixed;
+    z-index: 9;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(var(--dock-h) + 30px + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, var(--bg) 60%, transparent);
+    pointer-events: none;
+  }
+
+  /* While typing, the on-screen keyboard lifts a fixed dock over the field: step aside. */
+  .with-nav:has(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"]):focus, textarea:focus, select:focus) .nav,
+  .with-nav:has(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"]):focus, textarea:focus, select:focus)::after {
+    display: none;
+  }
+}
+
 .screen {
   display: grid;
   gap: 14px;
