@@ -329,16 +329,22 @@ export function EstelaProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const lastChain = useRef<ChainState | null>(null);
   const refresh = useCallback(async () => {
     const current = sessionRef.current;
     if (current === null) return;
     try {
-      setChain(await loadChain(current));
+      const next = await loadChain(current);
+      const before = lastChain.current;
+      lastChain.current = next;
+      setChain(next);
       setChainError(null);
+      // Money arrived that may not come from this app (a client paying): read the income again.
+      if (before !== null && (next.tusd > before.tusd || next.deposits.length > before.deposits.length)) void loadIncome();
     } catch (error) {
       setChainError(friendly(error));
     }
-  }, []);
+  }, [loadIncome]);
 
   const [localAccount, setLocalAccount] = useState<string | null>(null);
   useEffect(() => setLocalAccount(readVault()?.address ?? null), []);
@@ -450,6 +456,7 @@ export function EstelaProvider({ children }: { children: ReactNode }) {
     sessionRef.current = null;
     setSession(null);
     setChain(null);
+    lastChain.current = null;
     setIncome(null);
     writeStored(REMEMBERED_WALLET, null);
     void fetch("/api/auth/session", { method: "DELETE", cache: "no-store" });
