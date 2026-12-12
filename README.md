@@ -13,7 +13,7 @@ Paid in crypto? Estela turns it into the proof of funds and income that your ban
 ![next](https://img.shields.io/badge/app-Next.js%2016-111827)
 ![security](https://img.shields.io/badge/security-STRIDE%20%C2%B7%20OWASP-16a34a)
 
-**Live demo (preprod): [estela.amplify.app](https://estela.amplify.app)** · create an account with a password, or use Lace
+**Live demo (preprod): [estela.amplify.app](https://estela.amplify.app)** · create an account with a password, or use Lace · Pitch: [estela-pitch.pdf](estela-pitch.pdf)
 
 <sub>Built for the Cardano DevX Hackathon 2026 · Solo builder: Nahuel Marcilli ([@marili-mn](https://github.com/marili-mn))</sub>
 
