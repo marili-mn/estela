@@ -5,7 +5,7 @@ import { useState } from "react";
 
 import { useEstela } from "@/lib/estela-context";
 import { explorerAddress, explorerPolicy, shortKey } from "@/lib/format";
-import { LOCAL_WALLET_ID } from "@/lib/local-wallet";
+import { downloadBackup, LOCAL_WALLET_ID } from "@/lib/local-wallet";
 import { useI18n } from "@/lib/i18n";
 import { type ThemeChoice, useTheme } from "@/lib/theme";
 
@@ -91,6 +91,14 @@ export function SettingsScreen() {
           <button className="btn ghost block" onClick={disconnect} style={{ marginTop: 12 }}>
             {t("set.signOut")}
           </button>
+          {session.walletId === LOCAL_WALLET_ID && (
+            <>
+              <button className="btn ghost block" onClick={() => downloadBackup()} style={{ marginTop: 8 }}>
+                {t("acct.downloadBackup")}
+              </button>
+              <p className="hint">{t("acct.backupNote")}</p>
+            </>
+          )}
           {session.walletId === LOCAL_WALLET_ID && (
             <button
               className="btn text block danger-text"

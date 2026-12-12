@@ -4,6 +4,7 @@ import { MIN_PASSWORD_CHARS, normalizeWords, RECOVERY_WORDS, unknownWords, valid
 import { type FormEvent, useEffect, useState } from "react";
 
 import { useEstela } from "@/lib/estela-context";
+import { downloadBackup, readBackup } from "@/lib/local-wallet";
 import { shortAddress } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
 
@@ -12,14 +13,14 @@ import { LanguageSwitch } from "./LanguageSwitch";
 import { Logo } from "./Logo";
 import { TrustBar } from "./TrustBar";
 
-type Mode = "unlock" | "create" | "words" | "restore";
+type Mode = "unlock" | "create" | "words" | "restore" | "backup";
 
 /**
  * Sign in. The usual way is an Estela account kept on this device and opened with a password;
  * a Cardano wallet extension works too. Either way the server only checks a signature.
  */
 export function SignIn({ note }: { note?: string }) {
-  const { config, configError, connectError, connecting, localAccount, unlock, createAccount, restoreAccount } = useEstela();
+  const { config, configError, connectError, connecting, localAccount, unlock, createAccount, restoreAccount, restoreFromBackup } = useEstela();
   const { t, tr } = useI18n();
   const [mode, setMode] = useState<Mode>("create");
   const [password, setPassword] = useState("");
@@ -28,6 +29,7 @@ export function SignIn({ note }: { note?: string }) {
   const [words, setWords] = useState<string[] | null>(null);
   const [wroteDown, setWroteDown] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [backup, setBackup] = useState<ReturnType<typeof readBackup>>(null);
   const [formError, setFormError] = useState<string | null>(null);
 
   // The stored account is read after the page loads: greet a returning person with the password.
@@ -69,6 +71,21 @@ export function SignIn({ note }: { note?: string }) {
     if (!validRecoveryWords(typed)) return setFormError(t("err.words"));
     if (!newPasswordOk()) return;
     await restoreAccount(typed, password);
+  };
+
+  const onBackupFile = async (file: File | undefined) => {
+    setBackup(null);
+    setFormError(null);
+    if (file === undefined) return;
+    const vault = file.size > 16_384 ? null : readBackup(await file.text());
+    if (vault === null) setFormError(t("err.backup"));
+    else setBackup(vault);
+  };
+
+  const onBackup = async (event: FormEvent) => {
+    event.preventDefault();
+    if (backup === null) return setFormError(t("err.backup"));
+    await restoreFromBackup(backup, password);
   };
 
   const onUnlock = async (event: FormEvent) => {
@@ -128,6 +145,9 @@ export function SignIn({ note }: { note?: string }) {
             <button className="btn text block" type="button" onClick={() => go("restore")}>
               {t("acct.forgot")}
             </button>
+            <button className="btn text block" type="button" onClick={() => go("backup")}>
+              {t("acct.haveBackup")}
+            </button>
           </form>
         )}
 
@@ -142,6 +162,9 @@ export function SignIn({ note }: { note?: string }) {
             </button>
             <button className="btn text block" type="button" onClick={() => go("restore")}>
               {t("acct.haveWords")}
+            </button>
+            <button className="btn text block" type="button" onClick={() => go("backup")}>
+              {t("acct.haveBackup")}
             </button>
           </form>
         )}
@@ -174,6 +197,10 @@ export function SignIn({ note }: { note?: string }) {
                 {t("acct.wordsCopied")}
               </p>
             )}
+            <button className="btn ghost block" type="button" onClick={() => downloadBackup()}>
+              {t("acct.downloadBackup")}
+            </button>
+            <p className="hint">{t("acct.backupNote")}</p>
             <label className="check">
               <input type="checkbox" checked={wroteDown} onChange={(e) => setWroteDown(e.target.checked)} />
               <span>{t("acct.wordsSaved")}</span>
@@ -220,6 +247,43 @@ export function SignIn({ note }: { note?: string }) {
             {localAccount !== null && <p className="hint">{t("acct.replaces")}</p>}
             {error !== null && <p className="error">{error}</p>}
             <button className="btn block" type="submit" disabled={connecting}>
+              {connecting ? t("common.loading") : t("acct.restore")}
+            </button>
+            <button className="btn text block" type="button" onClick={() => go(localAccount !== null ? "unlock" : "create")}>
+              {t("acct.back")}
+            </button>
+          </form>
+        )}
+
+        {ready && mode === "backup" && (
+          <form className="stack" onSubmit={onBackup}>
+            <h2>{t("acct.backupTitle")}</h2>
+            <p className="muted">{t("acct.backupBody")}</p>
+            <label className="field">
+              <span className="label">{t("acct.backupFile")}</span>
+              <input
+                className="input"
+                type="file"
+                accept=".json,application/json"
+                onChange={(e) => void onBackupFile(e.target.files?.[0])}
+              />
+            </label>
+            {backup !== null && <p className="hint">{t("acct.backupFor", { address: shortAddress(backup.address) })}</p>}
+            <label className="field">
+              <span className="label">{t("acct.password")}</span>
+              <input
+                className="input"
+                type="password"
+                name="password"
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+            </label>
+            {localAccount !== null && <p className="hint">{t("acct.replaces")}</p>}
+            {error !== null && <p className="error">{error}</p>}
+            <button className="btn block" type="submit" disabled={connecting || backup === null || password === ""}>
               {connecting ? t("common.loading") : t("acct.restore")}
             </button>
             <button className="btn text block" type="button" onClick={() => go(localAccount !== null ? "unlock" : "create")}>

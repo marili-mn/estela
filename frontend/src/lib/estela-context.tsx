@@ -15,12 +15,13 @@ import {
   type Payment,
   LABEL_USER,
   type PassFacts,
+  type SealedVault,
   type SettingsDeployment,
   settingsRefFor,
   type UTxO,
   VaultError,
 } from "estela-off-chain";
-import { createVault, forgetVault, LOCAL_WALLET_ID, readVault, restoreVault, unlockVault } from "./local-wallet";
+import { createVault, forgetVault, LOCAL_WALLET_ID, readVault, restoreBackup, restoreVault, unlockVault } from "./local-wallet";
 import {
   createContext,
   type ReactNode,
@@ -120,6 +121,8 @@ type Context = {
   unlock: (password: string) => Promise<void>;
   /** Bring back an Estela account from its recovery words, with a new password. */
   restoreAccount: (words: string[], password: string) => Promise<void>;
+  /** Open a backup file's account with the password it was saved with. */
+  restoreFromBackup: (vault: SealedVault, password: string) => Promise<void>;
   /** Remove the Estela account from this device (sign out first). */
   forgetAccount: () => void;
   /** Starter test ADA for an account that has none: on its way, refused, or nothing to do. */
@@ -176,7 +179,7 @@ function writeStored(key: string, value: string | null) {
  * not one we know. Raw provider errors are cut short so they never flood the screen.
  */
 function friendly(error: unknown): string {
-  if (error instanceof VaultError) return error.reason === "password" ? "err.password" : "err.words";
+  if (error instanceof VaultError) return error.reason === "password" ? "err.password" : error.reason === "format" ? "err.backup" : "err.words";
   const text = error instanceof Error ? error.message : typeof error === "string" ? error : JSON.stringify(error);
   if (text.startsWith("err.")) return text;
   if (/No Cardano wallet available|create or restore a wallet/i.test(text)) return "err.noAccount";
@@ -329,16 +332,22 @@ export function EstelaProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const lastChain = useRef<ChainState | null>(null);
   const refresh = useCallback(async () => {
     const current = sessionRef.current;
     if (current === null) return;
     try {
-      setChain(await loadChain(current));
+      const next = await loadChain(current);
+      const before = lastChain.current;
+      lastChain.current = next;
+      setChain(next);
       setChainError(null);
+      // Money arrived that may not come from this app (a client paying): read the income again.
+      if (before !== null && (next.tusd > before.tusd || next.deposits.length > before.deposits.length)) void loadIncome();
     } catch (error) {
       setChainError(friendly(error));
     }
-  }, []);
+  }, [loadIncome]);
 
   const [localAccount, setLocalAccount] = useState<string | null>(null);
   useEffect(() => setLocalAccount(readVault()?.address ?? null), []);
@@ -446,10 +455,23 @@ export function EstelaProvider({ children }: { children: ReactNode }) {
     [config, attempt, unlock],
   );
 
+  const restoreFromBackup = useCallback(
+    (vault: SealedVault, password: string) =>
+      attempt(async () => {
+        if (config === null) return;
+        const provider = chainProvider();
+        const wallet = await restoreBackup(vault, password, NETWORK_ID[config.network], provider);
+        setLocalAccount(vault.address);
+        await begin(wallet, LOCAL_WALLET_ID, "Estela", provider, false);
+      }),
+    [config, attempt, begin],
+  );
+
   const disconnect = useCallback(() => {
     sessionRef.current = null;
     setSession(null);
     setChain(null);
+    lastChain.current = null;
     setIncome(null);
     writeStored(REMEMBERED_WALLET, null);
     void fetch("/api/auth/session", { method: "DELETE", cache: "no-store" });
@@ -573,6 +595,7 @@ export function EstelaProvider({ children }: { children: ReactNode }) {
       createAccount,
       unlock,
       restoreAccount,
+      restoreFromBackup,
       forgetAccount,
       starter,
       requestStarter,
@@ -585,7 +608,7 @@ export function EstelaProvider({ children }: { children: ReactNode }) {
       tripId,
       setTripId,
     }),
-    [config, configError, wallets, session, chain, chainError, income, connectError, connecting, signingIn, connect, localAccount, createAccount, unlock, restoreAccount, forgetAccount, starter, requestStarter, disconnect, refresh, tx, startTx, confirmTx, closeTx, tripId, setTripId],
+    [config, configError, wallets, session, chain, chainError, income, connectError, connecting, signingIn, connect, localAccount, createAccount, unlock, restoreAccount, restoreFromBackup, forgetAccount, starter, requestStarter, disconnect, refresh, tx, startTx, confirmTx, closeTx, tripId, setTripId],
   );
 
   return <EstelaCtx.Provider value={value}>{children}</EstelaCtx.Provider>;
